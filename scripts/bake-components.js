@@ -29,14 +29,18 @@ const ICON_SYSTEM = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 64
 // ---------------------------------------------------------------------------
 // Nav HTML builder
 // ---------------------------------------------------------------------------
-function buildNavHtml(filename, isArticlesSubdir) {
-  const isProofActive    = ['case-studies.html', 'jane-sites.html', 'failureunit.html', 'seo-case-study.html'].includes(filename);
-  const isAdvisoryActive = filename === 'consulting.html';
-  const isLabsActive     = ['labs.html', 'spiral.html', 'voxel.html', 'cube-textures.html'].includes(filename);
-  const isArticlesActive = filename === 'articles.html' || isArticlesSubdir;
+function buildNavHtml(rel) {
+  const pathSegments = rel.split(/[/\\]/).filter(Boolean);
+  const sectionSegment = pathSegments[0] === 'html' ? pathSegments[1] : pathSegments[0];
+  const filename = pathSegments.at(-1) ?? '';
+  const section = (sectionSegment || filename).replace(/\.html$/, '');
+  const isProofActive    = section === 'case-studies';
+  const isAdvisoryActive = section === 'consulting';
+  const isLabsActive     = section === 'labs';
+  const isArticlesActive = section === 'articles';
   const isHomePage       = filename === 'index.html' || filename === '';
 
-  const mckenzieClass = isHomePage
+  const accentClass = isHomePage
     ? 'bg-gradient-to-r from-blue-500 to-green-500 bg-clip-text text-transparent'
     : isProofActive
       ? 'text-blue-600 dark:text-blue-400'
@@ -47,6 +51,8 @@ function buildNavHtml(filename, isArticlesSubdir) {
           : isArticlesActive
             ? 'text-slate-600 dark:text-slate-400'
             : 'text-blue-500';
+  const logoClass = isHomePage ? 'text-slate-900 dark:text-white' : accentClass;
+  const logoPrefixClass = isHomePage ? '' : 'text-slate-900 dark:text-white';
 
   const proofDesktop    = isProofActive
     ? 'text-blue-600 dark:text-blue-400 border-b border-blue-600 dark:border-blue-400 pb-0.5 uppercase'
@@ -69,8 +75,8 @@ function buildNavHtml(filename, isArticlesSubdir) {
   return `<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-700">
     <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
       <a href="/"
-         class="font-sans font-black text-lg tracking-tighter uppercase text-slate-900 dark:text-white hover:opacity-75 transition-opacity">
-        Ian R. <span class="${mckenzieClass}">McKenzie</span>
+         class="font-sans font-black text-lg tracking-tighter uppercase ${logoClass} hover:opacity-75 transition-opacity">
+        <span class="${logoPrefixClass}">Ian R.</span> <span>McKenzie</span>
       </a>
 
       <div class="flex items-center gap-3">
@@ -204,9 +210,8 @@ function processFile(filePath) {
   const rel              = relative(docsDir, filePath);            // e.g. "articles/zero-trust-…html"
   const parts            = rel.split(/[/\\]/);
   const filename         = parts[parts.length - 1];               // e.g. "zero-trust-…html"
-  const isArticlesSubdir = parts.length > 1 && parts[0] === 'articles';
 
-  const navHtml        = buildNavHtml(filename, isArticlesSubdir);
+  const navHtml        = buildNavHtml(rel);
   const breadcrumbHtml = buildBreadcrumbHtml(rel, html);
   const footerHtml     = buildFooterHtml(filename);
 

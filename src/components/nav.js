@@ -37,13 +37,16 @@ export function mountNav() {
 
   if (!alreadyBaked) {
     // Dev / non-baked environment: build the full HTML
-    const isProofActive    = filename === 'case-studies' || filename === 'case-study' || filename === 'jane-sites' || filename === 'failureunit' || filename === 'seo-case-study';
-    const isAdvisoryActive = filename === 'consulting';
-    const isLabsActive     = filename === 'labs' || filename === 'spiral' || filename === 'voxel' || filename === 'cube-textures' || filename === 'crowd-control';
-    const isArticlesActive = /^\/articles(\/|$)/.test(window.location.pathname);
+    const pathSegments = window.location.pathname.split('/').filter(Boolean);
+    const sectionSegment = pathSegments[0] === 'html' ? pathSegments[1] : pathSegments[0];
+    const section = (sectionSegment || filename).replace(/\.html$/, '');
+    const isProofActive    = section === 'case-studies';
+    const isAdvisoryActive = section === 'consulting';
+    const isLabsActive     = section === 'labs';
+    const isArticlesActive = section === 'articles';
     const isHomePage       = filename === 'index' || window.location.pathname === '/';
 
-    const mckenzieClass = isHomePage
+    const accentClass = isHomePage
       ? 'bg-gradient-to-r from-blue-500 to-green-500 bg-clip-text text-transparent'
       : isProofActive
         ? 'text-blue-800 dark:text-blue-200'
@@ -54,6 +57,8 @@ export function mountNav() {
             : isArticlesActive
               ? 'text-slate-600 dark:text-slate-300'
               : 'text-blue-500';
+    const logoClass = isHomePage ? 'text-slate-900 dark:text-white' : accentClass;
+    const logoPrefixClass = isHomePage ? '' : 'text-slate-900 dark:text-white';
 
     const proofDesktop    = isProofActive
       ? 'text-blue-600 dark:text-blue-200 border-b border-blue-600 dark:border-blue-400 pb-0.5 uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2'
@@ -80,8 +85,8 @@ export function mountNav() {
     header.innerHTML = `
     <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
       <a href="/"
-         class="font-sans font-black text-lg tracking-tighter uppercase text-slate-900 dark:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2">
-        Ian R. <span class="${mckenzieClass}">McKenzie</span>
+         class="font-sans font-black text-lg tracking-tighter uppercase ${logoClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2">
+        <span class="${logoPrefixClass}">Ian R.</span> <span class="${isHomePage ? accentClass : ''}">McKenzie</span>
       </a>
 
       <div class="flex items-center gap-3">
