@@ -22,7 +22,7 @@ export function mountFooter() {
 
   const footer = document.createElement('footer');
   footer.id = 'site-footer';
-  footer.className = 'py-20 border-t border-slate-200 dark:border-slate-700 text-center bg-slate-50 dark:bg-black px-3';
+  footer.className = 'site-footer basis-full w-full py-20 border-t border-slate-200 dark:border-slate-700 text-center bg-slate-50 dark:bg-black px-3';
   footer.innerHTML = `
     <div class="text-slate-600 dark:text-slate-300 text-[10px] font-mono tracking-[0.4em] uppercase mb-4">
       ${config.tagline}

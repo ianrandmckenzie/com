@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'path'
-import { readdirSync, statSync } from 'fs'
+import { existsSync, readdirSync, statSync } from 'fs'
 
 // Moves Vite-injected CSS links to before any <script> tags and adds an early
 // <link rel="preload"> hint so the browser discovers CSS during the first HTML
@@ -20,9 +20,11 @@ function cssBeforeJsPlugin() {
       while ((m = cssLinkRegex.exec(html)) !== null) {
         links.push({ full: m[0], href: m[1], crossorigin: m[0].includes('crossorigin') })
       }
+
       while ((m = jsScriptRegex.exec(html)) !== null) {
         scripts.push({ href: m[1], crossorigin: m[0].includes('crossorigin') })
       }
+
       if (!links.length && !scripts.length) return html
 
       // Remove CSS links from their late injected position
@@ -55,6 +57,26 @@ function cssBeforeJsPlugin() {
   }
 }
 
+// Vite's app-root fallback serves src/index.html for extensionless public
+// directories. Resolve /category to public/category/index.html instead.
+function publicIndexRoutesPlugin() {
+  return {
+    name: 'public-index-routes',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const requestUrl = new URL(req.url ?? '/', 'http://localhost')
+        const pathname = requestUrl.pathname.replace(/^\/+/, '')
+        const candidate = resolve('public', pathname, 'index.html')
+
+        if (pathname && !pathname.includes('.') && existsSync(candidate)) {
+          req.url = `/${pathname}/index.html${requestUrl.search}`
+        }
+        next()
+      })
+    },
+  }
+}
+
 // Recursively find all HTML files, excluding specified directories
 function findHtmlFiles(dir, excludeDirs = ['node_modules']) {
   const results = []
@@ -80,7 +102,7 @@ const input = Object.fromEntries(
 
 export default defineConfig({
   root: 'src',
-  plugins: [tailwindcss(), cssBeforeJsPlugin()],
+  plugins: [publicIndexRoutesPlugin(), tailwindcss(), cssBeforeJsPlugin()],
   build: {
     outDir: '../docs',
     emptyOutDir: false, // Don't empty the docs directory to preserve existing files like CNAME

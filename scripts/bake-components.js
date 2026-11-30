@@ -9,7 +9,7 @@
  * JS components, which now detect the pre-rendered elements and skip creation.
  */
 
-import { readFileSync, writeFileSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { resolve, relative, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import pkg from 'glob';
@@ -29,14 +29,15 @@ const ICON_SYSTEM = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 64
 // ---------------------------------------------------------------------------
 // Nav HTML builder
 // ---------------------------------------------------------------------------
-function buildNavHtml(rel) {
+function buildNavHtml(rel, htmlContent) {
   const pathSegments = rel.split(/[/\\]/).filter(Boolean);
   const sectionSegment = pathSegments[0] === 'html' ? pathSegments[1] : pathSegments[0];
   const filename = pathSegments.at(-1) ?? '';
-  const section = (sectionSegment || filename).replace(/\.html$/, '');
+  const metadataSection = htmlContent.match(/<meta\s+name="bc-section"\s+content="([^"]+)"/);
+  const section = metadataSection?.[1] || (sectionSegment || filename).replace(/\.html$/, '');
   const isProofActive    = section === 'case-studies';
   const isAdvisoryActive = section === 'consulting';
-  const isLabsActive     = section === 'labs';
+  const isLabsActive     = section === 'labs' || section === 'game-labs';
   const isArticlesActive = section === 'articles';
   const isHomePage       = filename === 'index.html' || filename === '';
 
@@ -75,8 +76,8 @@ function buildNavHtml(rel) {
   return `<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-700">
     <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
       <a href="/"
-         class="font-sans font-black text-lg tracking-tighter uppercase ${logoClass} hover:opacity-75 transition-opacity">
-        <span class="${logoPrefixClass}">Ian R.</span> <span>McKenzie</span>
+         class="site-logo-wordmark font-sans font-black text-lg tracking-tighter uppercase ${logoClass} hover:opacity-75 transition-opacity">
+        <span class="${logoPrefixClass}">Ian R.</span> <span class="site-logo-gradient">McKenzie</span>
       </a>
 
       <div class="flex items-center gap-3">
@@ -128,8 +129,11 @@ const SECTION_LABELS = {
   'case-studies': 'The_Proof',
   'consulting':   'Advisory',
   'labs':         'Game_Labs',
+  'game-labs':    'Game_Labs',
   'articles':     'Articles',
+  'comedy':       'Comedy',
 };
+const SECTION_HREFS = { 'game-labs': '/labs' };
 
 function buildBreadcrumbHtml(rel, htmlContent) {
   // Skip files in legacy html/ subtree
@@ -139,12 +143,23 @@ function buildBreadcrumbHtml(rel, htmlContent) {
   const labelMatch = htmlContent.match(/<meta\s+name="bc-label"\s+content="([^"]+)"/);
   if (!labelMatch) return '';
   const currentLabel = labelMatch[1];
+  const sectionMatch = htmlContent.match(/<meta\s+name="bc-section"\s+content="([^"]+)"/);
+  const typeMatch = htmlContent.match(/<meta\s+name="bc-type"\s+content="([^"]+)"/);
+  const metadataSection = sectionMatch?.[1];
+  const contentType = typeMatch?.[1];
 
   // Build URL path from relative file path (e.g. "case-studies/jane-sites.html" → "/case-studies/jane-sites")
   const urlPath  = '/' + rel.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\\/g, '/');
   const segments = urlPath.replace(/^\//, '').split('/').filter(Boolean);
 
   const crumbs = [{ label: 'Home', href: '/' }];
+  if (metadataSection && !segments.includes(metadataSection)) {
+    crumbs.push({ label: SECTION_LABELS[metadataSection] ?? metadataSection, href: SECTION_HREFS[metadataSection] ?? `/${metadataSection}` });
+  }
+  if (contentType) {
+    const typeHref = contentType.toLowerCase() === 'tools' ? '/labs/tools' : (metadataSection ? (SECTION_HREFS[metadataSection] ?? `/${metadataSection}`) : undefined);
+    crumbs.push({ label: contentType, href: typeHref });
+  }
   for (let i = 0; i < segments.length; i++) {
     const seg    = segments[i];
     const isLast = i === segments.length - 1;
@@ -159,10 +174,10 @@ function buildBreadcrumbHtml(rel, htmlContent) {
     if (i === crumbs.length - 1) {
       return `<li aria-current="page"><span class="text-slate-700 dark:text-slate-300 font-mono text-[10px] uppercase tracking-widest">${crumb.label}</span></li>`;
     }
-    return `<li><a href="${crumb.href}" class="text-slate-600 dark:text-slate-50 hover:text-slate-800 dark:hover:text-white font-mono text-[10px] uppercase tracking-widest transition-colors">${crumb.label}</a></li><li aria-hidden="true" class="text-slate-400 dark:text-slate-700 font-mono text-[10px] select-none">/</li>`;
+    return `<li><a href="${crumb.href ?? '#'}" class="text-slate-600 dark:text-slate-50 hover:text-slate-800 dark:hover:text-white font-mono text-[10px] uppercase tracking-widest transition-colors">${crumb.label}</a></li><li aria-hidden="true" class="text-slate-400 dark:text-slate-700 font-mono text-[10px] select-none">/</li>`;
   }).join('');
 
-  return `<nav id="site-breadcrumbs" aria-label="Breadcrumb" class="bg-slate-50 dark:bg-black border-b border-slate-200 dark:border-slate-700"><div class="max-w-5xl mx-auto px-6 py-2.5"><ol class="flex items-center gap-2 flex-wrap" role="list">${items}</ol></div></nav>`;
+  return `<nav id="site-breadcrumbs" aria-label="Breadcrumb" class="w-full basis-full bg-slate-50 dark:bg-black border-b border-slate-200 dark:border-slate-700"><div class="max-w-5xl mx-auto px-6 py-2.5"><ol class="flex items-center gap-2 flex-wrap" role="list">${items}</ol></div></nav>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -187,7 +202,7 @@ const FOOTER_DEFAULT = FOOTER_CONFIG[''];
 function buildFooterHtml(filename) {
   const slug   = filename.replace(/\.html$/, '');
   const config = FOOTER_CONFIG[slug] ?? FOOTER_DEFAULT;
-  return `<footer id="site-footer" class="py-20 border-t border-slate-200 dark:border-slate-700 text-center bg-slate-50 dark:bg-black px-3">
+  return `<footer id="site-footer" class="site-footer basis-full w-full py-20 border-t border-slate-200 dark:border-slate-700 text-center bg-slate-50 dark:bg-black px-3">
   <div class="text-slate-600 dark:text-slate-300 text-[10px] font-mono tracking-[0.4em] uppercase mb-4">
     ${config.tagline}
   </div>
@@ -211,7 +226,7 @@ function processFile(filePath) {
   const parts            = rel.split(/[/\\]/);
   const filename         = parts[parts.length - 1];               // e.g. "zero-trust-…html"
 
-  const navHtml        = buildNavHtml(rel);
+  const navHtml        = buildNavHtml(rel, html);
   const breadcrumbHtml = buildBreadcrumbHtml(rel, html);
   const footerHtml     = buildFooterHtml(filename);
 
@@ -231,6 +246,17 @@ function processFile(filePath) {
 
   // Insert footer right before </body>
   html = html.replace(/<\/body>/, `${footerHtml}\n</body>`);
+
+  // Standalone pages live in public/ during development. Point them at the
+  // Vite source module there, then use the hashed production bundle in docs/.
+  const mainBundle = globSync('assets/main-*.js', { cwd: docsDir })[0];
+  if (mainBundle) {
+    html = html.replace('/main.js', `/${mainBundle.replace(/\\/g, '/')}`);
+    const publicSource = resolve(__dirname, '..', 'public', rel);
+    if (existsSync(publicSource) && !html.includes(`/${mainBundle.replace(/\\/g, '/')}`)) {
+      html = html.replace('</body>', `<script type="module" src="/${mainBundle.replace(/\\/g, '/')}"></script>\n</body>`);
+    }
+  }
 
   writeFileSync(filePath, html, 'utf8');
   console.log(`  baked: ${relative(docsDir, filePath)}`);

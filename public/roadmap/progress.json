@@ -1,0 +1,442 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "world",
+      "label": "World",
+      "nested": false
+    },
+    {
+      "id": "story",
+      "label": "Story",
+      "nested": false
+    },
+    {
+      "id": "assets",
+      "label": "Assets",
+      "nested": false
+    },
+    {
+      "id": "3d",
+      "label": "3D",
+      "nested": true
+    },
+    {
+      "id": "sound",
+      "label": "Sound",
+      "nested": true
+    },
+    {
+      "id": "misc",
+      "label": "Misc.",
+      "nested": true
+    },
+    {
+      "id": "uiux",
+      "label": "UI/UX",
+      "nested": false
+    },
+    {
+      "id": "code",
+      "label": "Code",
+      "nested": false
+    }
+  ],
+  "epics": [
+    {
+      "id": "epic-1",
+      "code": "EPIC 1",
+      "title": "Data Bedrock, Rust Authority & Material Rules"
+    },
+    {
+      "id": "epic-2",
+      "code": "EPIC 2",
+      "title": "Local Gravity & Contemporary Edge-Walking UX"
+    },
+    {
+      "id": "epic-3",
+      "code": "EPIC 3",
+      "title": "Unobtrusive Sub-Grids & Unified Possession"
+    },
+    {
+      "id": "epic-4",
+      "code": "EPIC 4",
+      "title": "Sensory Polish, Sandbox Course & Verification"
+    }
+  ],
+  "phases": {
+    "1": {
+      "number": 1,
+      "title": "The Living Island",
+      "subtitle": "Custom voxel physics, face-oriented local gravity, unobtrusive matter & Rust authority",
+      "populated": true,
+      "categories": {
+        "code": {
+          "summary": "Establish an authoritative Rust simulation loop in src-tauri and eliminate frontend/backend drift. Replace hardcoded -Y gravity and solid-only AABB assumptions with shared 32-bit voxel bit-packing, material-driven physics rules, 1/2/3-sided local surface gravity, kinematic unobtrusive sub-grids, and a unified EntityController interface.",
+          "sections": [
+            {
+              "id": "code-s1-1",
+              "epicId": "epic-1",
+              "listTitle": "List 1 — Sprint 1.1",
+              "title": "Sprint 1.1: Shared Voxel Parity & Material Schema",
+              "description": "Centralize the 32-bit voxel word layout across Rust and JS workers, expand shared/constants.json into a rule-driving material schema, and support rotation metadata in the greedy mesher.",
+              "tasks": [
+                {
+                  "id": "p1-code-1",
+                  "short": "Single-source 32-bit voxel bit-packing parity",
+                  "detail": "Centralize [Meta:6][Integrity:7][Temp:7][State:4][Material:8] bitmasks and shifts in shared/constants.json and refactor src-tauri/src/ and src/engine/ (including greedy-mesher workers) to consume shared definitions instead of magic numbers.",
+                  "dod": "Debug inspector confirms Rust voxel words and JS mesher workers decode identical material IDs, integrity, temperature, state, and orientation values."
+                },
+                {
+                  "id": "p1-code-2",
+                  "short": "Data-driven material behavior schema in constants.json",
+                  "detail": "Expand shared/constants.json so every material declares is_organic, is_flammable (none|low|high), burn_duration_ms, mass_tier (light|medium|heavy|immovable), is_unobtrusive, footstep_surface, and atlas_slot.",
+                  "dod": "Editing a single property (e.g., flipping STONE is_flammable or atlas_slot) in shared/constants.json alters runtime behavior on reload without touching Rust or JS logic."
+                },
+                {
+                  "id": "p1-code-3",
+                  "short": "Greedy mesher & UV rotation metadata support",
+                  "detail": "Update the worker greedy mesher and textures.js UV mapper to read [Meta:6] orientation bits so directional culinary blocks and wood grains rotate cleanly across arbitrary placements.",
+                  "dod": "4 adjacent directional blocks rotated at 0°, 90°, 180°, and 270° render without UV stretching or face bleeding."
+                },
+                {
+                  "id": "p1-code-4",
+                  "short": "Authoritative Rust 60Hz fixed-timestep & thermal/mass physics",
+                  "detail": "Move entity transforms, mass_tier impulse/restitution physics, and sparse active-heat fire propagation ([Temp:7]/[State:4]) into Rust, streaming compact state deltas over Tauri IPC.",
+                  "dod": "Light crates skitter and bounce while heavy boulders resist nudging; igniting dry foliage burns contiguous flammables while brownie/cornbread blocks stay intact."
+                }
+              ]
+            },
+            {
+              "id": "code-s2-1",
+              "epicId": "epic-2",
+              "listTitle": "List 2 — Sprint 2.1",
+              "title": "Sprint 2.1: Multi-Surface Local Gravity & Bevel Collision (Rust)",
+              "description": "Implement a signed-distance / multi-ray surface normal solver in Rust supporting smooth 1-sided flat, 2-sided 90° cliff edge, and 3-sided sharp corner gravity transitions.",
+              "tasks": [
+                {
+                  "id": "p1-code-5",
+                  "short": "1-, 2-, and 3-sided surface normal & bevel solver",
+                  "detail": "Sample nearby solid (!is_unobtrusive && !is_air) voxel faces within an adhesion radius around the entity collider to compute a continuous weighted local_up normal across flat faces, 90° cliff edges, and 3-face corners.",
+                  "dod": "Dynamic test capsule walks off a top plateau onto a vertical 90° wall and across a 3-sided corner onto the inverted underbelly without snagging or detaching."
+                },
+                {
+                  "id": "p1-code-6",
+                  "short": "Local-basis tangent kinematics & jump physics",
+                  "detail": "Refactor movement, ground friction, and jump impulses in Rust to operate in the entity tangent plane (local_forward, local_right, local_up) rather than world X/Y/Z.",
+                  "dod": "Pressing Jump while standing sideways on a vertical wall leaps outward along the wall normal and lands cleanly back onto the wall."
+                },
+                {
+                  "id": "p1-code-7",
+                  "short": "Island emits_gravity envelope & freefall boundary",
+                  "detail": "Expose gravity-field range parameters on island chunks so entities stepping or jumping beyond the outer gravity envelope transition predictably into freefall instead of orbiting empty space.",
+                  "dod": "Dynamic props and characters pushed past the island gravity boundary enter clean freefall while props pushed over a 90° edge adhere to the cliff face."
+                }
+              ]
+            },
+            {
+              "id": "code-s3-1",
+              "epicId": "epic-3",
+              "listTitle": "List 3 — Sprint 3.1",
+              "title": "Sprint 3.1: Kinematic Unobtrusive Voxel Sub-Grids",
+              "description": "Simulate moving voxel sub-grids tagged is_unobtrusive that pass through solid terrain while carrying and safely displacing organic entities without crushing them.",
+              "tasks": [
+                {
+                  "id": "p1-code-8",
+                  "short": "VoxelSubGrid entity & deterministic elevator path driver",
+                  "detail": "Define VoxelSubGrid in src-tauri/src/systems/ holding a local 3D voxel array (using shared 32-bit words), transform, and oscillating vertical path driver.",
+                  "dod": "Sub-grid voxel data routes through the existing greedy-mesher worker and interpolates smoothly between 60Hz Rust ticks."
+                },
+                {
+                  "id": "p1-code-9",
+                  "short": "Terrain phase-through collision bypass",
+                  "detail": "Bypass static chunk-to-sub-grid collision checks for voxels tagged is_unobtrusive: true so platforms rise cleanly out of solid dirt/stone and sink back beneath ground without breaking static blocks.",
+                  "dod": "Submerged elevator rises straight up through solid dirt with zero block destruction or holes left behind."
+                },
+                {
+                  "id": "p1-code-10",
+                  "short": "Carrier velocity inheritance & non-crushing ejection solver",
+                  "detail": "Inherit sub-grid frame velocity when organics ride on top; hand off support cleanly to terrain on descent; resolve overhead descent overlaps via lateral surface ejection or temporary pass-through phase.",
+                  "dod": "Standing directly underneath a descending platform on solid ground gently slides the player out to the side or phases safely with zero pinning or crush damage."
+                }
+              ]
+            },
+            {
+              "id": "code-s3-2",
+              "epicId": "epic-3",
+              "listTitle": "List 4 — Sprint 3.2",
+              "title": "Sprint 3.2: Unified Entity Controller & Body Swapping",
+              "description": "Route all movement through an abstract EntityController interface (\"If it moves, it's playable!\") to enable instant possession swapping between the human and test critter.",
+              "tasks": [
+                {
+                  "id": "p1-code-11",
+                  "short": "Abstract EntityController trait & command struct in Rust",
+                  "detail": "Create a shared EntityController interface accepting normalized commands (move_axes, jump, primary_interact, look_quaternion) consumed identically by player input and AI drivers.",
+                  "dod": "Both human character and test critter execute movement through the exact same Rust physics/controller pipeline."
+                },
+                {
+                  "id": "p1-code-12",
+                  "short": "Parameterized locomotion profiles & critter steering AI",
+                  "detail": "Define data-driven movement profiles (collider bounds, speed, jump force, adhesion strength) and implement a lightweight autonomous wander/edge-avoidance AI driver for the unpossessed critter.",
+                  "dod": "Unpossessed critter roams the plateau and traverses 90° edges autonomously using the same EntityController interface."
+                },
+                {
+                  "id": "p1-code-13",
+                  "short": "Atomic single-button consciousness possession swap",
+                  "detail": "Implement body-swapping keybind that rebinds player input commands to the targeted entity ID, transfers camera tracking, and hands the previous body over to idle/AI control without resetting velocities.",
+                  "dod": "Pressing swap mid-walk transfers control to the 4-legged critter immediately, allowing it to ride the unobtrusive elevator and walk upside-down."
+                }
+              ]
+            }
+          ]
+        },
+        "uiux": {
+          "summary": "Design contemporary, motion-comfort-tuned camera traversal for 90° gravity shifts and a minimalist, diegetic reticle that communicates material affordances without screen clutter.",
+          "sections": [
+            {
+              "id": "uiux-s2-2",
+              "epicId": "epic-2",
+              "listTitle": "List 1 — Sprint 2.2",
+              "title": "Sprint 2.2: Edge-Walking Camera & Input Frame UX",
+              "description": "Eliminate Euler gimbal lock on inverted surfaces and prevent disorienting WASD directional reversals when rounding 90° cliff edges.",
+              "tasks": [
+                {
+                  "id": "p1-uiux-1",
+                  "short": "Quaternion horizon-preserving camera rig (~0.25s slerp)",
+                  "detail": "Upgrade Three.js camera controller from Euler angles to a quaternion reference frame smoothly slerped toward authoritative local_up over a configurable 0.22s–0.30s ease-out curve.",
+                  "dod": "Standing upside-down on the island underbelly and looking straight up/down while spinning 360° produces zero gimbal lock or single-frame snaps."
+                },
+                {
+                  "id": "p1-uiux-2",
+                  "short": "Input-frame lock during 90° edge transitions",
+                  "detail": "Project WASD movement input onto the rotating tangent plane relative to camera look direction across edge transitions so holding W continuously walks smoothly over a cliff and down the wall.",
+                  "dod": "Holding only W (without touching the mouse) walks the character smoothly over a 90° edge and down the vertical wall without stalling or reversing."
+                },
+                {
+                  "id": "p1-uiux-3",
+                  "short": "Comfort settings & third-person spring-arm collision",
+                  "detail": "Add transition slerp speed, optional edge-drop FOV pulse, and peripheral horizon assist toggles in config_manager.js, plus a collision spring-arm check for third-person camera offsets.",
+                  "dod": "Rounding convex and concave 90° corners in third-person never clips the camera inside solid blocks, and live slider adjustments update responsiveness immediately."
+                }
+              ]
+            },
+            {
+              "id": "uiux-s4-2",
+              "epicId": "epic-4",
+              "listTitle": "List 2 — Sprint 4.2",
+              "title": "Sprint 4.2: Minimalist Action-Aware HUD",
+              "description": "Replace static wireframe highlights with a contextual center reticle driven by shared/constants.json material and entity tags.",
+              "tasks": [
+                {
+                  "id": "p1-uiux-4",
+                  "short": "Context-sensitive reticle for pushable, flammable & possessable targets",
+                  "detail": "Build a clean center reticle in src/interface/ that subtly morphs shape and tint when raycasting within range of mass_tier != immovable props, is_flammable != none blocks, or possessable creatures.",
+                  "dod": "Sweeping the reticle across air, solid stone, a wooden crate, dry foliage, and the test critter clearly differentiates each affordance without HUD clutter."
+                }
+              ]
+            }
+          ]
+        },
+        "assets": {
+          "summary": "Author the foundational 15–20 culinary and natural voxel textures via the JSON-to-PNG studio pipeline, pack them into the master runtime atlas, and configure custom shader passes for unobtrusive matter.",
+          "sections": [
+            {
+              "id": "assets-s4-1",
+              "epicId": "epic-4",
+              "listTitle": "List 1 — Sprint 4.1",
+              "title": "Sprint 4.1: Starter Culinary Voxel Atlas & Unobtrusive Shader",
+              "description": "Eliminate all debug magenta tiles by packing the 48×32 (3×2) starter block textures into the master atlas and configuring translucent rim-glow rendering for unobtrusive platforms.",
+              "tasks": [
+                {
+                  "id": "p1-assets-1",
+                  "short": "Generate & pack 15–20 starter 48×32 6-face PNG block textures",
+                  "detail": "Export Dirt, Grass Block, Stone, Wood, Frosted Brownie, Herb-Crusted Cornbread, Matcha Coffee Grounds, Dry Foliage, and 1–2 Unobtrusive Crystal blocks into the runtime master atlas mapped to shared/constants.json.",
+                  "dod": "All 15–20 starter textures render in-game with crisp nearest-neighbor filtering, zero magenta debug slots, and zero UV bleed seams."
+                },
+                {
+                  "id": "p1-assets-2",
+                  "short": "Alpha-blended emissive rim-glow material pass for unobtrusive blocks",
+                  "detail": "Configure Three.js WebGPURenderer (with WebGL2 fallback) so blocks with is_unobtrusive: true render in a dedicated semi-translucent, softly glowing shader pass.",
+                  "dod": "Unobtrusive matter elevators are visually unmistakable from solid terrain at a glance both above ground and while emerging through dirt."
+                }
+              ]
+            }
+          ]
+        },
+        "3d": {
+          "summary": "Replace placeholder entity bounding boxes with rigged Blockbench models and add wind-animated foliage across the Sandbox Sky Island.",
+          "sections": [
+            {
+              "id": "3d-s4-1",
+              "epicId": "epic-4",
+              "listTitle": "List 1 — Sprint 4.1",
+              "title": "Sprint 4.1: Blockbench Rigs & Swaying Foliage",
+              "description": "Integrate the hand-crafted Blockbench character and critter rigs wired to Rust velocity states, plus vertex-animated grass patches.",
+              "tasks": [
+                {
+                  "id": "p1-3d-1",
+                  "short": "Rigged Player Character model & locomotion state machine",
+                  "detail": "Replace the placeholder player box with the Blockbench Player Character rig and bind idle, walk, sprint, and jump animation clips to authoritative Rust velocity/grounded states.",
+                  "dod": "Player rig animates smoothly in third-person across flat ground, vertical walls, and inverted island undersides."
+                },
+                {
+                  "id": "p1-3d-2",
+                  "short": "Rigged Four-Legged Test Critter model & gait sync",
+                  "detail": "Attach the Blockbench four-legged critter rig to the possessable critter entity with synchronized trot, idle, and leap animations.",
+                  "dod": "Critter legs and body animate cleanly both during autonomous AI wandering and when directly possessed by the player."
+                },
+                {
+                  "id": "p1-3d-3",
+                  "short": "Instanced swaying grass patches with global wind uniform",
+                  "detail": "Model and scatter instanced Blockbench grass patches across top-layer turf blocks driven by a lightweight vertex-shader wind sway uniform.",
+                  "dod": "Grass patches across the plateau sway gently in sync with the high-altitude breeze without impacting frame time."
+                }
+              ]
+            }
+          ]
+        },
+        "sound": {
+          "summary": "Build a lightweight, zero-external-URL Web Audio API sound manager in src/engine/ triggered directly by Rust simulation events and material tags.",
+          "sections": [
+            {
+              "id": "sound-s4-2",
+              "epicId": "epic-4",
+              "listTitle": "List 1 — Sprint 4.2",
+              "title": "Sprint 4.2: Event-Driven Web Audio Soundscape",
+              "description": "Synthesize and trigger spatialized footsteps, mass-scaled impacts, gravity transition swells, unobtrusive elevator hums, and environmental loops.",
+              "tasks": [
+                {
+                  "id": "p1-sound-1",
+                  "short": "4-surface footsteps & mass_tier-scaled drop thuds",
+                  "detail": "Trigger distinct procedural/sample-based footstep and landing sounds for soil, stone, wood, and unobtrusive resonant chime surfaces, plus light vs. heavy impact thuds scaled by mass_tier.",
+                  "dod": "Walking across dirt, cornbread stone, wood, and the elevator yields 4 distinct sounds; dropping a crate vs. boulder produces distinct light/heavy thuds."
+                },
+                {
+                  "id": "p1-sound-2",
+                  "short": "90° gravity-shift wind swell & spatial unobtrusive elevator hum",
+                  "detail": "Play a subtle airy low-end pressure swell whenever local_up shifts across a cliff edge, and attach a steady ethereal hum to moving VoxelSubGrid elevators.",
+                  "dod": "Stepping over a cliff triggers the brief wind swell; riding or standing near the elevator plays a smooth ethereal hum with zero rock-grinding noise."
+                },
+                {
+                  "id": "p1-sound-3",
+                  "short": "Altitude wind ambience & active fire crackle loops",
+                  "detail": "Run a continuous high-altitude wind loop that swells near drop-offs or when inverted beneath the island, plus spatialized crackling fire loops on burning voxel clusters.",
+                  "dod": "Walking upside-down increases wind presence, and igniting dry foliage produces localized fire crackle audio until burned out."
+                }
+              ]
+            }
+          ]
+        },
+        "world": {
+          "summary": "Replace the temporary frontend radius island generator with an authoritative Rust-built Sandbox Sky Island course and atmospheric skybox lighting.",
+          "sections": [
+            {
+              "id": "world-s4-2",
+              "epicId": "epic-4",
+              "listTitle": "List 1 — Sprint 4.2",
+              "title": "Sprint 4.2: Sandbox Sky Island Course & Atmosphere",
+              "description": "Construct the deterministic Phase 1 test island in src-tauri/src/world/ showcasing all gravity surfaces, culinary biomes, unobtrusive shafts, and interactive props.",
+              "tasks": [
+                {
+                  "id": "p1-world-1",
+                  "short": "Atmospheric skybox silhouettes & multi-angle directional shadows",
+                  "detail": "Replace the flat sky background with an atmospheric skybox featuring distant hazy floating island silhouettes and wide-frustum directional shadows illuminating both plateaus and vertical cliffs.",
+                  "dod": "Standing sideways on a 90° cliff wall displays distant floating islands on the horizon and crisp block depth shadows across vertical surfaces."
+                },
+                {
+                  "id": "p1-world-2",
+                  "short": "Deterministic Rust Sandbox Sky Island terrain & culinary zones",
+                  "detail": "Replace frontend chunk_cache.js test generation with an authoritative Rust island featuring Frosted Brownie, Herb-Crusted Cornbread, and Matcha Coffee Grounds plateaus, sheer 90° cliffs, 3-sided corners, and a walkable inverted underbelly.",
+                  "dod": "Fresh launch streams a cohesive multi-tiered floating island with accessible 1-, 2-, and 3-sided traversal paths."
+                },
+                {
+                  "id": "p1-world-3",
+                  "short": "Vertical unobtrusive elevator shaft & interactive prop staging",
+                  "detail": "Embed a continuous vertical unobtrusive elevator passing through solid ground from the underbelly through the plateau, alongside staged crates, heavy boulders, dry foliage/wood piles, and the test critter.",
+                  "dod": "All Phase 1 mechanics (elevator phase-through, anti-crush test, prop pushing, fire ignition, and critter possession) are immediately playable in one cohesive island."
+                }
+              ]
+            }
+          ]
+        },
+        "story": {
+          "summary": "Establish the foundational sensory tone of the Sky Nations through diegetic culinary terrain storytelling and introduce the Consciousness Cluster premise (\"If it moves, it's playable!\") without heavy text exposition.",
+          "sections": [
+            {
+              "id": "story-s1-0",
+              "epicId": "epic-4",
+              "listTitle": "List 1 — World Framing",
+              "title": "Environmental & Consciousness Premise Framing",
+              "description": "Ground the player in a surreal floating culinary archipelago where physical properties and body-hopping consciousness set the stage for future career questlines.",
+              "tasks": [
+                {
+                  "id": "p1-story-1",
+                  "short": "Diegetic culinary biome contrast on the starter island",
+                  "detail": "Arrange Frosted Brownie (Sweet), Herb-Crusted Cornbread (Savory), and Matcha Coffee Grounds (Bitter) zones side-by-side on the Sandbox Island so players intuitively experience the three ideological food palettes through terrain materials.",
+                  "dod": "Each culinary zone is visually distinct by block palette and texture identity without requiring UI tutorial popups."
+                },
+                {
+                  "id": "p1-story-2",
+                  "short": "Experiential introduction to Consciousness Possession",
+                  "detail": "Frame the single-button swap between the human rig and the four-legged island critter as the mechanical foundation of the 9-person Consciousness Cluster.",
+                  "dod": "Swapping into the critter feels seamless and diegetically reinforces that any living creature in the world can be inhabited."
+                }
+              ]
+            }
+          ]
+        },
+        "misc": {
+          "summary": "Enforce PvP-ready Rust simulation performance benchmarks early and validate the entire Phase 1 Living Island experience through a single end-to-end playable run.",
+          "sections": [
+            {
+              "id": "misc-s1-2",
+              "epicId": "epic-1",
+              "listTitle": "List 1 — Benchmarks & QA",
+              "title": "Optimization Benchmarks & Phase 1 Playable Gate",
+              "description": "Verify Rust tick budgets under load and execute the complete end-to-end experiential Definition of Done checklist before advancing to Phase 2.",
+              "tasks": [
+                {
+                  "id": "p1-misc-1",
+                  "short": "Rust Criterion / tick budget benchmark (< 2.0ms under load)",
+                  "detail": "Add a timing/Criterion benchmark harness in src-tauri verifying the authoritative simulation tick stays under 2.0 ms per frame with 100 active dynamic/fire entities and 27 loaded 16³ chunks.",
+                  "dod": "Running cargo test / benchmark harness reports < 2.0 ms tick duration with zero IPC serialization stalls."
+                },
+                {
+                  "id": "p1-misc-2",
+                  "short": "Complete Phase 1 End-to-End Experiential Verification Run",
+                  "detail": "Launch a fresh session on the Sandbox Sky Island and complete every pillar in one continuous run: 90° wall & upside-down underbelly walk, riding the ghostly elevator through solid ground, zero-crush overhead test, pushing crates/boulders, burning dry foliage, and possessing the 4-legged critter.",
+                  "dod": "All Phase 1 experiential goals pass smoothly in a single unscripted play session with zero crashes or physics soft-locks."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "2": {
+      "number": 2,
+      "title": "Sky Farmer & Idler Loop",
+      "subtitle": "Not Yet Populated",
+      "populated": false
+    },
+    "3": {
+      "number": 3,
+      "title": "The 9 Careers & Sky Nations",
+      "subtitle": "Not Yet Populated",
+      "populated": false
+    },
+    "4": {
+      "number": 4,
+      "title": "Hybrid NPCs & Open-World Encounters",
+      "subtitle": "Not Yet Populated",
+      "populated": false
+    },
+    "5": {
+      "number": 5,
+      "title": "The Ground, Anarchy RvR & Nirvana",
+      "subtitle": "Not Yet Populated",
+      "populated": false
+    }
+  },
+  "taskStates": {}
+}

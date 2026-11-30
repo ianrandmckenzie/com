@@ -39,10 +39,11 @@ export function mountNav() {
     // Dev / non-baked environment: build the full HTML
     const pathSegments = window.location.pathname.split('/').filter(Boolean);
     const sectionSegment = pathSegments[0] === 'html' ? pathSegments[1] : pathSegments[0];
-    const section = (sectionSegment || filename).replace(/\.html$/, '');
+    const metadataSection = document.querySelector('meta[name="bc-section"]')?.content;
+    const section = metadataSection || (sectionSegment || filename).replace(/\.html$/, '');
     const isProofActive    = section === 'case-studies';
     const isAdvisoryActive = section === 'consulting';
-    const isLabsActive     = section === 'labs';
+    const isLabsActive     = section === 'labs' || section === 'game-labs';
     const isArticlesActive = section === 'articles';
     const isHomePage       = filename === 'index' || window.location.pathname === '/';
 
@@ -85,8 +86,8 @@ export function mountNav() {
     header.innerHTML = `
     <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
       <a href="/"
-         class="font-sans font-black text-lg tracking-tighter uppercase ${logoClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2">
-        <span class="${logoPrefixClass}">Ian R.</span> <span class="${isHomePage ? accentClass : ''}">McKenzie</span>
+         class="site-logo-wordmark font-sans font-black text-lg tracking-tighter uppercase ${logoClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2">
+        <span class="${logoPrefixClass}">Ian R.</span> <span class="site-logo-gradient">McKenzie</span>
       </a>
 
       <div class="flex items-center gap-3">

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive tools and prototypes from the Game Labs research portfolio.">
+    <title>Tools | Ian R. McKenzie</title>
+    <meta name="bc-label" content="Tools">
+    <meta name="bc-section" content="labs">
+    <script>
+      (function(){var p=localStorage.getItem('theme-preference');var d=document.documentElement;if(p==='light'){d.classList.remove('dark');}else if(p==='dark'){d.classList.add('dark');}else{if(!window.matchMedia('(prefers-color-scheme: light)').matches){d.classList.add('dark');}}})();
+    </script>
+    <link href="/style.css" rel="stylesheet">
+</head>
+<body class="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 font-sans leading-relaxed">
+    <main id="main-content" class="max-w-5xl mx-auto px-6 pt-4 md:pt-10 pb-20">
+        <header class="mb-16">
+            <div class="inline-block px-3 py-1 mb-6 text-[10px] font-mono font-bold tracking-[0.3em] text-purple-900 dark:text-purple-200 border border-purple-200 dark:border-purple-700 rounded uppercase bg-purple-50 dark:bg-purple-950/40">
+                Lab_Tools
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black mb-6 uppercase tracking-tighter">
+                Interactive <span class="text-purple-600 dark:text-purple-400">Tools</span>
+            </h1>
+            <p class="text-xl text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed border-l-2 border-purple-300 dark:border-purple-900 pl-6">
+                Small, focused instruments for testing game systems, authoring voxel assets, and making technical ideas tangible in the browser.
+            </p>
+        </header>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <a href="/roadmap" class="group relative md:col-span-2 block bg-slate-100 dark:bg-slate-950 border border-purple-300 dark:border-purple-300 p-8 hover:border-purple-500 transition-all shadow-2xl">
+                <span class="absolute top-4 right-4 px-2 py-1 bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-200 border border-purple-300 dark:border-purple-700 rounded font-mono text-[9px] font-bold tracking-widest uppercase">Pinned</span>
+                <div class="text-purple-700 dark:text-purple-300 font-mono text-[10px] tracking-widest uppercase mb-6">PINNED / DEVELOPMENT_TRACKING</div>
+                <h2 class="text-2xl font-bold mb-4 uppercase group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">Roadmap: Flavor Country</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-8">Track the phases, systems, and evolving priorities behind the Flavor Country worldbuilding project.</p>
+                <span class="text-[10px] font-black text-purple-700 dark:text-purple-200 uppercase tracking-widest">Open Roadmap →</span>
+            </a>
+
+            <a href="/cc_simulator" class="group block bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-8 hover:border-purple-500 transition-all shadow-2xl">
+                <div class="text-slate-600 dark:text-slate-300 font-mono text-[10px] tracking-widest uppercase mb-6">TOOL / COMBAT_SYSTEMS</div>
+                <h2 class="text-2xl font-bold mb-4 uppercase group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">Crowd Control Simulator</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-8">Explore force multiplication, interruption timing, coordinated control, and recovery loops in a compact combat pacing sandbox.</p>
+                <span class="text-[10px] font-black text-purple-700 dark:text-purple-200 uppercase tracking-widest">Open Tool →</span>
+            </a>
+
+            <a href="/voxel_json" class="group block bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-8 hover:border-purple-500 transition-all shadow-2xl">
+                <div class="text-slate-600 dark:text-slate-300 font-mono text-[10px] tracking-widest uppercase mb-6">TOOL / VOXEL_AUTHORING</div>
+                <h2 class="text-2xl font-bold mb-4 uppercase group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">Voxel JSON Editor</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-8">Paint cube faces, preview the resulting atlas, and export compact JSON and PNG assets for voxel-inspired workflows.</p>
+                <span class="text-[10px] font-black text-purple-700 dark:text-purple-200 uppercase tracking-widest">Open Tool →</span>
+            </a>
+        </div>
+    </main>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
