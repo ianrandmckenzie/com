@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Living Island — Development Progress Tracker</title>
+  <meta name="description" content="Living Island development roadmap and progress tracker.">
+  <meta name="bc-label" content="Development Roadmap">
+  <meta name="bc-section" content="game-labs">
+  <meta name="bc-type" content="Tools">
+  <link href="/style.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              950: '#090b0f',
+              900: '#0f131a',
+              850: '#141923',
+              800: '#1a202c',
+              750: '#212938',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f131a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #273042;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38445c;
+    }
+
+    /* Smooth CSS Grid Accordion Transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Custom tactical checkbox */
+    .tactical-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
+      border: 1.5px solid #475569;
+      border-radius: 4px;
+      background-color: #0f131a;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .tactical-checkbox:hover {
+      border-color: #34d399;
+    }
+    .tactical-checkbox:checked {
+      background-color: #10b981;
+      border-color: #10b981;
+    }
+    .tactical-checkbox:checked::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid #052e16;
+      border-bottom: 2px solid #052e16;
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
+    .tactical-checkbox.readonly-checkbox {
+      cursor: default;
+      opacity: 0.88;
+    }
+    .tactical-checkbox.readonly-checkbox:hover {
+      border-color: #475569;
+    }
+    .tactical-checkbox.readonly-checkbox:checked:hover {
+      border-color: #10b981;
+    }
+
+    /* Highlight pulse when jumped from Overview to Detailed Breakdown */
+    @keyframes targetPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); border-color: #10b981; }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); border-color: #10b981; }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .highlight-pulse {
+      animation: targetPulse 1.2s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-surface-950 text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 min-h-screen overflow-x-hidden flex flex-wrap content-start">
+
+  <!-- MOBILE TOP BAR (visible only on small screens) -->
+  <header class="md:hidden flex items-center justify-between px-3 py-2 bg-surface-900 border-b border-slate-800 shrink-0 z-30">
+    <div class="flex items-center gap-2">
+      <button id="mobileNavToggle" class="p-2 rounded-lg bg-surface-800 text-slate-300 hover:text-white border border-slate-700" aria-label="Toggle Menu">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <span class="font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold" id="mobileHeaderTitle">Phase 1 // World</span>
+    </div>
+  </header>
+
+  <!-- 1. FAR-LEFT VERTICAL PHASE RAIL (~56px wide) -->
+  <nav aria-label="Phase Selection" class="w-full md:w-[56px] bg-surface-950 border-b md:border-b-0 md:border-r border-slate-800/90 flex md:flex-col items-center justify-between px-2 py-1.5 md:py-3 shrink-0 z-20">
+    <!-- Top Phase Tabs: 1, 2, 3, 4, 5 -->
+    <div id="phaseRailTop" class="flex md:flex-col items-center gap-1.5 md:gap-2 w-auto md:w-full">
+      <!-- Populated via JS -->
+    </div>
+
+    <!-- Bottom Pinned Overall Progress Tracker Tab -->
+    <div class="flex md:flex-col items-center gap-2 md:w-full">
+      <div class="hidden md:block w-6 h-[1px] bg-slate-800 my-1"></div>
+      <button
+        id="trackerTabBtn"
+        title="Overall Progress Tracker"
+        aria-label="Overall Progress Tracker"
+        class="group relative w-10 h-10 rounded-lg flex items-center justify-center transition-all border border-transparent text-slate-400 hover:text-slate-100 hover:bg-surface-800"
+      >
+        <!-- Wireframe Rising Trendline / Chart Icon -->
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18" />
+          <path d="M7 15l4-4 3 3 6-7" />
+          <path d="M16 7h4v4" />
+        </svg>
+        <span class="hidden md:block pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-12 whitespace-nowrap bg-slate-900 text-slate-100 text-xs font-medium px-2.5 py-1.5 rounded-md border border-slate-700 shadow-xl z-50">
+          Overall Progress Tracker
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 2. SECONDARY CATEGORY SIDEBAR (~196px wide, visible when Phases 1-5 are selected) -->
+  <aside id="categorySidebar" class="hidden md:flex flex-col w-[205px] bg-surface-900 border-r border-slate-800/90 shrink-0 z-10 select-none">
+    <div class="px-4 py-3.5 border-b border-slate-800/90">
+      <div class="flex items-center justify-between">
+        <span id="sidebarPhaseLabel" class="font-mono text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">PHASE 1</span>
+      </div>
+      <h2 id="sidebarPhaseTitle" class="text-xs font-semibold text-slate-200 mt-0.5 truncate">The Living Island</h2>
+    </div>
+
+    <div id="categoryNavList" class="flex-1 overflow-y-auto py-2 px-2 space-y-1">
+      <!-- Categories: World, Story, Assets, 3D, Sound, Misc., UI/UX, Code -->
+    </div>
+
+    <div class="p-3 border-t border-slate-800/90 bg-surface-950/40">
+      <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
+        <span>Phase Progress</span>
+        <span id="sidebarPhasePercent" class="font-mono text-slate-200 font-medium">0%</span>
+      </div>
+      <div class="w-full h-1.5 bg-surface-800 rounded-full overflow-hidden">
+        <div id="sidebarPhaseBar" class="h-full bg-emerald-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MOBILE CATEGORY DRAWER OVERLAY -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-30 hidden md:hidden"></div>
+
+  <!-- 3. MAIN CONTENT AREA -->
+  <main id="mainContentArea" class="flex-1 min-h-screen overflow-y-auto bg-surface-950 relative">
+    <!-- Dynamically rendered view (Phase Category View OR Overall Progress Tracker Dashboard) -->
+  </main>
+
+  <!-- TOAST NOTIFICATION CONTAINER (Non-blocking feedback instead of alert/confirm) -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- HIDDEN FILE INPUT FOR JSON IMPORT -->
+  <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+
+  <script type="module" src="/main.js"></script>
+
+  <!-- Development-only CRUD editor -->
+  <div id="editorModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+    <form id="editorForm" class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl border border-slate-700 bg-surface-900 p-5 shadow-2xl">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <h2 id="editorModalTitle" class="text-base font-semibold text-slate-100"></h2>
+        <button type="button" id="editorCancelTop" class="text-slate-400 hover:text-slate-100 text-xl leading-none" aria-label="Close editor">&times;</button>
+      </div>
+      <div id="editorFields" class="space-y-3"></div>
+      <div class="flex justify-end gap-2 mt-5 pt-4 border-t border-slate-800">
+        <button type="button" id="editorCancelBtn" class="px-3 py-2 rounded-lg bg-surface-850 text-slate-300 border border-slate-700 text-xs">Cancel</button>
+        <button type="submit" class="px-3 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 text-xs">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 0. ENVIRONMENT DETECTION
+     * ============================================================================
+     */
+    const production = window.location.href.includes('ianrandmckenzie.com');
+
+    /**
+     * ============================================================================
+     * 1. ROADMAP DATA (loaded from progress.json; editable only in development)
+     * ============================================================================
+     */
+    let CATEGORIES = [];
+    let EPICS_META = [];
+    let ROADMAP_DATA = {};
+
+    /* Default data is intentionally kept in ./progress.json so exports can be
+       round-tripped without duplicating the roadmap in this HTML document. */
+
+    /**
+     * ============================================================================
+     * 2. INDEXEDDB PERSISTENCE LAYER (ProgressDB)
+     * ============================================================================
+     */
+    class ProgressDB {
+      constructor(dbName = 'VoxelRoadmapProgressDB', version = 3) {
+        this.dbName = dbName;
+        this.version = version;
+        this.db = null;
+        this.memoryFallback = {
+          progress: new Map(),
+          activity: [],
+          meta: new Map()
+        };
+        this.isFallback = false;
+      }
+
+      async init() {
+        if (production) {
+          this.isFallback = true;
+          return false;
+        }
+        if (!('indexedDB' in window)) {
+          this.isFallback = true;
+          return false;
+        }
+        return new Promise((resolve) => {
+          try {
+            const request = indexedDB.open(this.dbName, this.version);
+
+            request.onupgradeneeded = (event) => {
+              const db = event.target.result;
+              // Legacy cleanup if upgrading from v1
+              if (db.objectStoreNames.contains('taskStates')) {
+                db.deleteObjectStore('taskStates');
+              }
+              if (db.objectStoreNames.contains('activityLog')) {
+                db.deleteObjectStore('activityLog');
+              }
+              if (!db.objectStoreNames.contains('progress')) {
+                db.createObjectStore('progress', { keyPath: 'id' });
+              }
+              if (!db.objectStoreNames.contains('activity')) {
+                const logStore = db.createObjectStore('activity', { keyPath: 'logId', autoIncrement: true });
+                logStore.createIndex('timestamp', 'timestamp', { unique: false });
+              }
+              if (!db.objectStoreNames.contains('meta')) {
+                db.createObjectStore('meta', { keyPath: 'key' });
+              }
+              if (!db.objectStoreNames.contains('roadmap')) {
+                db.createObjectStore('roadmap', { keyPath: 'key' });
+              }
+            };
+
+            request.onsuccess = (event) => {
+              this.db = event.target.result;
+              resolve(true);
+            };
+
+            request.onerror = () => {
+              this.isFallback = true;
+              resolve(false);
+            };
+          } catch (err) {
+            this.isFallback = true;
+            resolve(false);
+          }
+        });
+      }
+
+      async getAllTaskStates() {
+        if (this.isFallback || !this.db) {
+          const map = {};
+          this.memoryFallback.progress.forEach((v, k) => { map[k] = v; });
+          return map;
+        }
+
+        return new Promise((resolve) => {
+          const tx = this.db.transaction('progress', 'readonly');
+          const store = tx.objectStore('progress');
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const map = {};
+            for (const row of req.result || []) {
+              map[row.id] = row;
+            }
+            resolve(map);
+          };
+          req.onerror = () => resolve({});
+        });
+      }
+
+      async getRoadmap() {
+        if (this.isFallback || !this.db) return this.memoryFallback.meta.get('roadmap') || null;
+        return new Promise((resolve) => {
+          const tx = this.db.transaction('roadmap', 'readonly');
+          const req = tx.objectStore('roadmap').get('current');
+          req.onsuccess = () => resolve(req.result?.value || null);
+          req.onerror = () => resolve(null);
+        });
+      }
+
+      async saveRoadmap(value) {
+        if (production) return;
+        if (this.isFallback || !this.db) {
+          this.memoryFallback.meta.set('roadmap', value);
+          return;
+        }
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction('roadmap', 'readwrite');
+          tx.objectStore('roadmap').put({ key: 'current', value });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('Unable to save roadmap'));
+        });
+      }
+
+      async getNavState() {
+        if (this.isFallback || !this.db) {
+          return this.memoryFallback.meta.get('navState') || null;
+        }
+        return new Promise((resolve) => {
+          const tx = this.db.transaction('meta', 'readonly');
+          const req = tx.objectStore('meta').get('navState');
+          req.onsuccess = () => resolve(req.result?.value || null);
+          req.onerror = () => resolve(null);
+        });
+      }
+
+      async setNavState(navValue) {
+        if (this.isFallback || !this.db) {
+          this.memoryFallback.meta.set('navState', navValue);
+          return;
+        }
+        return new Promise((resolve) => {
+          const tx = this.db.transaction('meta', 'readwrite');
+          tx.objectStore('meta').put({ key: 'navState', value: navValue });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      }
+
+      async setTaskState(id, checked, meta = {}) {
+        const record = {
+          id,
+          checked: Boolean(checked),
+          updatedAt: new Date().toISOString()
+        };
+
+        const logEntry = {
+          taskId: id,
+          checked: Boolean(checked),
+          label: meta.label || id,
+          category: meta.category || '',
+          phase: meta.phase || 1,
+          timestamp: record.updatedAt
+        };
+
+        if (this.isFallback || !this.db) {
+          this.memoryFallback.progress.set(id, record);
+          this.memoryFallback.activity.unshift(logEntry);
+          return record;
+        }
+
+        return new Promise((resolve) => {
+          const tx = this.db.transaction(['progress', 'activity'], 'readwrite');
+          tx.objectStore('progress').put(record);
+          tx.objectStore('activity').add(logEntry);
+          tx.oncomplete = () => resolve(record);
+          tx.onerror = () => resolve(record);
+        });
+      }
+
+      async removeTaskState(id) {
+        if (this.isFallback || !this.db) {
+          this.memoryFallback.progress.delete(id);
+          return;
+        }
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction('progress', 'readwrite');
+          tx.objectStore('progress').delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('Unable to remove task state'));
+        });
+      }
+
+      async getRecentActivity(limit = 15) {
+        if (this.isFallback || !this.db) {
+          return this.memoryFallback.activity.slice(0, limit);
+        }
+        return new Promise((resolve) => {
+          const tx = this.db.transaction('activity', 'readonly');
+          const store = tx.objectStore('activity');
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const all = req.result || [];
+            all.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            resolve(all.slice(0, limit));
+          };
+          req.onerror = () => resolve([]);
+        });
+      }
+
+      async bulkImport(rawData, logSource = 'Imported JSON backup') {
+        const normalizedEntries = [];
+        if (rawData && typeof rawData === 'object') {
+          for (const [key, val] of Object.entries(rawData)) {
+            if (typeof val === 'boolean') {
+              normalizedEntries.push({
+                id: key,
+                checked: val,
+                updatedAt: new Date().toISOString()
+              });
+            } else if (val && typeof val === 'object') {
+              const id = val.id || key;
+              normalizedEntries.push({
+                id,
+                checked: Boolean(val.checked),
+                updatedAt: val.updatedAt || new Date().toISOString()
+              });
+            }
+          }
+        }
+
+        if (this.isFallback || !this.db) {
+          this.memoryFallback.progress.clear();
+          normalizedEntries.forEach((item) => {
+            if (item && item.id) this.memoryFallback.progress.set(item.id, item);
+          });
+          return;
+        }
+        return new Promise((resolve) => {
+          const tx = this.db.transaction(['progress', 'activity'], 'readwrite');
+          const stateStore = tx.objectStore('progress');
+          stateStore.clear();
+          normalizedEntries.forEach((item) => {
+            if (item && item.id) {
+              stateStore.put(item);
+            }
+          });
+          tx.objectStore('activity').add({
+            taskId: 'system-import',
+            checked: true,
+            label: `${logSource} (${normalizedEntries.filter(e => e.checked).length} completed tasks)`,
+            category: 'System',
+            phase: 1,
+            timestamp: new Date().toISOString()
+          });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      }
+
+      async resetAll() {
+        if (this.isFallback || !this.db) {
+          this.memoryFallback.progress.clear();
+          this.memoryFallback.activity = [];
+          return;
+        }
+        return new Promise((resolve) => {
+          const tx = this.db.transaction(['progress', 'activity'], 'readwrite');
+          tx.objectStore('progress').clear();
+          tx.objectStore('activity').clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. APPLICATION STATE & HELPERS
+     * ============================================================================
+     */
+    const db = new ProgressDB();
+
+    const appState = {
+      activeView: 'phase', // 'phase' | 'tracker'
+      activePhase: 1,
+      activeCategory: 'world', // Default to World if no saved state in IndexedDB
+      taskStates: {}, // { [taskId]: { id, checked, updatedAt } }
+      expandedAccordions: new Set(), // Set of taskIds expanded in Overview cards
+      confirmResetArmed: false
+    };
+
+    function roadmapSnapshot() {
+      return {
+        version: 1,
+        categories: CATEGORIES,
+        epics: EPICS_META,
+        phases: ROADMAP_DATA
+      };
+    }
+
+    async function loadRoadmap() {
+      const response = await fetch('/roadmap/progress.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Unable to load roadmap data (${response.status})`);
+      const defaults = await response.json();
+      const stored = production ? null : await db.getRoadmap();
+      const storedPhases = stored?.phases;
+      const hasUsableStoredPhases = storedPhases && typeof storedPhases === 'object' && (
+        Array.isArray(storedPhases)
+          ? storedPhases.some(phase => phase && Number.isFinite(Number(phase.number)))
+          : Object.values(storedPhases).some(phase => phase && Number.isFinite(Number(phase.number)))
+      );
+      const source = hasUsableStoredPhases ? stored : defaults;
+      CATEGORIES = Array.isArray(source.categories) ? source.categories : [];
+      EPICS_META = Array.isArray(source.epics) ? source.epics : [];
+      const rawPhases = source.phases || {};
+      ROADMAP_DATA = Array.isArray(rawPhases)
+        ? Object.fromEntries(rawPhases.filter(phase => phase && Number.isFinite(Number(phase.number))).map(phase => [String(phase.number), phase]))
+        : rawPhases;
+      if (!CATEGORIES.length) throw new Error('Roadmap data has no categories');
+      Object.values(ROADMAP_DATA).forEach(phase => {
+        phase.categories ||= {};
+        CATEGORIES.forEach(category => {
+          phase.categories[category.id] ||= { summary: '', sections: [] };
+          phase.categories[category.id].sections ||= [];
+        });
+        phase.populated = Object.values(phase.categories).some(category => category.sections.length > 0);
+      });
+      const phaseNumbers = Object.keys(ROADMAP_DATA).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+      if (!phaseNumbers.length) throw new Error('Roadmap data has no phases');
+      if (!ROADMAP_DATA[appState.activePhase]) appState.activePhase = phaseNumbers[0];
+      if (!CATEGORIES.some(category => category.id === appState.activeCategory)) appState.activeCategory = CATEGORIES[0].id;
+      if (!production && (!stored || !hasUsableStoredPhases)) await db.saveRoadmap(roadmapSnapshot());
+    }
+
+    async function saveRoadmap() {
+      if (production) return;
+      Object.values(ROADMAP_DATA).forEach(phase => {
+        phase.populated = Object.values(phase.categories || {}).some(category => (category.sections || []).length > 0);
+      });
+      await db.saveRoadmap(roadmapSnapshot());
+      await renderApp();
+    }
+
+    function slugify(value) {
+      return String(value).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `item-${Date.now()}`;
+    }
+
+    function openEditorModal(title, fields) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('editorModal');
+        const form = document.getElementById('editorForm');
+        document.getElementById('editorModalTitle').textContent = title;
+        document.getElementById('editorFields').innerHTML = fields.map((field) => `
+          <label class="block text-xs text-slate-300">
+            <span class="block mb-1 font-medium">${escapeHtml(field.label)}${field.required ? ' *' : ''}</span>
+            ${field.multiline
+              ? `<textarea name="${escapeHtml(field.name)}" rows="4" class="w-full rounded-lg bg-surface-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"${field.required ? ' required' : ''}>${escapeHtml(field.value || '')}</textarea>`
+              : `<input name="${escapeHtml(field.name)}" value="${escapeHtml(field.value || '')}" class="w-full rounded-lg bg-surface-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"${field.required ? ' required' : ''} />`}
+          </label>
+        `).join('');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        const close = (value) => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          form.onsubmit = null;
+          resolve(value);
+        };
+        document.getElementById('editorCancelBtn').onclick = () => close(null);
+        document.getElementById('editorCancelTop').onclick = () => close(null);
+        modal.onclick = (event) => { if (event.target === modal) close(null); };
+        form.onsubmit = (event) => {
+          event.preventDefault();
+          const values = Object.fromEntries(new FormData(form).entries());
+          for (const field of fields) {
+            if (field.required && !String(values[field.name] || '').trim()) {
+              showToast(`${field.label} is required`, 'error');
+              return;
+            }
+            values[field.name] = String(values[field.name] || '').trim();
+          }
+          close(values);
+        };
+        form.querySelector('input, textarea')?.focus();
+      });
+    }
+
+    function allTaskIds() {
+      return Object.values(ROADMAP_DATA).flatMap(phase => Object.values(phase.categories || {})
+        .flatMap(category => (category.sections || []).flatMap(section => section.tasks || [])))
+        .map(task => task.id);
+    }
+
+    async function editPhase(phaseNum) {
+      const phase = ROADMAP_DATA[phaseNum];
+      const values = await openEditorModal(`Edit Phase ${phaseNum}`, [
+        { name: 'title', label: 'Phase title', value: phase.title, required: true },
+        { name: 'subtitle', label: 'Phase subtitle', value: phase.subtitle || '', multiline: true }
+      ]);
+      if (!values) return;
+      phase.title = values.title;
+      phase.subtitle = values.subtitle;
+      phase.populated = Object.keys(phase.categories || {}).length > 0;
+      await saveRoadmap();
+      showToast(`Updated Phase ${phaseNum}`);
+    }
+
+    async function createPhase() {
+      const numbers = Object.keys(ROADMAP_DATA).map(Number);
+      const number = Math.max(0, ...numbers) + 1;
+      const values = await openEditorModal(`Create Phase ${number}`, [
+        { name: 'title', label: 'Phase title', required: true },
+        { name: 'subtitle', label: 'Phase subtitle', multiline: true }
+      ]);
+      if (!values) return;
+      ROADMAP_DATA[number] = { number, title: values.title, subtitle: values.subtitle, populated: false, categories: {} };
+      await saveRoadmap();
+      showToast(`Created Phase ${number}`);
+    }
+
+    async function deletePhase(phaseNum) {
+      if (Object.keys(ROADMAP_DATA).length <= 1) return showToast('Keep at least one phase', 'error');
+      if (!window.confirm(`Delete Phase ${phaseNum} and all of its content?`)) return;
+      delete ROADMAP_DATA[phaseNum];
+      appState.activePhase = Number(Object.keys(ROADMAP_DATA)[0]);
+      await saveRoadmap();
+      showToast(`Deleted Phase ${phaseNum}`);
+    }
+
+    async function createCategory(phaseNum) {
+      const values = await openEditorModal('Create Category', [
+        { name: 'label', label: 'Category name', required: true },
+        { name: 'summary', label: 'Category summary', multiline: true }
+      ]);
+      if (!values) return;
+      const label = values.label;
+      const id = slugify(label);
+      if (CATEGORIES.some(category => category.id === id)) return showToast('That category already exists', 'error');
+      CATEGORIES.push({ id, label, nested: false });
+      Object.values(ROADMAP_DATA).forEach(phase => {
+        phase.categories ||= {};
+        phase.categories[id] = { summary: values.summary, sections: [] };
+      });
+      appState.activeCategory = id;
+      await saveRoadmap();
+      showToast(`Created ${label}`);
+    }
+
+    async function editCategory(categoryId, phaseNum = appState.activePhase) {
+      const category = CATEGORIES.find(item => item.id === categoryId);
+      if (!category) return;
+      const phaseCategory = ROADMAP_DATA[phaseNum]?.categories?.[categoryId];
+      const values = await openEditorModal(`Edit ${category.label}`, [
+        { name: 'label', label: 'Category name', value: category.label, required: true },
+        { name: 'summary', label: 'Category summary', value: phaseCategory?.summary || '', multiline: true }
+      ]);
+      if (!values) return;
+      category.label = values.label;
+      if (phaseCategory) phaseCategory.summary = values.summary;
+      await saveRoadmap();
+      showToast(`Updated ${values.label}`);
+    }
+
+    async function deleteCategory(categoryId) {
+      if (CATEGORIES.length <= 1) return showToast('Keep at least one category', 'error');
+      const category = CATEGORIES.find(item => item.id === categoryId);
+      if (!category || !window.confirm(`Delete ${category.label} from every phase?`)) return;
+      CATEGORIES = CATEGORIES.filter(item => item.id !== categoryId);
+      Object.values(ROADMAP_DATA).forEach(phase => { if (phase.categories) delete phase.categories[categoryId]; });
+      appState.activeCategory = CATEGORIES[0].id;
+      await saveRoadmap();
+      showToast(`Deleted ${category.label}`);
+    }
+
+    async function createSection(phaseNum, categoryId) {
+      const phase = ROADMAP_DATA[phaseNum];
+      phase.categories ||= {};
+      const category = phase.categories[categoryId] ||= { summary: '', sections: [] };
+      if (!category) return;
+      const values = await openEditorModal('Create Section', [
+        { name: 'title', label: 'Section title', required: true },
+        { name: 'description', label: 'Section description', multiline: true }
+      ]);
+      if (!values) return;
+      category.sections ||= [];
+      const id = `${categoryId}-${slugify(values.title)}-${Date.now()}`;
+      category.sections.push({ id, epicId: EPICS_META[0]?.id || '', listTitle: `List ${category.sections.length + 1}`, title: values.title, description: values.description, tasks: [] });
+      await saveRoadmap();
+      showToast('Created section');
+    }
+
+    async function editSection(phaseNum, categoryId, sectionId) {
+      const section = ROADMAP_DATA[phaseNum].categories?.[categoryId]?.sections.find(item => item.id === sectionId);
+      if (!section) return;
+      const values = await openEditorModal('Edit Section', [
+        { name: 'title', label: 'Section title', value: section.title, required: true },
+        { name: 'description', label: 'Section description', value: section.description || '', multiline: true }
+      ]);
+      if (!values) return;
+      section.title = values.title;
+      section.description = values.description;
+      await saveRoadmap();
+      showToast('Updated section');
+    }
+
+    async function deleteSection(phaseNum, categoryId, sectionId) {
+      const category = ROADMAP_DATA[phaseNum].categories?.[categoryId];
+      if (!category || !window.confirm('Delete this section and all its content?')) return;
+      category.sections = category.sections.filter(section => section.id !== sectionId);
+      await saveRoadmap();
+      showToast('Deleted section');
+    }
+
+    async function createTask(phaseNum, categoryId, sectionId) {
+      const section = ROADMAP_DATA[phaseNum].categories?.[categoryId]?.sections.find(item => item.id === sectionId);
+      if (!section) return;
+      const values = await openEditorModal('Create Task', [
+        { name: 'short', label: 'Task name', required: true },
+        { name: 'detail', label: 'Task detail', multiline: true },
+        { name: 'dod', label: 'Definition of done', multiline: true }
+      ]);
+      if (!values) return;
+      const idBase = `${slugify(categoryId)}-${slugify(values.short)}`;
+      const id = allTaskIds().includes(idBase) ? `${idBase}-${Date.now()}` : idBase;
+      section.tasks.push({ id, short: values.short, detail: values.detail, dod: values.dod });
+      await saveRoadmap();
+      showToast('Created task');
+    }
+
+    async function editTask(phaseNum, categoryId, sectionId, taskId) {
+      const task = ROADMAP_DATA[phaseNum].categories?.[categoryId]?.sections.find(item => item.id === sectionId)?.tasks.find(item => item.id === taskId);
+      if (!task) return;
+      const values = await openEditorModal('Edit Task', [
+        { name: 'short', label: 'Task name', value: task.short, required: true },
+        { name: 'detail', label: 'Task detail', value: task.detail, multiline: true },
+        { name: 'dod', label: 'Definition of done', value: task.dod, multiline: true }
+      ]);
+      if (!values) return;
+      task.short = values.short;
+      task.detail = values.detail;
+      task.dod = values.dod;
+      await saveRoadmap();
+      showToast('Updated task');
+    }
+
+    async function deleteTask(phaseNum, categoryId, sectionId, taskId) {
+      const section = ROADMAP_DATA[phaseNum].categories?.[categoryId]?.sections.find(item => item.id === sectionId);
+      if (!section || !window.confirm('Delete this task?')) return;
+      section.tasks = section.tasks.filter(task => task.id !== taskId);
+      delete appState.taskStates[taskId];
+      await db.removeTaskState(taskId);
+      await saveRoadmap();
+      showToast('Deleted task');
+    }
+
+    function persistNavSelection() {
+      db.setNavState({
+        activePhase: appState.activeView === 'tracker' ? 'overall' : appState.activePhase,
+        activeCategory: appState.activeCategory
+      });
+    }
+
+    function isTaskChecked(taskId) {
+      return Boolean(appState.taskStates[taskId]?.checked);
+    }
+
+    function getCategoryStats(phaseNum, categoryId) {
+      const phase = ROADMAP_DATA[phaseNum];
+      if (!phase || !phase.populated || !phase.categories?.[categoryId]) {
+        return { total: 0, completed: 0, percent: 0 };
+      }
+      const sections = phase.categories[categoryId].sections || [];
+      let total = 0;
+      let completed = 0;
+      for (const sec of sections) {
+        for (const task of sec.tasks) {
+          total++;
+          if (isTaskChecked(task.id)) completed++;
+        }
+      }
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+      return { total, completed, percent };
+    }
+
+    function getPhaseStats(phaseNum) {
+      const phase = ROADMAP_DATA[phaseNum];
+      if (!phase || !phase.populated) {
+        return { total: 0, completed: 0, percent: 0, categoriesCompleted: 0 };
+      }
+      let total = 0;
+      let completed = 0;
+      let categoriesCompleted = 0;
+      for (const cat of CATEGORIES) {
+        const stats = getCategoryStats(phaseNum, cat.id);
+        total += stats.total;
+        completed += stats.completed;
+        if (stats.total > 0 && stats.completed === stats.total) {
+          categoriesCompleted++;
+        }
+      }
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+      return { total, completed, percent, categoriesCompleted };
+    }
+
+    function getEpicStats(epicId) {
+      let total = 0;
+      let completed = 0;
+      for (const phase of Object.values(ROADMAP_DATA)) {
+        for (const cat of CATEGORIES) {
+          const sections = phase.categories?.[cat.id]?.sections || [];
+          for (const sec of sections) {
+            if (sec.epicId === epicId) {
+              for (const task of sec.tasks || []) {
+                total++;
+                if (isTaskChecked(task.id)) completed++;
+              }
+            }
+          }
+        }
+      }
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+      return { total, completed, percent };
+    }
+
+    function findTaskMeta(taskId) {
+      for (const pKey of Object.keys(ROADMAP_DATA)) {
+        const phase = ROADMAP_DATA[pKey];
+        if (!phase.populated) continue;
+        for (const cat of CATEGORIES) {
+          const sections = phase.categories[cat.id]?.sections || [];
+          for (const sec of sections) {
+            const found = sec.tasks.find(t => t.id === taskId);
+            if (found) {
+              return {
+                task: found,
+                section: sec,
+                category: cat.label,
+                categoryId: cat.id,
+                phase: Number(pKey)
+              };
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-950/95 border-rose-700 text-rose-200'
+        : 'bg-slate-900/95 border-emerald-700/80 text-emerald-200';
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-lg border text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-200 flex items-center gap-2 ${colors}`;
+      el.innerHTML = `
+        <span class="w-1.5 h-1.5 rounded-full ${type === 'error' ? 'bg-rose-400' : 'bg-emerald-400'}"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 200);
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * ============================================================================
+     * 4. RENDERING ENGINE
+     * ============================================================================
+     */
+    function renderPhaseRail() {
+      const container = document.getElementById('phaseRailTop');
+      const phaseNumbers = Object.keys(ROADMAP_DATA).map(Number).sort((a, b) => a - b);
+      container.innerHTML = phaseNumbers.map((num) => {
+        const isActive = appState.activeView === 'phase' && appState.activePhase === num;
+        const stats = getPhaseStats(num);
+        const isComplete = stats.total > 0 && stats.completed === stats.total;
+
+        return `
+          <button
+            data-phase="${num}"
+            title="Phase ${num}: ${escapeHtml(ROADMAP_DATA[num].title)}"
+            class="phase-tab-btn relative w-9 h-9 md:w-10 md:h-10 rounded-lg font-mono text-sm font-semibold transition-all flex items-center justify-center border ${
+              isActive
+                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/60 shadow-inner'
+                : 'bg-surface-900/60 text-slate-400 border-slate-800/80 hover:text-slate-100 hover:bg-surface-800'
+            }"
+          >
+            ${num}
+            ${isComplete ? '<span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      // Update Overall Progress Tracker button state
+      const trackerBtn = document.getElementById('trackerTabBtn');
+      if (appState.activeView === 'tracker') {
+        trackerBtn.className = 'group relative w-10 h-10 rounded-lg flex items-center justify-center transition-all border bg-emerald-500/15 text-emerald-300 border-emerald-500/60';
+      } else {
+        trackerBtn.className = 'group relative w-10 h-10 rounded-lg flex items-center justify-center transition-all border border-transparent text-slate-400 hover:text-slate-100 hover:bg-surface-800';
+      }
+    }
+
+    function renderCategorySidebar() {
+      const sidebar = document.getElementById('categorySidebar');
+      const mobileHeaderTitle = document.getElementById('mobileHeaderTitle');
+
+      if (appState.activeView === 'tracker') {
+        sidebar.classList.add('hidden');
+        sidebar.classList.remove('md:flex');
+        mobileHeaderTitle.textContent = 'OVERALL PROGRESS TRACKER';
+        return;
+      }
+
+      sidebar.classList.remove('hidden');
+      sidebar.classList.add('md:flex');
+
+      const phase = ROADMAP_DATA[appState.activePhase];
+      document.getElementById('sidebarPhaseLabel').textContent = `PHASE ${phase.number}`;
+      document.getElementById('sidebarPhaseTitle').textContent = phase.title;
+
+      const activeCatObj = CATEGORIES.find(c => c.id === appState.activeCategory);
+      mobileHeaderTitle.textContent = `PHASE ${phase.number} // ${activeCatObj ? activeCatObj.label.toUpperCase() : ''}`;
+
+      const navList = document.getElementById('categoryNavList');
+      navList.innerHTML = `${!production ? `<button type="button" data-create-category="${phase.number}" class="w-full mb-2 px-3 py-2 rounded-lg text-left text-xs text-emerald-300 border border-dashed border-emerald-800/70 hover:bg-emerald-950/40">+ New category</button>` : ''}${CATEGORIES.map((cat) => {
+        const isActive = appState.activeCategory === cat.id;
+        const stats = getCategoryStats(appState.activePhase, cat.id);
+        const isAllDone = stats.total > 0 && stats.completed === stats.total;
+
+        if (cat.nested) {
+          return `
+            <button
+              data-category="${cat.id}"
+              style="padding-left: 28px;"
+              class="cat-nav-btn relative w-full flex items-center justify-between pr-3 py-1.5 rounded-lg text-left text-[12px] transition-all border ${
+                isActive
+                  ? 'bg-surface-800/90 text-slate-100 font-semibold border-slate-700/90 shadow-xs'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-surface-850/70 border-transparent font-normal'
+              }"
+            >
+              <span aria-hidden="true" class="absolute left-3.5 top-0 bottom-0 w-px bg-slate-800"></span>
+              <span aria-hidden="true" class="absolute left-3.5 top-1/2 w-2 h-px bg-slate-700"></span>
+              <span class="truncate">${escapeHtml(cat.label)}</span>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded ${
+                stats.total === 0
+                  ? 'text-slate-600 bg-surface-950/50'
+                  : isAllDone
+                    ? 'text-emerald-300 bg-emerald-950/80 border border-emerald-800/60'
+                    : isActive
+                      ? 'text-slate-200 bg-surface-900'
+                      : 'text-slate-500 bg-surface-950/60'
+              }">
+                ${stats.completed}/${stats.total}
+              </span>
+              ${!production ? `<span class="ml-1 flex gap-1"><button type="button" data-edit-category="${cat.id}" class="text-slate-500 hover:text-emerald-300" aria-label="Edit ${escapeHtml(cat.label)}">✎</button><button type="button" data-delete-category="${cat.id}" class="text-slate-500 hover:text-rose-300" aria-label="Delete ${escapeHtml(cat.label)}">×</button></span>` : ''}
+            </button>
+          `;
+        }
+
+        return `
+          <button
+            data-category="${cat.id}"
+            class="cat-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-[13px] transition-all border ${
+              isActive
+                ? 'bg-surface-800 text-white font-semibold border-slate-700/90 shadow-xs'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-surface-850/70 border-transparent font-medium'
+            }"
+          >
+            <span class="truncate">${escapeHtml(cat.label)}</span>
+            <span class="font-mono text-[11px] px-1.5 py-0.5 rounded ${
+              stats.total === 0
+                ? 'text-slate-600 bg-surface-950/50'
+                : isAllDone
+                  ? 'text-emerald-300 bg-emerald-950/80 border border-emerald-800/60'
+                  : isActive
+                    ? 'text-slate-200 bg-surface-900'
+                    : 'text-slate-500 bg-surface-950/60'
+            }">
+              ${stats.completed}/${stats.total}
+            </span>
+            ${!production ? `<span class="ml-1 flex gap-1"><button type="button" data-edit-category="${cat.id}" class="text-slate-500 hover:text-emerald-300" aria-label="Edit ${escapeHtml(cat.label)}">✎</button><button type="button" data-delete-category="${cat.id}" class="text-slate-500 hover:text-rose-300" aria-label="Delete ${escapeHtml(cat.label)}">×</button></span>` : ''}
+          </button>
+        `;
+      }).join('')}`;
+
+      const pStats = getPhaseStats(appState.activePhase);
+      document.getElementById('sidebarPhasePercent').textContent = `${pStats.percent}% (${pStats.completed}/${pStats.total})`;
+      document.getElementById('sidebarPhaseBar').style.width = `${pStats.percent}%`;
+    }
+
+    function renderPhaseCategoryView() {
+      const main = document.getElementById('mainContentArea');
+      const phase = ROADMAP_DATA[appState.activePhase];
+      const catObj = CATEGORIES.find(c => c.id === appState.activeCategory) || CATEGORIES[0];
+
+      // Handle Phases 2 through 5 (Intentionally Left Blank / Ready for Future JSON)
+      if (!phase.populated) {
+        main.innerHTML = `
+          <div class="max-w-5xl mx-auto px-5 md:px-10 py-8 md:py-12 h-full flex flex-col">
+            <header class="border-b border-slate-800/90 pb-5 mb-8">
+              <div class="flex items-center gap-2 font-mono text-xs text-slate-500 uppercase tracking-wider mb-1">
+                <span>PHASE ${phase.number}</span>
+                <span>/</span>
+                <span>${escapeHtml(catObj.label)}</span>
+              </div>
+              <h1 class="text-2xl md:text-3xl font-bold text-slate-100 tracking-tight">${escapeHtml(catObj.label)}</h1>
+              <p class="text-sm text-slate-400 mt-1">${escapeHtml(phase.title)}</p>
+            </header>
+
+            <div class="flex-1 flex items-center justify-center">
+              <div class="max-w-md w-full rounded-xl bg-surface-900/70 border border-dashed border-slate-800 p-8 text-center">
+                <div class="w-11 h-11 rounded-lg bg-surface-850 border border-slate-700/80 mx-auto flex items-center justify-center font-mono text-sm font-bold text-slate-400 mb-4">
+                  P${phase.number}
+                </div>
+                <h2 class="text-base font-semibold text-slate-200">Phase ${phase.number} — Not Yet Populated</h2>
+                <p class="text-xs text-slate-400 leading-relaxed mt-2">
+                  This phase (<span class="text-slate-300 font-medium">${escapeHtml(phase.title)}</span>) is intentionally left blank while Phase 1: The Living Island is in active production.
+                </p>
+                <div class="mt-6">
+                  ${!production ? `<div class="flex flex-wrap justify-center gap-2 mb-3"><button type="button" data-create-section="${phase.number}|${catObj.id}" class="px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-medium transition-colors">+ Add section</button><button type="button" data-edit-phase="${phase.number}" class="px-3 py-2 rounded-lg bg-surface-850 hover:bg-surface-800 text-slate-200 border border-slate-700 text-xs font-medium transition-colors">Edit phase</button></div>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const catData = phase.categories[catObj.id];
+      const catStats = getCategoryStats(phase.number, catObj.id);
+
+      // Build OVERVIEW horizontal task list cards (List 1, List 2, List 3...)
+      const overviewCardsHtml = catData.sections.map((section) => {
+        const secDone = section.tasks.filter(t => isTaskChecked(t.id)).length;
+        const secTotal = section.tasks.length;
+
+        const rowsHtml = section.tasks.map((task) => {
+          const checked = isTaskChecked(task.id);
+          const isExpanded = appState.expandedAccordions.has(task.id);
+
+          return `
+            <div class="border-b border-slate-800/80 last:border-b-0">
+              <div class="flex items-start gap-2.5 px-3 py-2.5 hover:bg-surface-800/50 transition-colors">
+                <!-- Left: Checkbox -->
+                <input
+                  type="checkbox"
+                  data-task-id="${task.id}"
+                  ${checked ? 'checked' : ''}
+                  ${production ? 'disabled aria-readonly="true"' : ''}
+                  aria-label="Mark ${escapeHtml(task.short)} complete"
+                  class="task-checkbox tactical-checkbox mt-0.5 ${production ? 'readonly-checkbox' : ''}"
+                />
+
+                <!-- Middle: Short Description (click toggles accordion) -->
+                <button
+                  type="button"
+                  data-accordion-toggle="${task.id}"
+                  class="accordion-btn flex-1 text-left text-xs leading-snug transition-colors ${
+                    checked ? 'line-through text-slate-500' : 'text-slate-200 hover:text-white'
+                  }"
+                >
+                  ${escapeHtml(task.short)}
+                </button>
+
+                ${!production ? `<div class="flex items-center gap-1"><button type="button" data-edit-task="${phase.number}|${catObj.id}|${section.id}|${task.id}" class="text-[10px] text-slate-500 hover:text-emerald-300" aria-label="Edit task">✎</button><button type="button" data-delete-task="${phase.number}|${catObj.id}|${section.id}|${task.id}" class="text-[10px] text-slate-500 hover:text-rose-300" aria-label="Delete task">×</button></div>` : ''}
+                <!-- Right: Accordion Chevron Toggle -->
+                <button
+                  type="button"
+                  data-accordion-toggle="${task.id}"
+                  aria-expanded="${isExpanded}"
+                  title="Expand task details"
+                  class="accordion-btn p-1 -mr-1 rounded text-slate-400 hover:text-emerald-300 hover:bg-surface-750/60 transition-colors shrink-0"
+                >
+                  <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-emerald-400' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Inline Expandable Drawer -->
+              <div class="accordion-content ${isExpanded ? 'open' : ''}">
+                <div class="accordion-inner bg-surface-950/75 px-3.5 border-t border-slate-800/60">
+                  <div class="py-2.5 space-y-2">
+                    <p class="text-[11px] text-slate-300 leading-relaxed">${escapeHtml(task.detail)}</p>
+                    <div class="rounded bg-emerald-950/30 border border-emerald-800/40 px-2.5 py-1.5">
+                      <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-semibold block mb-0.5">Manual DoD</span>
+                      <p class="text-[11px] text-emerald-100/90 leading-snug">${escapeHtml(task.dod)}</p>
+                    </div>
+                    <div class="flex justify-end">
+                      <button
+                        type="button"
+                        data-jump-detail="${task.id}"
+                        class="jump-detail-btn font-mono text-[10px] text-slate-400 hover:text-emerald-300 underline underline-offset-2"
+                      >
+                        Jump to breakdown ↓
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="flex-1 min-w-[270px] max-w-full rounded-xl bg-surface-900 border border-slate-800/95 shadow-sm flex flex-col overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-surface-850/90 border-b border-slate-800 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 block">${escapeHtml(section.listTitle)}</span>
+                <h3 class="text-xs font-semibold text-slate-100 truncate" title="${escapeHtml(section.title)}">${escapeHtml(section.title)}</h3>
+              </div>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-surface-950 text-slate-300 border border-slate-800 shrink-0">
+                ${secDone}/${secTotal}
+              </span>
+            </div>
+            <div class="divide-y divide-slate-800/60">
+              ${rowsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Build DETAILED BREAKDOWN Sections (Summary + Section One, Section Two, etc.)
+      const detailedSectionsHtml = catData.sections.map((section, idx) => {
+        const epicObj = EPICS_META.find(e => e.id === section.epicId);
+        const taskCardsHtml = section.tasks.map((task) => {
+          const checked = isTaskChecked(task.id);
+          return `
+            <div
+              id="detail-${task.id}"
+              class="rounded-lg bg-surface-900/90 border ${
+                checked ? 'border-emerald-800/50 bg-emerald-950/10' : 'border-slate-800/90'
+              } p-4 transition-all"
+            >
+              <div class="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  data-task-id="${task.id}"
+                  ${checked ? 'checked' : ''}
+                  ${production ? 'disabled aria-readonly="true"' : ''}
+                  aria-label="Complete ${escapeHtml(task.short)}"
+                  class="task-checkbox tactical-checkbox mt-0.5 ${production ? 'readonly-checkbox' : ''}"
+                />
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-sm font-semibold ${checked ? 'line-through text-slate-400' : 'text-slate-100'}">
+                      ${escapeHtml(task.short)}
+                    </h4>
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-950 text-slate-400 border border-slate-800">
+                      ${escapeHtml(task.id.toUpperCase())}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed mt-1.5">
+                    ${escapeHtml(task.detail)}
+                  </p>
+                  <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-start gap-2">
+                    <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800/50 shrink-0 mt-0.5">
+                      DoD
+                    </span>
+                    <p class="text-xs text-slate-300/95 leading-relaxed">
+                      ${escapeHtml(task.dod)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="pt-6 border-t border-slate-800/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-surface-850 text-emerald-400 border border-slate-700/80">
+                  Section ${idx + 1}
+                </span>
+                <h3 class="text-base md:text-lg font-bold text-slate-100">${escapeHtml(section.title)}</h3>
+              </div>
+              <div class="flex items-center gap-2">${epicObj ? `<span class="font-mono text-[11px] text-slate-400">${escapeHtml(epicObj.code)}: ${escapeHtml(epicObj.title)}</span>` : ''}${!production ? `<button type="button" data-create-task="${phase.number}|${catObj.id}|${section.id}" class="text-xs text-emerald-300 hover:text-emerald-200">+ Task</button><button type="button" data-edit-section="${phase.number}|${catObj.id}|${section.id}" class="text-xs text-slate-500 hover:text-emerald-300">Edit</button><button type="button" data-delete-section="${phase.number}|${catObj.id}|${section.id}" class="text-xs text-slate-500 hover:text-rose-300">Delete</button>` : ''}</div>
+            </div>
+            <p class="text-xs md:text-sm text-slate-400 leading-relaxed mb-4">
+              ${escapeHtml(section.description)}
+            </p>
+            <div class="space-y-3">
+              ${taskCardsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      main.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 py-6 md:py-8 space-y-8">
+          <!-- CATEGORY HEADER -->
+          <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800/90 pb-5">
+            <div>
+              <div class="flex items-center gap-2 font-mono text-xs text-emerald-400 uppercase tracking-wider mb-1">
+                <span>Phase ${phase.number}: ${escapeHtml(phase.title)}</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">${escapeHtml(catObj.label)}</h1>
+            </div>
+
+            <div class="w-full sm:w-56 bg-surface-900 border border-slate-800 rounded-xl p-3">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-slate-400 font-medium">Category Progress</span>
+                <span class="font-mono text-emerald-400 font-semibold">${catStats.completed}/${catStats.total} (${catStats.percent}%)</span>
+              </div>
+              <div class="w-full h-2 bg-surface-950 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-500 transition-all duration-300 rounded-full" style="width: ${catStats.percent}%"></div>
+              </div>
+            </div>
+          </header>
+
+          <!-- TOP SECTION: OVERVIEW (Horizontal Grid of Sprint/Section Task Lists) -->
+          <section aria-label="Overview Task Lists">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-mono text-xs uppercase tracking-[0.18em] text-slate-400 font-semibold">
+                OVERVIEW
+              </h2>
+              <div class="flex items-center gap-2">
+                ${!production ? `<button type="button" data-create-section="${phase.number}|${catObj.id}" class="font-mono text-[11px] text-emerald-300 hover:text-emerald-200 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-800/60">+ Section</button>` : ''}
+                <button
+                  type="button"
+                  id="expandAllBtn"
+                  class="font-mono text-[11px] text-slate-400 hover:text-slate-200 px-2 py-1 rounded bg-surface-900 border border-slate-800 transition-colors"
+                >
+                  Expand All
+                </button>
+                <button
+                  type="button"
+                  id="collapseAllBtn"
+                  class="font-mono text-[11px] text-slate-400 hover:text-slate-200 px-2 py-1 rounded bg-surface-900 border border-slate-800 transition-colors"
+                >
+                  Collapse All
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 items-start">
+              ${overviewCardsHtml}
+            </div>
+          </section>
+
+          <!-- BOTTOM SECTION: DETAILED BREAKDOWN (Summary + Sections) -->
+          <article aria-label="Detailed Breakdown" class="space-y-6 pt-2 pb-12">
+            <div class="rounded-xl bg-surface-900/80 border border-slate-800/90 p-5">
+              <h2 class="font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold mb-2">
+                Summary
+              </h2>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                ${escapeHtml(catData.summary)}
+              </p>
+            </div>
+
+            ${detailedSectionsHtml}
+          </article>
+        </div>
+      `;
+    }
+
+    async function renderOverallTrackerView() {
+      const main = document.getElementById('mainContentArea');
+      const p1Stats = getPhaseStats(1);
+      const recentLogs = await db.getRecentActivity(12);
+
+      // Determine active sprint focus (first sprint with incomplete tasks)
+      let activeFocusTitle = 'All Phase 1 Tasks Complete!';
+      outer: for (const phase of Object.values(ROADMAP_DATA)) {
+        for (const cat of CATEGORIES) {
+          const sections = phase.categories?.[cat.id]?.sections || [];
+          for (const sec of sections) {
+            if (sec.tasks.some(t => !isTaskChecked(t.id))) {
+              activeFocusTitle = sec.title;
+              break outer;
+            }
+          }
+        }
+      }
+
+      // Phase-by-phase breakdown cards
+      const phasesHtml = Object.keys(ROADMAP_DATA).map(Number).sort((a, b) => a - b).map((num) => {
+        const p = ROADMAP_DATA[num];
+        const st = getPhaseStats(num);
+        return `
+          <div class="rounded-xl bg-surface-900 border ${p.populated ? 'border-slate-800' : 'border-slate-800/50 opacity-70'} p-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded ${
+                  p.populated ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40' : 'bg-surface-850 text-slate-500 border border-slate-800'
+                }">P${num}</span>
+                <span class="text-sm font-semibold text-slate-100 truncate">${escapeHtml(p.title)}</span>
+              </div>
+              <span class="font-mono text-xs ${p.populated ? 'text-slate-300' : 'text-slate-500'} shrink-0">
+                ${p.populated ? `${st.completed}/${st.total} (${st.percent}%)` : 'Pending'}
+              </span>
+              ${!production ? `<span class="flex gap-1"><button type="button" data-edit-phase="${num}" class="text-xs text-slate-500 hover:text-emerald-300">Edit</button><button type="button" data-delete-phase="${num}" class="text-xs text-slate-500 hover:text-rose-300">Delete</button></span>` : ''}
+            </div>
+            <div class="w-full h-2 bg-surface-950 rounded-full overflow-hidden">
+              <div class="h-full ${p.populated ? 'bg-emerald-500' : 'bg-slate-700'} transition-all duration-300 rounded-full" style="width: ${st.percent}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Category completion matrix
+      const catMatrixHtml = CATEGORIES.map((cat) => {
+        const st = getCategoryStats(1, cat.id);
+        return `
+          <button
+            type="button"
+            data-jump-category="${cat.id}"
+            class="jump-cat-btn w-full text-left rounded-xl bg-surface-900 hover:bg-surface-850 border border-slate-800 hover:border-slate-700 p-3.5 transition-all group"
+          >
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-semibold text-slate-200 group-hover:text-emerald-300 transition-colors">${escapeHtml(cat.label)}</span>
+              <span class="font-mono text-slate-400">${st.completed}/${st.total} <span class="text-slate-500">(${st.percent}%)</span></span>
+            </div>
+            <div class="w-full h-2 bg-surface-950 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-500 transition-all duration-300 rounded-full" style="width: ${st.percent}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Epic milestone cards
+      const epicsHtml = EPICS_META.map((epic) => {
+        const st = getEpicStats(epic.id);
+        return `
+          <div class="rounded-xl bg-surface-900 border border-slate-800 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-mono text-[11px] font-semibold text-emerald-400">${escapeHtml(epic.code)}</span>
+                <span class="font-mono text-xs text-slate-300 font-semibold">${st.percent}%</span>
+              </div>
+              <h4 class="text-xs font-semibold text-slate-100 leading-snug mb-3">${escapeHtml(epic.title)}</h4>
+            </div>
+            <div>
+              <div class="w-full h-1.5 bg-surface-950 rounded-full overflow-hidden mb-1.5">
+                <div class="h-full bg-emerald-500 transition-all duration-300 rounded-full" style="width: ${st.percent}%"></div>
+              </div>
+              <span class="font-mono text-[10px] text-slate-500">${st.completed} of ${st.total} deliverables verified</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Activity log rows
+      const activityHtml = recentLogs.length === 0
+        ? `<p class="text-xs text-slate-500 py-4 text-center">No IndexedDB activity recorded yet. Check off any task in Phase 1 to begin tracking.</p>`
+        : recentLogs.map((log) => {
+            const dt = new Date(log.timestamp);
+            const timeStr = isNaN(dt.getTime())
+              ? ''
+              : dt.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+            return `
+              <div class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-800/80 last:border-b-0 text-xs">
+                <div class="flex items-start gap-2 min-w-0">
+                  <span class="mt-1 w-2 h-2 rounded-full shrink-0 ${log.checked ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+                  <div class="min-w-0">
+                    <p class="text-slate-200 truncate">
+                      <span class="font-mono text-[10px] uppercase mr-1.5 ${log.checked ? 'text-emerald-400' : 'text-amber-400'}">
+                        ${log.checked ? 'DONE' : 'REOPENED'}
+                      </span>
+                      ${escapeHtml(log.label)}
+                    </p>
+                    <span class="font-mono text-[10px] text-slate-500">${escapeHtml(log.category)}</span>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] text-slate-500 shrink-0">${escapeHtml(timeStr)}</span>
+              </div>
+            `;
+          }).join('');
+
+      main.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 py-6 md:py-8 space-y-8 pb-14">
+          <!-- HEADER -->
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/90 pb-5">
+            <div>
+              <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider block mb-1">
+                Executive Telemetry // IndexedDB Synced
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Overall Progress Tracker</h1>
+            </div>
+            <button
+              type="button"
+              id="headerExportProgressBtn"
+              class="self-start sm:self-auto px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-medium transition-colors"
+            >
+              Export Progress
+            </button>
+          </header>
+
+          <!-- TOP KPI ROW -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-xl bg-surface-900 border border-slate-800 p-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 block">Phase 1 Completion</span>
+              <div class="text-2xl font-bold text-emerald-400 font-mono mt-1">${p1Stats.percent}%</div>
+              <span class="text-xs text-slate-500 mt-1 block">The Living Island Bedrock</span>
+            </div>
+
+            <div class="rounded-xl bg-surface-900 border border-slate-800 p-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 block">Tasks Completed</span>
+              <div class="text-2xl font-bold text-white font-mono mt-1">${p1Stats.completed} <span class="text-base text-slate-500">/ ${p1Stats.total}</span></div>
+              <span class="text-xs text-slate-500 mt-1 block">Persisted in IndexedDB</span>
+            </div>
+
+            <div class="rounded-xl bg-surface-900 border border-slate-800 p-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 block">Categories Cleared</span>
+              <div class="text-2xl font-bold text-white font-mono mt-1">${p1Stats.categoriesCompleted} <span class="text-base text-slate-500">/ ${CATEGORIES.length}</span></div>
+              <span class="text-xs text-slate-500 mt-1 block">Across Phase 1 disciplines</span>
+            </div>
+
+            <div class="rounded-xl bg-surface-900 border border-slate-800 p-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 block">Next Active Focus</span>
+              <div class="text-xs font-semibold text-slate-100 mt-1.5 line-clamp-2 leading-snug">${escapeHtml(activeFocusTitle)}</div>
+            </div>
+          </section>
+
+          <!-- EPIC MILESTONE CARDS -->
+          <section class="space-y-3">
+            <h2 class="font-mono text-xs uppercase tracking-wider text-slate-400 font-semibold">Phase 1 Epic Milestones</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${epicsHtml}
+            </div>
+          </section>
+
+          <!-- TWO-COLUMN: CATEGORY MATRIX & PHASE BREAKDOWN -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <section class="lg:col-span-2 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-mono text-xs uppercase tracking-wider text-slate-400 font-semibold">Category Completion Matrix (Click to Inspect)</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${catMatrixHtml}
+              </div>
+            </section>
+
+            <section class="space-y-3">
+              <h2 class="font-mono text-xs uppercase tracking-wider text-slate-400 font-semibold">Roadmap Phases (1–5)</h2>
+              <div class="space-y-3">
+                ${phasesHtml}
+                ${!production ? `<button type="button" data-create-phase aria-label="Create phase" title="Create phase" class="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-xl leading-none text-emerald-300 border border-emerald-500/50 hover:bg-emerald-500/25">+</button>` : ''}
+              </div>
+            </section>
+          </div>
+
+          <!-- RECENT ACTIVITY LOG & DATA MANAGEMENT -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <section class="lg:col-span-2 rounded-xl bg-surface-900 border border-slate-800 p-5">
+              <h2 class="font-mono text-xs uppercase tracking-wider text-slate-400 font-semibold mb-3">Recent IndexedDB Activity Log</h2>
+              <div>
+                ${activityHtml}
+              </div>
+            </section>
+
+            <section class="rounded-xl bg-surface-900 border border-slate-800 p-5 flex flex-col justify-between space-y-4">
+              <div>
+                <h2 class="font-mono text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Storage & Backup</h2>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Checkbox states are saved automatically to your browser's local <code class="font-mono text-slate-300">VoxelRoadmapProgressDB</code> IndexedDB store. Export a JSON snapshot anytime to back up or transfer progress.
+                </p>
+              </div>
+
+              <div class="space-y-2.5 pt-2">
+                <button
+                  type="button"
+                  id="exportJsonBtn"
+                  class="w-full py-2 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-medium transition-colors"
+                >
+                  Export JSON Backup
+                </button>
+                <button
+                  type="button"
+                  id="importJsonBtn"
+                  class="w-full py-2 px-3 rounded-lg bg-surface-850 hover:bg-surface-800 text-slate-200 border border-slate-700 text-xs font-medium transition-colors"
+                >
+                  Import JSON Backup
+                </button>
+                <button
+                  type="button"
+                  id="resetProgressBtn"
+                  class="w-full py-2 px-3 rounded-lg bg-rose-950/40 hover:bg-rose-950/70 text-rose-300 border border-rose-800/50 text-xs font-medium transition-colors"
+                >
+                  ${appState.confirmResetArmed ? 'Click Again to Confirm Full Reset' : 'Reset All Progress'}
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    async function renderApp() {
+      renderPhaseRail();
+      renderCategorySidebar();
+      if (appState.activeView === 'tracker') {
+        await renderOverallTrackerView();
+      } else {
+        renderPhaseCategoryView();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 5. INTERACTION HANDLERS & NAVIGATION
+     * ============================================================================
+     */
+    function exportProgressJson() {
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        app: 'Living Island Progress Tracker',
+        categories: CATEGORIES,
+        epics: EPICS_META,
+        phases: ROADMAP_DATA,
+        progress: appState.taskStates
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported progress.json');
+    }
+
+    function switchToPhase(phaseNum, categoryId = null) {
+      appState.activeView = 'phase';
+      appState.activePhase = phaseNum;
+      if (categoryId) {
+        appState.activeCategory = categoryId;
+      }
+      appState.confirmResetArmed = false;
+      persistNavSelection();
+      closeMobileDrawer();
+      renderApp();
+    }
+
+    function openMobileDrawer() {
+      const sidebar = document.getElementById('categorySidebar');
+      const backdrop = document.getElementById('mobileDrawerBackdrop');
+      if (appState.activeView === 'tracker') return;
+      sidebar.classList.remove('hidden');
+      sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'flex', 'z-40', 'shadow-2xl');
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeMobileDrawer() {
+      const sidebar = document.getElementById('categorySidebar');
+      const backdrop = document.getElementById('mobileDrawerBackdrop');
+      sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'z-40', 'shadow-2xl');
+      if (window.innerWidth < 768) {
+        sidebar.classList.add('hidden');
+      }
+      backdrop.classList.add('hidden');
+    }
+
+    // Delegated Event Listeners
+    document.addEventListener('click', async (e) => {
+      if (production) {
+        const writeControl = e.target.closest('[data-create-phase],[data-edit-phase],[data-delete-phase],[data-create-category],[data-edit-category],[data-delete-category],[data-create-section],[data-edit-section],[data-delete-section],[data-create-task],[data-edit-task],[data-delete-task]');
+        if (writeControl) return;
+      }
+      const createPhaseBtn = e.target.closest('[data-create-phase]');
+      if (createPhaseBtn) { await createPhase(); return; }
+      const editPhaseBtn = e.target.closest('[data-edit-phase]');
+      if (editPhaseBtn) { await editPhase(Number(editPhaseBtn.dataset.editPhase)); return; }
+      const deletePhaseBtn = e.target.closest('[data-delete-phase]');
+      if (deletePhaseBtn) { await deletePhase(Number(deletePhaseBtn.dataset.deletePhase)); return; }
+      const createCategoryBtn = e.target.closest('[data-create-category]');
+      if (createCategoryBtn) { await createCategory(Number(createCategoryBtn.dataset.createCategory)); return; }
+      const editCategoryBtn = e.target.closest('[data-edit-category]');
+      if (editCategoryBtn) { await editCategory(editCategoryBtn.dataset.editCategory, appState.activePhase); return; }
+      const deleteCategoryBtn = e.target.closest('[data-delete-category]');
+      if (deleteCategoryBtn) { await deleteCategory(deleteCategoryBtn.dataset.deleteCategory); return; }
+      const createSectionBtn = e.target.closest('[data-create-section]');
+      if (createSectionBtn) { const [phase, category] = createSectionBtn.dataset.createSection.split('|'); await createSection(Number(phase), category); return; }
+      const editSectionBtn = e.target.closest('[data-edit-section]');
+      if (editSectionBtn) { const [phase, category, section] = editSectionBtn.dataset.editSection.split('|'); await editSection(Number(phase), category, section); return; }
+      const deleteSectionBtn = e.target.closest('[data-delete-section]');
+      if (deleteSectionBtn) { const [phase, category, section] = deleteSectionBtn.dataset.deleteSection.split('|'); await deleteSection(Number(phase), category, section); return; }
+      const createTaskBtn = e.target.closest('[data-create-task]');
+      if (createTaskBtn) { const [phase, category, section] = createTaskBtn.dataset.createTask.split('|'); await createTask(Number(phase), category, section); return; }
+      const editTaskBtn = e.target.closest('[data-edit-task]');
+      if (editTaskBtn) { const [phase, category, section, task] = editTaskBtn.dataset.editTask.split('|'); await editTask(Number(phase), category, section, task); return; }
+      const deleteTaskBtn = e.target.closest('[data-delete-task]');
+      if (deleteTaskBtn) { const [phase, category, section, task] = deleteTaskBtn.dataset.deleteTask.split('|'); await deleteTask(Number(phase), category, section, task); return; }
+
+      // 1. Phase Rail Tab Click
+      const phaseBtn = e.target.closest('.phase-tab-btn');
+      if (phaseBtn) {
+        const pNum = Number(phaseBtn.dataset.phase);
+        switchToPhase(pNum);
+        return;
+      }
+
+      // 2. Overall Progress Tracker Tab Click
+      if (e.target.closest('#trackerTabBtn')) {
+        appState.activeView = 'tracker';
+        appState.confirmResetArmed = false;
+        persistNavSelection();
+        closeMobileDrawer();
+        await renderApp();
+        return;
+      }
+
+      // 3. Category Sidebar Navigation Click
+      const catBtn = e.target.closest('.cat-nav-btn');
+      if (catBtn) {
+        appState.activeView = 'phase';
+        appState.activeCategory = catBtn.dataset.category;
+        persistNavSelection();
+        closeMobileDrawer();
+        renderApp();
+        return;
+      }
+
+      // 4. Accordion Toggle in Overview Cards
+      const accBtn = e.target.closest('.accordion-btn');
+      if (accBtn) {
+        const taskId = accBtn.dataset.accordionToggle;
+        if (appState.expandedAccordions.has(taskId)) {
+          appState.expandedAccordions.delete(taskId);
+        } else {
+          appState.expandedAccordions.add(taskId);
+        }
+        renderPhaseCategoryView();
+        return;
+      }
+
+      // 5. Jump from Overview Drawer to Detailed Breakdown
+      const jumpDetailBtn = e.target.closest('.jump-detail-btn');
+      if (jumpDetailBtn) {
+        const taskId = jumpDetailBtn.dataset.jumpDetail;
+        const targetEl = document.getElementById(`detail-${taskId}`);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetEl.classList.remove('highlight-pulse');
+          void targetEl.offsetWidth; // trigger reflow
+          targetEl.classList.add('highlight-pulse');
+        }
+        return;
+      }
+
+      // 6. Expand / Collapse All Accordions
+      if (e.target.closest('#expandAllBtn')) {
+        const catData = ROADMAP_DATA[appState.activePhase]?.categories?.[appState.activeCategory];
+        catData?.sections.forEach(s => s.tasks.forEach(t => appState.expandedAccordions.add(t.id)));
+        renderPhaseCategoryView();
+        return;
+      }
+      if (e.target.closest('#collapseAllBtn')) {
+        appState.expandedAccordions.clear();
+        renderPhaseCategoryView();
+        return;
+      }
+
+      // 7. Jump from Overall Tracker Category Matrix to Category View
+      const jumpCatBtn = e.target.closest('.jump-cat-btn');
+      if (jumpCatBtn) {
+        switchToPhase(1, jumpCatBtn.dataset.jumpCategory);
+        return;
+      }
+
+      // 8. Export JSON Backup
+      if (e.target.closest('#headerExportProgressBtn') || e.target.closest('#exportJsonBtn')) {
+        exportProgressJson();
+        return;
+      }
+
+      // 9. Trigger JSON Import File Picker
+      if (e.target.closest('#importJsonBtn')) {
+        document.getElementById('importFileInput').click();
+        return;
+      }
+
+      // 10. Two-Step Safe Reset Progress (No confirm() dialog used)
+      if (e.target.closest('#resetProgressBtn')) {
+        if (!appState.confirmResetArmed) {
+          appState.confirmResetArmed = true;
+          await renderOverallTrackerView();
+          setTimeout(() => {
+            if (appState.confirmResetArmed) {
+              appState.confirmResetArmed = false;
+              if (appState.activeView === 'tracker') renderOverallTrackerView();
+            }
+          }, 4000);
+          return;
+        }
+        await db.resetAll();
+        appState.taskStates = {};
+        appState.confirmResetArmed = false;
+        showToast('All IndexedDB progress cleared');
+        await renderApp();
+        return;
+      }
+    });
+
+    // Checkbox Change Listener (Immediate IndexedDB Write + UI Sync)
+    document.addEventListener('change', async (e) => {
+      if (e.target.classList.contains('task-checkbox')) {
+        if (production) {
+          e.preventDefault();
+          e.target.checked = isTaskChecked(e.target.dataset.taskId);
+          return;
+        }
+        const taskId = e.target.dataset.taskId;
+        const checked = e.target.checked;
+        const meta = findTaskMeta(taskId);
+
+        const record = await db.setTaskState(taskId, checked, {
+          label: meta?.task.short || taskId,
+          category: meta?.category || '',
+          phase: meta?.phase || 1
+        });
+
+        appState.taskStates[taskId] = record;
+        await renderApp();
+      }
+    });
+
+    // JSON Import File Handler
+    document.getElementById('importFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const states = parsed.progress || parsed.taskStates || {};
+        if (typeof states !== 'object' || Array.isArray(states)) {
+          throw new Error('Invalid backup structure');
+        }
+        if (!production && parsed.phases && parsed.categories) {
+          CATEGORIES = parsed.categories;
+          EPICS_META = parsed.epics || [];
+          ROADMAP_DATA = parsed.phases;
+          Object.values(ROADMAP_DATA).forEach(phase => {
+            phase.categories ||= {};
+            CATEGORIES.forEach(category => {
+              phase.categories[category.id] ||= { summary: '', sections: [] };
+              phase.categories[category.id].sections ||= [];
+            });
+          });
+          await db.saveRoadmap(roadmapSnapshot());
+        }
+        await db.bulkImport(states, 'Imported JSON backup');
+        appState.taskStates = await db.getAllTaskStates();
+        showToast('Progress restored from JSON');
+        await renderApp();
+      } catch (err) {
+        showToast('Invalid JSON backup file', 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    // Mobile Drawer Toggle
+    document.getElementById('mobileNavToggle').addEventListener('click', openMobileDrawer);
+    document.getElementById('mobileDrawerBackdrop').addEventListener('click', closeMobileDrawer);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) {
+        closeMobileDrawer();
+        renderCategorySidebar();
+      }
+    });
+
+    /**
+     * ============================================================================
+     * 6. INITIALIZATION
+     * ============================================================================
+     */
+    async function seedInitialProgressIfEmpty() {
+      const existing = await db.getAllTaskStates();
+      if (Object.keys(existing).length > 0) {
+        return existing;
+      }
+
+      try {
+        const res = await fetch('./progress.json', { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = await res.json();
+          const states = parsed.progress || parsed.taskStates || {};
+          if (states && typeof states === 'object' && !Array.isArray(states)) {
+            await db.bulkImport(states, 'Seeded from ./progress.json');
+            return await db.getAllTaskStates();
+          }
+        }
+      } catch (err) {
+        // ./progress.json absent or running over file:// protocol — fail gracefully
+      }
+      return existing;
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await db.init();
+      try {
+        await loadRoadmap();
+      } catch (err) {
+        document.getElementById('mainContentArea').innerHTML = '<div class="p-8 text-rose-300">Unable to load roadmap data.</div>';
+        return;
+      }
+
+      // 1. Restore last-selected Phase & Category tab from IndexedDB
+      const savedNav = await db.getNavState();
+      if (savedNav) {
+        if (savedNav.activePhase === 'overall') {
+          appState.activeView = 'tracker';
+        } else if (ROADMAP_DATA[Number(savedNav.activePhase)]) {
+          appState.activeView = 'phase';
+          appState.activePhase = Number(savedNav.activePhase);
+        }
+        if (savedNav.activeCategory && CATEGORIES.some(c => c.id === savedNav.activeCategory)) {
+          appState.activeCategory = savedNav.activeCategory;
+        }
+      }
+
+      // 2. Load stored progress or seed from ./progress.json on first visit
+      appState.taskStates = await seedInitialProgressIfEmpty();
+
+      await renderApp();
+    });
+  </script>
+</body>
+</html>

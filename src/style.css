@@ -12,3 +12,25 @@
 html, body {
   overscroll-behavior: none;
 }
+
+.site-logo-gradient {
+  background-image: linear-gradient(90deg, #3b82f6, #22c55e);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.site-logo-wordmark {
+  font-weight: 900;
+}
+
+#site-header .site-logo-wordmark,
+#site-header nav,
+#site-header nav a {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+#site-header nav a {
+  font-weight: 800;
+}

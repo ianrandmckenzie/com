@@ -5,8 +5,11 @@ const SECTION_LABELS = {
   'case-studies': 'The_Proof',
   'consulting':   'Advisory',
   'labs':         'Game_Labs',
+  'game-labs':    'Game_Labs',
   'articles':     'Articles',
+  'comedy':       'Comedy',
 };
+const SECTION_HREFS = { 'game-labs': '/labs' };
 
 export function mountBreadcrumbs() {
   // Skip if already baked by the post-build script
@@ -21,9 +24,19 @@ export function mountBreadcrumbs() {
   const currentLabel = document.querySelector('meta[name="bc-label"]')?.content;
   if (!currentLabel) return;
 
+  const section = document.querySelector('meta[name="bc-section"]')?.content;
+  const type = document.querySelector('meta[name="bc-type"]')?.content;
+
   const segments = pathname.replace(/^\//, '').split('/').filter(Boolean);
 
   const crumbs = [{ label: 'Home', href: '/' }];
+  if (section && !segments.includes(section)) {
+    crumbs.push({ label: SECTION_LABELS[section] ?? section, href: SECTION_HREFS[section] ?? `/${section}` });
+  }
+  if (type) {
+    const typeHref = type.toLowerCase() === 'tools' ? '/labs/tools' : (section ? (SECTION_HREFS[section] ?? `/${section}`) : undefined);
+    crumbs.push({ label: type, href: typeHref });
+  }
   for (let i = 0; i < segments.length; i++) {
     const seg    = segments[i];
     const isLast = i === segments.length - 1;
@@ -44,7 +57,7 @@ export function mountBreadcrumbs() {
       }
       return `
         <li>
-          <a href="${crumb.href}"
+          <a href="${crumb.href ?? '#'}"
              class="text-slate-600 dark:text-slate-50 hover:text-slate-800 dark:hover:text-white font-mono text-[10px] uppercase tracking-widest transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2">
             ${crumb.label}
           </a>
@@ -56,7 +69,7 @@ export function mountBreadcrumbs() {
   const nav = document.createElement('nav');
   nav.id = 'site-breadcrumbs';
   nav.setAttribute('aria-label', 'Breadcrumb');
-  nav.className = 'bg-slate-50 dark:bg-black border-b border-slate-200 dark:border-slate-700';
+  nav.className = 'w-full basis-full bg-slate-50 dark:bg-black border-b border-slate-200 dark:border-slate-700';
   nav.innerHTML = `
     <div class="max-w-5xl mx-auto px-6 py-2.5">
       <ol class="flex items-center gap-2 flex-wrap" role="list">${items}</ol>
