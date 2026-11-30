@@ -201,6 +201,7 @@ const FOOTER_DEFAULT = FOOTER_CONFIG[''];
 
 function buildFooterHtml(filename) {
   const slug   = filename.replace(/\.html$/, '');
+  if (slug === 'index' || slug === 'consulting') return '';
   const config = FOOTER_CONFIG[slug] ?? FOOTER_DEFAULT;
   return `<footer id="site-footer" class="site-footer basis-full w-full py-20 border-t border-slate-200 dark:border-slate-700 text-center bg-slate-50 dark:bg-black px-3">
   <div class="text-slate-600 dark:text-slate-300 text-[10px] font-mono tracking-[0.4em] uppercase mb-4">
@@ -245,7 +246,7 @@ function processFile(filePath) {
   html = html.replace(/(<body[^>]*>)/, `$1${afterBody}`);
 
   // Insert footer right before </body>
-  html = html.replace(/<\/body>/, `${footerHtml}\n</body>`);
+  html = html.replace(/<\/body>/, `${footerHtml ? `${footerHtml}\n` : ''}</body>`);
 
   // Standalone pages live in public/ during development. Point them at the
   // Vite source module there, then use the hashed production bundle in docs/.

@@ -13,7 +13,9 @@ window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', ()
 
 mountNav();
 mountBreadcrumbs();
-mountFooter();
+// Landing and consulting pages end with their own final call to action.
+const pageName = window.location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+if (pageName !== 'index' && pageName !== 'consulting') mountFooter();
 
 // Insert <wbr> after underscores in any visible text so snake_cased strings
 // break cleanly after the underscore on narrow/tablet viewports.
