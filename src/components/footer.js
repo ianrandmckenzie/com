@@ -1,44 +1,77 @@
 const FOOTER_CONFIG = {
-  'index':        { tagline: 'Integrity • Stability • Performance',  byline: '© 2026 Ian R. McKenzie | All Rights Reserved' },
-  '':             { tagline: 'Integrity • Stability • Performance',  byline: '© 2026 Ian R. McKenzie | All Rights Reserved' },
-  'case-studies': { tagline: 'Integrity • Stability • Performance',  byline: '© 2026 Ian R. McKenzie | Specialized Solutions Architecture' },
-  'case-study':   { tagline: 'End_of_Document',                       byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
-  'jane-sites':   { tagline: 'End_of_Document',                       byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
-  'failureunit':  { tagline: 'End_of_Document',                       byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
-  'consulting':   { tagline: 'Stability • Performance • Revenue',    byline: '© 2026 Ian R. McKenzie | Specialized Technical Solutions Architecture' },
-  'labs':         { tagline: 'Rigor • Research • Precision',         byline: '© 2026 Ian R. McKenzie | Systems Research &amp; Development' },
-  'spiral':       { tagline: 'End_of_Lab_Write-Up',                  byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
-  'voxel':        { tagline: 'End_of_Lab_Write-Up',                  byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
+  'index':        { tagline: 'Integrity • Stability • Performance', byline: '© 2026 Ian R. McKenzie | All Rights Reserved' },
+  '':             { tagline: 'Integrity • Stability • Performance', byline: '© 2026 Ian R. McKenzie | All Rights Reserved' },
+  'case-studies': { tagline: 'Integrity • Stability • Performance', byline: '© 2026 Ian R. McKenzie | Specialized Solutions Architecture' },
+  'case-study':   { tagline: 'End_of_Document', byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
+  'jane-sites':   { tagline: 'End_of_Document', byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
+  'failureunit':  { tagline: 'End_of_Document', byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
+  'consulting':   { tagline: 'Stability • Performance • Revenue', byline: '© 2026 Ian R. McKenzie | Specialized Technical Solutions Architecture' },
+  'labs':         { tagline: 'Rigor • Research • Precision', byline: '© 2026 Ian R. McKenzie | Systems Research &amp; Development' },
+  'spiral':       { tagline: 'End_of_Lab_Write-Up', byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
+  'voxel':        { tagline: 'End_of_Lab_Write-Up', byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
 };
 
 const DEFAULT = FOOTER_CONFIG[''];
 
 export function mountFooter() {
-  // Skip creation if already baked in by the post-build script
   if (document.getElementById('site-footer')) return;
 
   const filename = window.location.pathname.split('/').pop().replace(/\.html$/, '') || '';
   const config = FOOTER_CONFIG[filename] ?? DEFAULT;
-
   const footer = document.createElement('footer');
   footer.id = 'site-footer';
-  footer.className = 'site-footer basis-full w-full py-20 border-t border-slate-200 dark:border-slate-700 text-center bg-slate-50 dark:bg-black px-3';
+  footer.className = 'site-footer bg-slate-950 text-slate-300 border-t border-slate-800/80 selection:bg-purple-500/30 selection:text-white';
   footer.innerHTML = `
-    <div class="text-slate-600 dark:text-slate-300 text-[10px] font-mono tracking-[0.4em] uppercase mb-4">
-      ${config.tagline}
+    <div class="max-w-6xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-slate-800/80">
+        <div class="md:col-span-5 space-y-4">
+          <a href="/" class="inline-block text-white font-semibold text-lg tracking-tight">Ian R. McKenzie<span class="text-emerald-400">.</span></a>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">Building fast web applications, scalable architecture, and search-driven growth strategies by day. Exploring game design, illustration, and live comedy after hours.</p>
+          <div class="pt-2"><a href="https://calendar.app.google/a5fbXY4mx42AB6uT6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Available for builds &amp; audits</a></div>
+        </div>
+        <div class="md:col-span-2 space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>Services</h3>
+          <ul class="space-y-2.5 text-sm text-slate-400"><li><a href="/consulting" class="hover:text-emerald-400 transition-colors">Web &amp; App Dev</a></li><li><a href="/consulting" class="hover:text-emerald-400 transition-colors">UI/UX Systems</a></li><li><a href="/consulting" class="hover:text-emerald-400 transition-colors">SEO &amp; GEO</a></li><li><a href="/consulting" class="hover:text-emerald-400 transition-colors">Technical Audits</a></li></ul>
+        </div>
+        <div class="md:col-span-2 space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-sky-400"></span>Work &amp; Notes</h3>
+          <ul class="space-y-2.5 text-sm text-slate-400"><li><a href="/case-studies" class="hover:text-sky-400 transition-colors">Case Studies</a></li><li><a href="/articles" class="hover:text-sky-400 transition-colors">Architecture</a></li><li><a href="/articles" class="hover:text-sky-400 transition-colors">Engineering Notes</a></li><li><a href="https://github.com/ianrandmckenzie" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">Open Source</a></li></ul>
+        </div>
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-purple-400"></span>Labs</h3>
+          <ul class="space-y-2.5 text-sm text-slate-400"><li><a href="/labs" class="hover:text-purple-400 transition-colors inline-flex items-center gap-1.5">Project Dev Logs <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">Active</span></a></li><li><a href="/labs/tools" class="hover:text-purple-400 transition-colors">Technical Prototypes</a></li><li><a href="/illustrations" class="hover:text-purple-400 transition-colors">Illustrations</a></li><li><a href="/labs" class="hover:text-purple-400 transition-colors">Shader &amp; Mechanic Proofs</a></li></ul>
+        </div>
+      </div>
+      <div class="pt-10 pb-8">
+        <div class="relative rounded-xl bg-slate-900/60 border border-slate-800/80 p-6 overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-400 via-sky-400 to-purple-400 opacity-75"></div>
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-1"><div class="flex items-center gap-2.5">
+              <span class="text-xs font-semibold uppercase tracking-widest bg-gradient-to-r from-emerald-300 via-sky-300 to-purple-300 bg-clip-text text-transparent">Off the Clock</span>
+              <span class="text-slate-700">•</span><span class="text-xs text-slate-500">Non-commercial works &amp; side quests</span>
+            </div>
+            <p class="text-xs text-slate-400 max-w-xl">Outside of client builds and game systems, I illustrate in ink, sculpt 3D voxel assets, write poetry, and perform stand-up.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 text-xs">
+            <a href="/illustrations" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all">Ink Illustrations</a>
+            <a href="/illustrations" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all">2D Vectors &amp; 3D Assets</a>
+            <a href="/labs" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all">Stand-Up Clips</a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>${config.byline}</p>
+        <div class="flex items-center gap-6">
+          <a href="https://github.com/ianrandmckenzie" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">GitHub</a>
+          <a href="/resume" class="hover:text-slate-300 transition-colors">Resume</a>
+          <a href="/consulting" class="hover:text-slate-300 transition-colors">Contact</a>
+        </div>
+      </div>
+      <p class="mt-4 text-center text-[10px] font-mono tracking-[0.3em] uppercase text-slate-600">${config.tagline}</p>
     </div>
-    <p class="text-slate-600 dark:text-slate-300 text-xs italic">${config.byline}</p>
   `;
 
-  // Push footer to the bottom on tall viewports
   const main = document.querySelector('main');
-  if (main) {
-    main.style.flexGrow = '1';
-  } else {
-    // Fallback: grow the last element before the footer
-    const lastEl = document.body.lastElementChild;
-    if (lastEl) lastEl.style.flexGrow = '1';
-  }
-
+  if (main) main.style.flexGrow = '1';
   document.body.appendChild(footer);
 }

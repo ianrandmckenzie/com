@@ -94,7 +94,7 @@ export function mountNav() {
         <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-xs font-bold tracking-widest">
           <a href="/case-studies" class="${proofDesktop}" ${isProofActive    ? 'aria-current="page"' : 'data-title="Case Studies & Outcomes"'}>Case_Studies</a>
           <a href="/consulting"   class="${advisoryDesktop}" ${isAdvisoryActive ? 'aria-current="page"' : 'data-title="Websites, SEO & Strategy"'}>Client_Work</a>
-          <a href="/labs"         class="${labsDesktop}" ${isLabsActive     ? 'aria-current="page"' : 'data-title="Game Systems & Experiments"'}>Game_Lab</a>
+          <a href="/labs"         class="${labsDesktop}" ${isLabsActive     ? 'aria-current="page"' : 'data-title="Game Systems & Experiments"'}>Labs</a>
           <!--<a href="/articles"     class="${articlesDesktop}" ${isArticlesActive ? 'aria-current="page"' : 'data-title="Whitepapers & Analyses"'}>Articles</a>-->
         </nav>
 
@@ -126,7 +126,7 @@ export function mountNav() {
       <nav aria-label="Mobile" class="max-w-5xl mx-auto px-6 py-5 flex flex-col gap-5 text-xs font-bold tracking-widest">
         <a href="/case-studies" class="${proofMobile}" ${isProofActive    ? 'aria-current="page"' : ''}>Case_Studies</a>
         <a href="/consulting"   class="${advisoryMobile}" ${isAdvisoryActive ? 'aria-current="page"' : ''}>Client_Work</a>
-        <a href="/labs"         class="${labsMobile}" ${isLabsActive     ? 'aria-current="page"' : ''}>Game_Lab</a>
+        <a href="/labs"         class="${labsMobile}" ${isLabsActive     ? 'aria-current="page"' : ''}>Lab</a>
         <!--<a href="/articles"     class="${articlesMobile}" ${isArticlesActive ? 'aria-current="page"' : ''}>Articles</a>-->
       </nav>
     </div>

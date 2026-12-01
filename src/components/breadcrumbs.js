@@ -4,7 +4,7 @@
 const SECTION_LABELS = {
   'case-studies': 'The_Proof',
   'consulting':   'Advisory',
-  'labs':         'Game_Labs',
+  'labs':         'Labs',
   'game-labs':    'Game_Labs',
   'articles':     'Articles',
   'comedy':       'Comedy',
