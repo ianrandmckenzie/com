@@ -116,6 +116,28 @@
     .highlight-pulse {
       animation: targetPulse 1.2s ease-out;
     }
+
+    /* Keep the shared site chrome from becoming a flex column beside the roadmap. */
+    #site-breadcrumbs,
+    #site-footer {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+    #mainContentArea {
+      min-width: 0;
+    }
+    @media (max-width: 767px) {
+      body {
+        display: block;
+      }
+      #mainContentArea {
+        width: 100%;
+        min-height: calc(100vh - 7rem);
+      }
+      #mainContentArea .min-w-\[270px\] {
+        min-width: 0;
+      }
+    }
   </style>
 </head>
 <body class="bg-surface-950 text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 min-h-screen overflow-x-hidden flex flex-wrap content-start">
