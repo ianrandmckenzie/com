@@ -17,6 +17,7 @@ This is a **Vite + TailwindCSS + vanilla JavaScript** project configured for web
 - Vite builds to `docs/` directory instead of `dist/` for GitHub Pages
 - `emptyOutDir: false` preserves files like `public/CNAME` during builds
 - Domain: `www.ianrandmckenzie.com` (configured in `public/CNAME`)
+- `scripts/bake-components.js` statically renders the nav, breadcrumbs, and footer into production HTML. Any change to `src/components/nav.js`, `src/components/breadcrumbs.js`, or `src/components/footer.js` must update the baker in the same change. Run `npm test` before deployment to verify runtime/baked component parity.
 
 ### TailwindCSS Configuration
 - Uses TailwindCSS v4.x with Vite plugin (`@tailwindcss/vite`)
@@ -57,3 +58,7 @@ This is a **Vite + TailwindCSS + vanilla JavaScript** project configured for web
 - Web deployment as primary target, native apps as secondary
 
 When making changes, always follow the design constraints from `.github/instructions/design.instructions.md` and ensure responsive, accessible implementations with proper dark mode support.
+
+## Generated component parity
+
+The runtime components and the post-build static component baker are two render paths for the same site chrome. Never update only one path. Keep visible labels, links, active states, layout classes, and footer content synchronized between `src/components/` and `scripts/bake-components.js`. Production validation must include the generated HTML, not only the Vite source bundle.
