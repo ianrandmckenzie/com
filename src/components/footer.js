@@ -20,7 +20,7 @@ export function mountFooter() {
   const config = FOOTER_CONFIG[filename] ?? DEFAULT;
   const footer = document.createElement('footer');
   footer.id = 'site-footer';
-  footer.className = 'site-footer bg-slate-950 text-slate-300 border-t border-slate-800/80 selection:bg-purple-500/30 selection:text-white';
+  footer.className = 'site-footer bg-slate-950 text-slate-300 border-t border-slate-800/80 selection:bg-purple-500/30 selection:text-white font-sans';
   footer.innerHTML = `
     <div class="max-w-6xl mx-auto px-6 py-16">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-slate-800/80">
@@ -30,7 +30,7 @@ export function mountFooter() {
           <div class="pt-2"><a href="https://calendar.app.google/a5fbXY4mx42AB6uT6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Available for builds &amp; audits</a></div>
         </div>
         <div class="md:col-span-2 space-y-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>Services</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>My Services</h3>
           <ul class="space-y-2.5 text-sm text-slate-400">
             <li><a href="/consulting" class="hover:text-emerald-400 transition-colors">Web &amp; App Dev</a></li>
             <li><a href="/consulting" class="hover:text-emerald-400 transition-colors">SEO &amp; GEO</a></li>
@@ -38,15 +38,14 @@ export function mountFooter() {
           </ul>
         </div>
         <div class="md:col-span-2 space-y-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-sky-400"></span>Work &amp; Notes</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-sky-400"></span>My Work</h3>
           <ul class="space-y-2.5 text-sm text-slate-400">
             <li><a href="/case-studies" class="hover:text-sky-400 transition-colors">Case Studies</a></li>
-            <li><a href="/articles" class="hover:text-sky-400 transition-colors">Architecture</a></li>
             <li><a href="https://github.com/ianrandmckenzie" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-sky-400 transition-colors" aria-label="Open Source (opens in a new tab)">Open Source <span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
         <div class="md:col-span-3 space-y-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-purple-400"></span>Labs</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-purple-400"></span>My Experiments</h3>
           <ul class="space-y-2.5 text-sm text-slate-400">
             <li><a href="/labs" class="hover:text-purple-400 transition-colors inline-flex items-center gap-1.5">Project Dev Logs <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">Active</span></a></li>
             <li><a href="/labs/tools" class="hover:text-purple-400 transition-colors">Technical Prototypes</a></li>

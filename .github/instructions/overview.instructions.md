@@ -10,5 +10,3 @@ It must look great as a responsive design first, and should look great on deskto
 
 
 Please ensure if you make references to tapping/clicking, etc that those words change based on device size (typical mobile/tablet sizes = tap, desktop = click/hover)
-
-Please do not make any footer or footer-like elements at the end of the page.

@@ -38,7 +38,6 @@ This is a **Vite + TailwindCSS + vanilla JavaScript** project configured for web
 **Responsive Design**:
 - Mobile-first approach required
 - Use "tap" for mobile/tablet, "click/hover" for desktop interactions
-- NO footer elements allowed
 - Encourage animations for engagement
 
 ## File Structure Patterns

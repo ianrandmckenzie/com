@@ -67,34 +67,29 @@ export function mountNav() {
     const advisoryDesktop = isAdvisoryActive
       ? 'text-green-600 dark:text-green-300 border-b border-green-600 dark:border-green-400 pb-0.5 uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-500 focus-visible:outline-offset-2'
       : 'text-slate-600 dark:text-slate-300 hover:text-green-700 dark:hover:text-green-300 transition-colors uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-500 focus-visible:outline-offset-2';
-    const labsDesktop     = isLabsActive
-      ? 'text-purple-600 dark:text-purple-200 border-b border-purple-600 dark:border-purple-400 pb-0.5 uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-500 focus-visible:outline-offset-2'
-      : 'text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-200 transition-colors uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-500 focus-visible:outline-offset-2';
     const articlesDesktop = isArticlesActive
       ? 'text-slate-900 dark:text-white border-b border-slate-900 dark:border-white pb-0.5 uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2'
       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2';
 
     const proofMobile    = isProofActive    ? 'text-blue-600 dark:text-blue-400 uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2'   : 'text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-200 transition-colors uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2';
     const advisoryMobile = isAdvisoryActive ? 'text-green-600 dark:text-green-400 uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-500 focus-visible:outline-offset-2'  : 'text-slate-600 dark:text-slate-300 hover:text-green-700 dark:hover:text-green-300 transition-colors uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-500 focus-visible:outline-offset-2';
-    const labsMobile     = isLabsActive     ? 'text-purple-600 dark:text-purple-400 uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-500 focus-visible:outline-offset-2' : 'text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-200 transition-colors uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-500 focus-visible:outline-offset-2';
     const articlesMobile = isArticlesActive ? 'text-slate-900 dark:text-white uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2'       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2';
 
     header = document.createElement('header');
     header.id = 'site-header';
-    header.className = 'fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-700';
+    header.className = 'fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 font-sans';
 
     header.innerHTML = `
     <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
       <a href="/"
-         class="site-logo-wordmark font-sans font-black text-lg tracking-tighter uppercase ${logoClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2">
+         class="font-sans font-black text-lg tracking-tighter uppercase ${logoClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2">
         <span class="${logoPrefixClass}">Ian R.</span> <span class="site-logo-gradient">McKenzie</span>
       </a>
 
       <div class="flex items-center gap-3">
-        <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-xs font-bold tracking-widest">
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-xs font-extrabold tracking-widest">
           <a href="/case-studies" class="${proofDesktop}" ${isProofActive    ? 'aria-current="page"' : 'data-title="Case Studies & Outcomes"'}>Case_Studies</a>
           <a href="/consulting"   class="${advisoryDesktop}" ${isAdvisoryActive ? 'aria-current="page"' : 'data-title="Websites, SEO & Strategy"'}>Client_Work</a>
-          <a href="/labs"         class="${labsDesktop}" ${isLabsActive     ? 'aria-current="page"' : 'data-title="Game Systems & Experiments"'}>Labs</a>
           <!--<a href="/articles"     class="${articlesDesktop}" ${isArticlesActive ? 'aria-current="page"' : 'data-title="Whitepapers & Analyses"'}>Articles</a>-->
         </nav>
 
@@ -123,10 +118,9 @@ export function mountNav() {
 
     <div id="nav-mobile-menu"
          class="hidden md:hidden border-t border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95">
-      <nav aria-label="Mobile" class="max-w-5xl mx-auto px-6 py-5 flex flex-col gap-5 text-xs font-bold tracking-widest">
+      <nav aria-label="Mobile" class="max-w-5xl mx-auto px-6 py-5 flex flex-col gap-5 text-xs font-extrabold tracking-widest">
         <a href="/case-studies" class="${proofMobile}" ${isProofActive    ? 'aria-current="page"' : ''}>Case_Studies</a>
         <a href="/consulting"   class="${advisoryMobile}" ${isAdvisoryActive ? 'aria-current="page"' : ''}>Client_Work</a>
-        <a href="/labs"         class="${labsMobile}" ${isLabsActive     ? 'aria-current="page"' : ''}>Lab</a>
         <!--<a href="/articles"     class="${articlesMobile}" ${isArticlesActive ? 'aria-current="page"' : ''}>Articles</a>-->
       </nav>
     </div>
