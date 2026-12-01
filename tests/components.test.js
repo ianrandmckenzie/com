@@ -21,6 +21,16 @@ test('baked nav keeps visible labels synchronized with runtime nav', async () =>
 
   assert.doesNotMatch(baked, />Advisory<\/a>/);
   assert.doesNotMatch(baked, />The_Proof<\/a>/);
+
+  for (const classFragment of [
+    'text-blue-800 dark:text-blue-200',
+    'text-green-800 dark:text-green-300',
+    'hover:text-blue-600 dark:hover:text-blue-200',
+    'hover:text-green-700 dark:hover:text-green-300',
+  ]) {
+    assert.match(runtime, new RegExp(classFragment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.match(baked, new RegExp(classFragment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
 });
 
 test('baked footer preserves the runtime footer layout contract', async () => {
@@ -36,10 +46,13 @@ test('baked footer preserves the runtime footer layout contract', async () => {
     'My Work',
     'My Experiments',
     'Casual commercial works &amp; side quests',
+    'https://github.com/ianrandmckenzie',
+    'mailto:admin@ianrandmckenzie.com',
   ]) {
     assert.match(runtime, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(baked, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
 
   assert.doesNotMatch(baked, /md:col-span-6/);
+  assert.doesNotMatch(baked, />UI\/UX Systems<|>Architecture<|>Engineering Notes<|>Game Dev Logs<|>Poetry &amp; Essays<\/a>/);
 });
