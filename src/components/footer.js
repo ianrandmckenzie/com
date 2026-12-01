@@ -59,7 +59,7 @@ export function mountFooter() {
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="space-y-1"><div class="flex items-center gap-2.5">
               <span class="text-xs font-semibold uppercase tracking-widest bg-gradient-to-r from-emerald-300 via-sky-300 to-purple-300 bg-clip-text text-transparent">Off the Clock</span>
-              <span class="text-slate-700">•</span><span class="text-xs text-slate-500">Non-commercial works &amp; side quests</span>
+              <span class="text-slate-700">•</span><span class="text-xs text-slate-500">Casual commercial works &amp; side quests</span>
             </div>
             <p class="text-xs text-slate-400 max-w-xl">Outside of client builds and game systems, I illustrate in ink, sculpt 3D voxel assets, and stand-up comedy.</p>
           </div>
