@@ -48,3 +48,5 @@ pnpm-debug.log*
 tmp/
 img_preserve/
 public/illustrations/manifest.json
+public/2d/manifest.json
+public/3d/manifest.json
