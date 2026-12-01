@@ -50,11 +50,12 @@ export function mountFooter() {
               <span class="text-xs font-semibold uppercase tracking-widest bg-gradient-to-r from-emerald-300 via-sky-300 to-purple-300 bg-clip-text text-transparent">Off the Clock</span>
               <span class="text-slate-700">•</span><span class="text-xs text-slate-500">Non-commercial works &amp; side quests</span>
             </div>
-            <p class="text-xs text-slate-400 max-w-xl">Outside of client builds and game systems, I illustrate in ink, sculpt 3D voxel assets, write poetry, and perform stand-up.</p>
+            <p class="text-xs text-slate-400 max-w-xl">Outside of client builds and game systems, I illustrate in ink, sculpt 3D voxel assets, write poetry, and perform stand-up comedy.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 text-xs">
             <a href="/illustrations" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all">Ink Illustrations</a>
-            <a href="/illustrations" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all">2D Vectors &amp; 3D Assets</a>
+            <a href="/2d" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all">2D Vectors</a>
+            <a href="/3d" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all">3D Assets</a>
             <a href="/labs" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all">Stand-Up Clips</a>
           </div>
         </div>
