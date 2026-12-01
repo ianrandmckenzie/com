@@ -8,6 +8,7 @@ const SECTION_LABELS = {
   'game-labs':    'Game_Labs',
   'articles':     'Articles',
   'comedy':       'Comedy',
+  'off-the-clock': 'Off the Clock',
 };
 const SECTION_HREFS = { 'game-labs': '/labs' };
 
