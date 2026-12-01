@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LocalListener is a local-first audio player for music, podcasts, audiobooks, and mixes with portable storage and optional backend support.">
+    <meta name="keywords" content="LocalListener, local-first audio player, private music library, podcast player, audiobook player, IndexedDB, Tauri">
+    <title>LocalListener | Ian R. McKenzie</title>
+    <meta name="bc-label" content="LocalListener">
+    <style>
+        .crp-grid { background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px); background-size: 40px 40px; }
+        .dark .crp-grid { background-image: linear-gradient(#1e293b 1px, transparent 1px), linear-gradient(90deg, #1e293b 1px, transparent 1px); background-size: 40px 40px; }
+    </style>
+    <script>
+      (function(){var p=localStorage.getItem('theme-preference');var d=document.documentElement;if(p==='light'){d.classList.remove('dark');}else if(p==='dark'){d.classList.add('dark');}else{if(!window.matchMedia('(prefers-color-scheme: light)').matches){d.classList.add('dark');}}})();
+    </script>
+    <link href="/style.css" rel="stylesheet" />
+</head>
+<body class="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 font-sans leading-relaxed crp-grid">
+    <main id="main-content">
+        <article class="max-w-5xl mx-auto px-6 pt-4 md:pt-10 pb-20 bg-white/85 dark:bg-slate-900/85 backdrop-blur-sm border-x border-slate-200 dark:border-slate-800">
+            <header class="mb-20 border-b border-slate-200 dark:border-slate-800 pb-12">
+                <div class="inline-block px-3 py-1 mb-6 text-[10px] font-mono font-bold tracking-[0.3em] text-purple-900 dark:text-purple-200 border border-purple-200 dark:border-purple-700 rounded uppercase bg-purple-50 dark:bg-purple-950/40">APP_001 / Published</div>
+                <h1 class="text-4xl md:text-6xl mb-8 font-serif">LocalListener: <span class="text-purple-600 dark:text-purple-400">your library</span>, not someone else’s platform</h1>
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+                    <p class="text-xl text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">A local-first audio player for music, podcasts, audiobooks, and mixes—designed to work offline by default while leaving room for a backend you control.</p>
+                    <a href="https://listener.ianrandmckenzie.com/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-5 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-mono text-xs font-bold tracking-widest uppercase hover:bg-slate-700 dark:hover:bg-slate-200 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500 focus-visible:outline-offset-2">Open LocalListener ↗</a>
+                </div>
+            </header>
+
+            <div class="space-y-24">
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="premise-heading">
+                    <h2 id="premise-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">The_Premise</h2>
+                    <div class="md:col-span-2 space-y-6">
+                        <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">Streaming services are convenient, but convenience often comes with a subscription boundary, a recommendation feed, and a library that belongs to someone else’s system.</p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">LocalListener starts with the files you already own. It treats listening as a personal workflow: import a collection, organize it, play it, back it up, and keep using it even when the network disappears.</p>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="formats-heading">
+                    <h2 id="formats-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">One_Player_Many_Formats</h2>
+                    <div class="md:col-span-2 grid sm:grid-cols-2 gap-4">
+                        <div class="border border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950"><h3 class="text-2xl font-serif mb-3">Music</h3><p class="text-sm text-slate-600 dark:text-slate-300">A persistent player bar, playlists, favorites, queue controls, shuffle, repeat, and playback state that survives refreshes.</p></div>
+                        <div class="border border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950"><h3 class="text-2xl font-serif mb-3">Podcasts</h3><p class="text-sm text-slate-600 dark:text-slate-300">A separate home for spoken-word listening, with room for collection and progress workflows that are not tied to a feed.</p></div>
+                        <div class="border border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950"><h3 class="text-2xl font-serif mb-3">Audiobooks</h3><p class="text-sm text-slate-600 dark:text-slate-300">Long-form audio belongs in the same owned library, without forcing a personal collection into a music-only model.</p></div>
+                        <div class="border border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950"><h3 class="text-2xl font-serif mb-3">DJ mixes</h3><p class="text-sm text-slate-600 dark:text-slate-300">Timestamped inner tracklists make long mixes navigable while keeping the original recording intact.</p></div>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="storage-heading">
+                    <h2 id="storage-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">Storage_By_Choice</h2>
+                    <div class="md:col-span-2 space-y-6">
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">The metadata, playlists, settings, and playback state live locally in IndexedDB. Audio can be copied into the browser, played from a linked folder where supported, or streamed from a native Tauri path without spending browser storage on duplicate bytes.</p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">A portable `.lap` export bundles the library, metadata, mixes, playlists, and audio into one bridge between devices and storage modes. Importing appends rather than overwrites, so a backup can be used as a migration path instead of a destructive restore.</p>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="privacy-heading">
+                    <h2 id="privacy-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">Listening_Without_Performing</h2>
+                    <div class="md:col-span-2 space-y-6">
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">LocalListener includes selective, all, and no-blur modes for moments when a private collection is being used in a public space. Titles, artists, albums, playlist names, and the current track can be hidden without making the player unusable.</p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Play counts and listening time are optional, privacy-gated signals. When enabled, they are sampled from real playback progress and aggregated locally; when disabled, new stats stop recording instead of merely disappearing from the interface.</p>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="backend-heading">
+                    <h2 id="backend-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">The_Extension_Point</h2>
+                    <div class="md:col-span-2 space-y-6">
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">The browser is the default, not the limit. An optional third-party backend can take over track and playlist reads and writes while device-local features—linked folders, playback state, settings, and privacy preferences—remain on the client.</p>
+                        <div class="border-l-2 border-purple-300 dark:border-purple-800 pl-5 text-sm text-slate-600 dark:text-slate-300">The API is documented inside the app so an AI agent or another developer can build a compatible backend without needing to reverse-engineer the interface.</div>
+                    </div>
+                </section>
+
+                <section class="border-t border-slate-200 dark:border-slate-800 pt-16" aria-labelledby="next-heading">
+                    <div class="max-w-2xl">
+                        <p class="text-[10px] font-mono font-bold tracking-[0.3em] text-slate-500 dark:text-slate-400 uppercase mb-3">Project_Direction</p>
+                        <h2 id="next-heading" class="text-3xl md:text-4xl font-serif mb-5">A player that stays yours.</h2>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">LocalListener is still being shaped. The long-term goal is a dependable listening surface that can stay small and local for most people, while remaining extensible for anyone who wants to operate their own storage or backend.</p>
+                    </div>
+                </section>
+            </div>
+        </article>
+    </main>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>

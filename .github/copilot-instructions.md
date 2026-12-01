@@ -31,7 +31,7 @@ This is a **Vite + TailwindCSS + vanilla JavaScript** project configured for web
 ```
 
 **Typography**:
-- Headings: `font-serif font-black`
+- Headings: `font-serif`; choose an appropriate weight for the hierarchy rather than requiring `font-black`.
 - Code/numbers: `font-mono`
 - Body text: `font-sans`
 
