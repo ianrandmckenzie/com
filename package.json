@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "sh scripts/optimize-media.sh && vite build && node scripts/bake-components.js",
+    "test": "node --test",
+    "test:components": "node --test tests/components.test.js",
     "preview": "vite preview",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
