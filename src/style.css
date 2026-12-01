@@ -33,6 +33,11 @@ html, body {
   overscroll-behavior: none;
 }
 
+/* Reserve the runtime-mounted fixed navigation before JavaScript runs. */
+body {
+  padding-top: 69px;
+}
+
 .site-logo-gradient {
   background-image: linear-gradient(90deg, #3b82f6, #22c55e);
   background-clip: text;
