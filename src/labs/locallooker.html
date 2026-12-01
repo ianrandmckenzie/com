@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LocalLooker is a local-first media library for organizing photos, video, and documents without handing a personal collection to a platform.">
+    <meta name="keywords" content="LocalLooker, local-first media library, private photo library, personal media, IndexedDB, Tauri">
+    <title>LocalLooker | Ian R. McKenzie</title>
+    <meta name="bc-label" content="LocalLooker">
+    <style>
+        .crp-grid { background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px); background-size: 40px 40px; }
+        .dark .crp-grid { background-image: linear-gradient(#1e293b 1px, transparent 1px), linear-gradient(90deg, #1e293b 1px, transparent 1px); background-size: 40px 40px; }
+    </style>
+    <script>
+      (function(){var p=localStorage.getItem('theme-preference');var d=document.documentElement;if(p==='light'){d.classList.remove('dark');}else if(p==='dark'){d.classList.add('dark');}else{if(!window.matchMedia('(prefers-color-scheme: light)').matches){d.classList.add('dark');}}})();
+    </script>
+    <link href="/style.css" rel="stylesheet" />
+</head>
+<body class="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 font-sans leading-relaxed crp-grid">
+    <main id="main-content">
+        <article class="max-w-5xl mx-auto px-6 pt-4 md:pt-10 pb-20 bg-white/85 dark:bg-slate-900/85 backdrop-blur-sm border-x border-slate-200 dark:border-slate-800">
+            <header class="mb-20 border-b border-slate-200 dark:border-slate-800 pb-12">
+                <div class="inline-block px-3 py-1 mb-6 text-[10px] font-mono font-bold tracking-[0.3em] text-purple-900 dark:text-purple-200 border border-purple-200 dark:border-purple-700 rounded uppercase bg-purple-50 dark:bg-purple-950/40">APP_002 / Published</div>
+                <h1 class="text-4xl md:text-6xl mb-8 font-serif">LocalLooker: <span class="text-purple-600 dark:text-purple-400">your home</span> for the things you keep</h1>
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+                    <p class="text-xl text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">A local-first media library for photos, video, and documents—built around personal collections, privacy, and the idea that your media should remain useful even when a platform changes its mind.</p>
+                    <a href="https://looker.ianrandmckenzie.com/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-5 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-mono text-xs font-bold tracking-widest uppercase hover:bg-slate-700 dark:hover:bg-slate-200 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500 focus-visible:outline-offset-2">Open LocalLooker ↗</a>
+                </div>
+            </header>
+
+            <div class="space-y-24">
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="premise-heading">
+                    <h2 id="premise-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">The_Premise</h2>
+                    <div class="md:col-span-2 space-y-6">
+                        <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">Most media libraries are optimized for publishing, sharing, and recommendation. LocalLooker starts somewhere quieter: the private collection you already have and the person who needs to find something inside it.</p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">The project explores what a media app feels like when the default is ownership instead of a feed. Photos, video, books, and documents can live in one familiar shell without requiring a social graph or an always-online account.</p>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="surface-heading">
+                    <h2 id="surface-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">The_Surface</h2>
+                    <div class="md:col-span-2 grid sm:grid-cols-2 gap-4">
+                        <div class="border border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950"><h3 class="text-2xl font-serif mb-3">Photos</h3><p class="text-sm text-slate-600 dark:text-slate-300">Categories, albums, captions, tags, search, and batch organization for a collection that stays legible as it grows.</p></div>
+                        <div class="border border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950"><h3 class="text-2xl font-serif mb-3">Motion</h3><p class="text-sm text-slate-600 dark:text-slate-300">A home for video, cinema, television, and future playback workflows without making the interface feel like a streaming service.</p></div>
+                        <div class="border border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950"><h3 class="text-2xl font-serif mb-3">Documents</h3><p class="text-sm text-slate-600 dark:text-slate-300">Books and documents belong in the same personal archive, with room for richer metadata and reading workflows.</p></div>
+                        <div class="border border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950"><h3 class="text-2xl font-serif mb-3">Playlists</h3><p class="text-sm text-slate-600 dark:text-slate-300">Favorites, playlists, and collection tools provide structure without turning personal media into an algorithmic queue.</p></div>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="privacy-heading">
+                    <h2 id="privacy-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">Privacy_As_Interface</h2>
+                    <div class="md:col-span-2 space-y-6">
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Privacy is not treated as a legal page at the edge of the product. LocalLooker includes selective, all, and no-blur modes so a collection can be used in public without revealing titles, names, or other sensitive metadata at a glance.</p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">The same principle shapes the storage model: the current shell uses IndexedDB for library records, settings, playlists, and linked-folder references, with backup and import workflows designed to keep the collection portable.</p>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="architecture-heading">
+                    <h2 id="architecture-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">Architecture_Notes</h2>
+                    <div class="md:col-span-2 space-y-6">
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">The application is built with Svelte 5 and Vite, with an IndexedDB data layer and an optional Tauri 2 shell for desktop capabilities. The interface is intentionally modular so media-specific import, playback, and folder processing can evolve without replacing the navigation and organization model.</p>
+                        <div class="border-l-2 border-purple-300 dark:border-purple-800 pl-5 text-sm text-slate-600 dark:text-slate-300">Current status: the shared shell, settings, privacy controls, organization tools, and backup plumbing are in place. Media-specific ingestion and playback remain active areas of development.</div>
+                    </div>
+                </section>
+
+                <section class="border-t border-slate-200 dark:border-slate-800 pt-16" aria-labelledby="next-heading">
+                    <div class="max-w-2xl">
+                        <p class="text-[10px] font-mono font-bold tracking-[0.3em] text-slate-500 dark:text-slate-400 uppercase mb-3">Project_Direction</p>
+                        <h2 id="next-heading" class="text-3xl md:text-4xl font-serif mb-5">A calmer alternative to the media feed.</h2>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">LocalLooker is still being shaped. The next work is less about adding another content surface and more about making import, browsing, metadata, and playback feel dependable across the browser and native shell.</p>
+                    </div>
+                </section>
+            </div>
+        </article>
+    </main>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>

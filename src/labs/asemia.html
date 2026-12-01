@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Asemia is a playful typeform-making tool for building asemic characters from serifs, bodies, and joins.">
+    <meta name="keywords" content="Asemia, asemic writing, typeform design, typography tool, serif character design">
+    <title>Asemia | Ian R. McKenzie</title>
+    <meta name="bc-label" content="Asemia">
+    <style>
+        .asemia-grid { background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px); background-size: 40px 40px; }
+        .dark .asemia-grid { background-image: linear-gradient(#1e293b 1px, transparent 1px), linear-gradient(90deg, #1e293b 1px, transparent 1px); background-size: 40px 40px; }
+    </style>
+    <script>
+      (function(){var p=localStorage.getItem('theme-preference');var d=document.documentElement;if(p==='light'){d.classList.remove('dark');}else if(p==='dark'){d.classList.add('dark');}else{if(!window.matchMedia('(prefers-color-scheme: light)').matches){d.classList.add('dark');}}})();
+    </script>
+    <link href="/style.css" rel="stylesheet" />
+</head>
+<body class="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 font-sans leading-relaxed asemia-grid">
+    <main id="main-content">
+        <article class="max-w-5xl mx-auto px-6 pt-4 md:pt-10 pb-20 bg-white/85 dark:bg-slate-900/85 backdrop-blur-sm border-x border-slate-200 dark:border-slate-800">
+            <header class="mb-20 border-b border-slate-200 dark:border-slate-800 pb-12">
+                <div class="inline-block px-3 py-1 mb-6 text-[10px] font-mono font-bold tracking-[0.3em] text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded uppercase bg-slate-100 dark:bg-slate-950/40">APP_003 / Experimental</div>
+                <h1 class="text-4xl md:text-6xl mb-8 font-serif">Asemia: meaning from <span class="text-purple-600 dark:text-purple-400">almost-letters</span></h1>
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+                    <p class="text-xl text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">A playful typeform crafter for making serif-looking characters inspired by asemic writing: forms that suggest language without needing to resolve into readable words.</p>
+                    <a href="https://asemia.ianrandmckenzie.com/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-5 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-mono text-xs font-bold tracking-widest uppercase hover:bg-slate-700 dark:hover:bg-slate-200 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500 focus-visible:outline-offset-2">Open Asemia ↗</a>
+                </div>
+            </header>
+
+            <div class="space-y-24">
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="premise-heading">
+                    <h2 id="premise-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">The_Premise</h2>
+                    <div class="md:col-span-2 space-y-6">
+                        <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">Asemia starts with a simple question: what if a character could feel typographic before it needed to be legible?</p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Instead of beginning with a keyboard, a font file, or a blank canvas, the tool turns letterform construction into a small set of tactile decisions. The result can resemble a letter, a symbol, an artifact, or something that sits comfortably between all three.</p>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="parts-heading">
+                    <h2 id="parts-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">Three_Primitives</h2>
+                    <div class="md:col-span-2 grid sm:grid-cols-3 gap-4">
+                        <div class="border border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950"><h3 class="font-serif font-black text-2xl mb-3">Serifs</h3><p class="text-sm text-slate-600 dark:text-slate-300">The feet and finishing strokes that give a form its posture and attitude.</p></div>
+                        <div class="border border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950"><h3 class="font-serif font-black text-2xl mb-3">Bodies</h3><p class="text-sm text-slate-600 dark:text-slate-300">The stems, trunks, and bowls that carry the weight of a character.</p></div>
+                        <div class="border border-slate-300 dark:border-slate-700 p-5 bg-slate-50 dark:bg-slate-950"><h3 class="font-serif font-black text-2xl mb-3">Joins</h3><p class="text-sm text-slate-600 dark:text-slate-300">The connections that turn separate pieces into rhythm, direction, and flow.</p></div>
+                    </div>
+                </section>
+
+                <section class="grid md:grid-cols-3 gap-10" aria-labelledby="experience-heading">
+                    <h2 id="experience-heading" class="text-xs font-black text-slate-600 dark:text-slate-300 font-mono uppercase tracking-widest">The_Experience</h2>
+                    <div class="md:col-span-2 space-y-6">
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">The interface is deliberately low-stakes. You can recreate a familiar character, invent a new alphabet, or make a single abstract sculpture without needing to know the rules of type design first.</p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">That makes Asemia less like a traditional design editor and more like a small instrument: something to pick up, play with, and return to when a composition starts to emerge.</p>
+                    </div>
+                </section>
+
+                <section class="border-t border-slate-200 dark:border-slate-800 pt-16" aria-labelledby="try-heading">
+                    <div class="max-w-2xl">
+                        <p class="text-[10px] font-mono font-bold tracking-[0.3em] text-slate-500 dark:text-slate-400 uppercase mb-3">Interactive_Project</p>
+                        <h2 id="try-heading" class="text-3xl md:text-4xl font-serif mb-5">Make something that almost reads.</h2>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-8">The best way to understand Asemia is to spend a few minutes assembling forms and seeing what your hands invent before your vocabulary catches up.</p>
+                        <a href="https://asemia.ianrandmckenzie.com/freebulder.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-3 border border-slate-400 dark:border-slate-600 text-slate-800 dark:text-slate-100 font-mono text-xs font-bold tracking-widest uppercase hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500 focus-visible:outline-offset-2">Start making ↗</a>
+                    </div>
+                </section>
+            </div>
+        </article>
+    </main>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
