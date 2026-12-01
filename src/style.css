@@ -1,5 +1,25 @@
 @import "tailwindcss";
 
+@theme {
+  --font-serif: "Cormorant Infant", serif;
+}
+
+@font-face {
+  font-family: "Cormorant Infant";
+  src: url("/fonts/CormorantInfant-VariableFont_wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Infant";
+  src: url("/fonts/CormorantInfant-Italic-VariableFont_wght.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 /* Tell TailwindCSS v4 to use the .dark class on <html> for dark: variants */
 @variant dark (&:where(.dark, .dark *));
 
@@ -21,16 +41,35 @@ html, body {
   -webkit-text-fill-color: transparent;
 }
 
-.site-logo-wordmark {
-  font-weight: 900;
-}
+@layer base {
+  h1:not(.font-mono) {
+    line-height: 1.125;
+    letter-spacing: -0.01em;
+  }
 
-#site-header .site-logo-wordmark,
-#site-header nav,
-#site-header nav a {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
+  h2:not(.font-mono) {
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+  }
 
-#site-header nav a {
-  font-weight: 800;
+  h3:not(.font-mono) {
+    line-height: 1.25;
+    letter-spacing: normal;
+  }
+
+  h4:not(.font-mono),
+  h5:not(.font-mono),
+  h6:not(.font-mono) {
+    line-height: 1.3;
+    letter-spacing: 0.025em;
+  }
+
+  h2.text-xs:not(.font-mono),
+  h3.text-xs:not(.font-mono),
+  h4.text-xs:not(.font-mono),
+  h5.text-xs:not(.font-mono),
+  h6.text-xs:not(.font-mono) {
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+  }
 }

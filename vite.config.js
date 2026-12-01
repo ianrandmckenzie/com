@@ -49,8 +49,15 @@ function cssBeforeJsPlugin() {
       const allPreloads = [cssPreloads, jsPreloads].filter(Boolean).join('\n')
       html = html.replace(/(<meta charset="[^"]*"[^>]*>)/, `$1\n${allPreloads}`)
 
-      // Insert stylesheets before the first <script> (inline theme script or module)
-      html = html.replace(/(\s*)(<script[\s>])/, `\n${sheets}\n$1$2`)
+      // Insert stylesheets before the first <script>, or before </head> when
+      // the page has no head scripts.
+      const firstScriptIndex = html.search(/<script[\s>]/i)
+      const headEndIndex = html.search(/<\/head>/i)
+      if (firstScriptIndex !== -1 && firstScriptIndex < headEndIndex) {
+        html = html.replace(/(\s*)(<script[\s>])/, `\n${sheets}\n$1$2`)
+      } else {
+        html = html.replace(/<\/head>/i, `\n${sheets}\n</head>`)
+      }
 
       return html
     },
