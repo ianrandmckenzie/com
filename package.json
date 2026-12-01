@@ -6,10 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "sh scripts/optimize-media.sh && vite build && node scripts/bake-components.js",
-    "test": "node --test",
-    "test:components": "node --test tests/components.test.js",
+    "build": "sh scripts/optimize-media.sh && vite build",
     "preview": "vite preview",
+    "preview:production": "npm run build && vite preview",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",

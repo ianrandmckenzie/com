@@ -45,9 +45,12 @@ export function mountNav() {
     const isAdvisoryActive = section === 'consulting';
     const isLabsActive     = section === 'labs' || section === 'game-labs';
     const isArticlesActive = section === 'articles';
+    const isOffClockActive = section === 'off-the-clock';
     const isHomePage       = filename === 'index' || window.location.pathname === '/';
 
-    const accentClass = isHomePage
+    const accentClass = isOffClockActive
+      ? 'bg-gradient-to-r from-blue-500 via-green-500 to-purple-500 bg-clip-text text-transparent'
+      : isHomePage
       ? 'bg-gradient-to-r from-blue-500 to-green-500 bg-clip-text text-transparent'
       : isProofActive
         ? 'text-blue-800 dark:text-blue-200'
@@ -60,6 +63,11 @@ export function mountNav() {
               : 'text-blue-500';
     const logoClass = isHomePage ? 'text-slate-900 dark:text-white' : accentClass;
     const logoPrefixClass = isHomePage ? '' : 'text-slate-900 dark:text-white';
+    const logoNameClass = isOffClockActive
+      ? 'bg-gradient-to-r from-blue-500 via-green-500 to-purple-500 bg-clip-text text-transparent'
+      : isHomePage
+        ? 'site-logo-gradient'
+        : '';
 
     const proofDesktop    = isProofActive
       ? 'text-blue-600 dark:text-blue-200 border-b border-blue-600 dark:border-blue-400 pb-0.5 uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2'
@@ -83,7 +91,7 @@ export function mountNav() {
     <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
       <a href="/"
          class="font-sans font-black text-lg tracking-tighter uppercase ${logoClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2">
-        <span class="${logoPrefixClass}">Ian R.</span> <span class="site-logo-gradient">McKenzie</span>
+        <span class="${logoPrefixClass}">Ian R.</span> <span class="${logoNameClass}">McKenzie</span>
       </a>
 
       <div class="flex items-center gap-3">
