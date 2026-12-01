@@ -64,22 +64,47 @@ function cssBeforeJsPlugin() {
   }
 }
 
-// Vite's app-root fallback serves src/index.html for extensionless public
-// directories. Resolve /category to public/category/index.html instead.
+// Resolve extensionless routes to their real source or public HTML entrypoint
+// instead of allowing Vite's app-root fallback to render src/index.html.
 function publicIndexRoutesPlugin() {
+  const rewriteExtensionlessRoute = (req, _res, next) => {
+    const requestUrl = new URL(req.url ?? '/', 'http://localhost')
+    const pathname = requestUrl.pathname.replace(/^\/+/, '')
+    const publicCandidate = resolve('public', pathname, 'index.html')
+    const sourceCandidate = resolve('src', `${pathname}.html`)
+
+    if (pathname && !pathname.includes('.') && existsSync(publicCandidate)) {
+      req.url = `/${pathname}/index.html${requestUrl.search}`
+    } else if (pathname && !pathname.includes('.') && existsSync(sourceCandidate)) {
+      req.url = `/${pathname}.html${requestUrl.search}`
+    }
+    next()
+  }
+
   return {
     name: 'public-index-routes',
     configureServer(server) {
-      server.middlewares.use((req, _res, next) => {
-        const requestUrl = new URL(req.url ?? '/', 'http://localhost')
-        const pathname = requestUrl.pathname.replace(/^\/+/, '')
-        const candidate = resolve('public', pathname, 'index.html')
+      server.middlewares.use(rewriteExtensionlessRoute)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(rewriteExtensionlessRoute)
+    },
+  }
+}
 
-        if (pathname && !pathname.includes('.') && existsSync(candidate)) {
-          req.url = `/${pathname}/index.html${requestUrl.search}`
-        }
-        next()
-      })
+// Emit both /path/index.html and /path.html. The directory index is the
+// canonical GitHub Pages shape; the flat alias also makes /path work without
+// relying on a trailing-slash redirect in preview or static hosting.
+function directoryIndexOutputPlugin() {
+  return {
+    name: 'directory-index-output',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      for (const [fileName, output] of Object.entries(bundle)) {
+        if (output.type !== 'asset' || !fileName.endsWith('.html') || !fileName.includes('/')) continue
+        const indexName = `${fileName.slice(0, -'.html'.length)}/index.html`
+        bundle[indexName] = { ...output, fileName: indexName }
+      }
     },
   }
 }
@@ -101,7 +126,7 @@ function findHtmlFiles(dir, excludeDirs = ['node_modules']) {
 
 const input = Object.fromEntries(
   findHtmlFiles('src').map((file) => {
-    // Strip leading "src/" and trailing ".html" to form a stable key
+    // Strip leading "src/" and trailing ".html" to form a stable key.
     const key = file.replace(/^src\//, '').replace(/\.html$/, '').replace(/\//g, '-')
     return [key, resolve(file)]
   })
@@ -109,7 +134,7 @@ const input = Object.fromEntries(
 
 export default defineConfig({
   root: 'src',
-  plugins: [publicIndexRoutesPlugin(), tailwindcss(), cssBeforeJsPlugin()],
+  plugins: [publicIndexRoutesPlugin(), tailwindcss(), cssBeforeJsPlugin(), directoryIndexOutputPlugin()],
   build: {
     outDir: '../docs',
     emptyOutDir: false, // Don't empty the docs directory to preserve existing files like CNAME
