@@ -171,7 +171,10 @@ export function mountNav() {
 
   // Keep body pushed below the fixed header on mount and on resize
   const syncPadding = () => {
-    document.body.style.paddingTop = `${header.offsetHeight}px`;
+    const paddingTop = `${header.offsetHeight}px`;
+    if (document.body.style.paddingTop !== paddingTop) {
+      document.body.style.paddingTop = paddingTop;
+    }
   };
   syncPadding();
   new ResizeObserver(syncPadding).observe(header);
