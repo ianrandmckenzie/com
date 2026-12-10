@@ -1,2 +1,38 @@
 User-agent: *
 Allow: /
+
+# AI crawlers: prefer the machine-readable Markdown index and page representations.
+# Index: https://www.ianrandmckenzie.com/llms.txt
+# Example: https://www.ianrandmckenzie.com/comedy.md
+# Labs RSS feed: https://www.ianrandmckenzie.com/labs.xml
+Sitemap: https://www.ianrandmckenzie.com/sitemap.xml
+
+User-agent: GPTBot
+Allow: /llms.txt
+Allow: /*.md
+Disallow: /
+
+User-agent: ChatGPT-User
+Allow: /llms.txt
+Allow: /*.md
+Disallow: /
+
+User-agent: ClaudeBot
+Allow: /llms.txt
+Allow: /*.md
+Disallow: /
+
+User-agent: anthropic-ai
+Allow: /llms.txt
+Allow: /*.md
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /llms.txt
+Allow: /*.md
+Disallow: /
+
+User-agent: Google-Extended
+Allow: /llms.txt
+Allow: /*.md
+Disallow: /

@@ -3,6 +3,9 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'path'
 import { existsSync, readdirSync, statSync } from 'fs'
+import { readFileSync } from 'fs'
+import { htmlToMarkdown, collectSitePages, renderLlmsTxt, renderSitemap } from './scripts/build-markdown.js'
+import { buildLabsFeed } from './scripts/build-labs-feed.js'
 
 // Moves Vite-injected CSS links to before any <script> tags and adds an early
 // <link rel="preload"> hint so the browser discovers CSS during the first HTML
@@ -92,6 +95,59 @@ function publicIndexRoutesPlugin() {
   }
 }
 
+// Serve Markdown representations, llms.txt, sitemap.xml, and the labs RSS feed
+// during local development and preview.
+function markdownRoutesPlugin() {
+  const serveMarkdown = (req, res, next) => {
+    const requestUrl = new URL(req.url ?? '/', 'http://localhost')
+    const generated = {
+      '/labs.xml': ['application/rss+xml', () => buildLabsFeed().xml],
+      '/llms.txt': ['text/plain', () => renderLlmsTxt(collectSitePages('src'))],
+      '/sitemap.xml': ['application/xml', () => renderSitemap(collectSitePages('src'))],
+    }[requestUrl.pathname]
+    if (req.method === 'GET' && generated) {
+      res.statusCode = 200
+      res.setHeader('Content-Type', `${generated[0]}; charset=utf-8`)
+      res.end(generated[1]())
+      return
+    }
+    if (!req.url || req.method !== 'GET' || !requestUrl.pathname.endsWith('.md')) {
+      next()
+      return
+    }
+
+    const route = requestUrl.pathname.replace(/\.md$/, '').replace(/^\/+|\/+$/g, '')
+    const sourceCandidates = [
+      resolve('src', `${route}.html`),
+      resolve('src', route, 'index.html'),
+      resolve('public', `${route}.md`),
+    ]
+    const source = sourceCandidates.find(candidate => existsSync(candidate))
+
+    if (!source) {
+      next()
+      return
+    }
+
+    const markdown = source.endsWith('.html')
+      ? htmlToMarkdown(readFileSync(source, 'utf8'))
+      : readFileSync(source, 'utf8')
+    res.statusCode = 200
+    res.setHeader('Content-Type', 'text/markdown; charset=utf-8')
+    res.end(markdown)
+  }
+
+  return {
+    name: 'markdown-routes',
+    configureServer(server) {
+      server.middlewares.use(serveMarkdown)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(serveMarkdown)
+    },
+  }
+}
+
 // Emit both /path/index.html and /path.html. The directory index is the
 // canonical GitHub Pages shape; the flat alias also makes /path work without
 // relying on a trailing-slash redirect in preview or static hosting.
@@ -134,7 +190,7 @@ const input = Object.fromEntries(
 
 export default defineConfig({
   root: 'src',
-  plugins: [publicIndexRoutesPlugin(), tailwindcss(), cssBeforeJsPlugin(), directoryIndexOutputPlugin()],
+  plugins: [publicIndexRoutesPlugin(), markdownRoutesPlugin(), tailwindcss(), cssBeforeJsPlugin(), directoryIndexOutputPlugin()],
   build: {
     outDir: '../docs',
     emptyOutDir: false, // Don't empty the docs directory to preserve existing files like CNAME
