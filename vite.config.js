@@ -6,6 +6,18 @@ import { existsSync, readdirSync, statSync } from 'fs'
 import { readFileSync } from 'fs'
 import { htmlToMarkdown, collectSitePages, renderLlmsTxt, renderSitemap } from './scripts/build-markdown.js'
 import { buildLabsFeed } from './scripts/build-labs-feed.js'
+import { faviconTags } from './scripts/build-favicons.js'
+
+// Adds favicon, manifest, and theme-color metadata to every page's <head>.
+function faviconMetaPlugin() {
+  return {
+    name: 'favicon-meta',
+    transformIndexHtml(html) {
+      if (/rel=["']icon["']/i.test(html)) return html
+      return html.replace(/<\/head>/i, `    ${faviconTags()}\n</head>`)
+    },
+  }
+}
 
 // Moves Vite-injected CSS links to before any <script> tags and adds an early
 // <link rel="preload"> hint so the browser discovers CSS during the first HTML
@@ -190,7 +202,7 @@ const input = Object.fromEntries(
 
 export default defineConfig({
   root: 'src',
-  plugins: [publicIndexRoutesPlugin(), markdownRoutesPlugin(), tailwindcss(), cssBeforeJsPlugin(), directoryIndexOutputPlugin()],
+  plugins: [publicIndexRoutesPlugin(), markdownRoutesPlugin(), faviconMetaPlugin(), tailwindcss(), cssBeforeJsPlugin(), directoryIndexOutputPlugin()],
   build: {
     outDir: '../docs',
     emptyOutDir: false, // Don't empty the docs directory to preserve existing files like CNAME

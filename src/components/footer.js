@@ -13,11 +13,46 @@ const FOOTER_CONFIG = {
 
 const DEFAULT = FOOTER_CONFIG[''];
 
+// Themed accent per site section (logo files + availability link colors); every
+// other page falls back to the flair logo and its blue-to-green gradient.
+const SECTION_ACCENTS = {
+  'case-studies': { logo: 'case_studies', text: 'text-blue-800 dark:text-blue-200 hover:text-blue-950 dark:hover:text-white', dot: 'bg-blue-800 dark:bg-blue-200' },
+  'consulting':   { logo: 'client_work',  text: 'text-green-800 dark:text-green-300 hover:text-green-950 dark:hover:text-white', dot: 'bg-green-800 dark:bg-green-300' },
+  'labs':         { logo: 'labs',         text: 'text-purple-700 dark:text-purple-200 hover:text-purple-950 dark:hover:text-white', dot: 'bg-purple-700 dark:bg-purple-200' },
+};
+SECTION_ACCENTS['game-labs'] = SECTION_ACCENTS['labs'];
+
+const FALLBACK_ACCENT = {
+  logo: null,
+  text: 'bg-gradient-to-r from-blue-600 to-green-600 dark:from-blue-400 dark:to-green-400 bg-clip-text text-transparent hover:opacity-80',
+  dot: 'bg-gradient-to-r from-blue-600 to-green-600 dark:from-blue-400 dark:to-green-400',
+};
+
+function footerAccent(filename) {
+  const segments = window.location.pathname.split('/').filter(Boolean);
+  const segment = segments[0] === 'html' ? segments[1] : segments[0];
+  const metaSection = document.querySelector('meta[name="bc-section"]')?.content;
+  const section = metaSection || (segment || filename).replace(/\.html$/, '');
+  return SECTION_ACCENTS[section] ?? FALLBACK_ACCENT;
+}
+
+function footerLogo(logo) {
+  const size = 'class="h-10 w-auto" width="133" height="150" decoding="async"';
+  const link = content => `<a href="/" aria-label="Ian R. McKenzie, home" class="inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-4">${content}</a>`;
+
+  if (!logo) return link(`<img src="/logos/flair.svg" alt="" ${size}>`);
+  return link(
+    `<img src="/logos/${logo}_light.svg" alt="" ${size.replace('class="', 'class="dark:hidden ')}>` +
+    `<img src="/logos/${logo}_dark.svg" alt="" ${size.replace('class="', 'class="hidden dark:block ')}>`
+  );
+}
+
 export function mountFooter() {
   if (document.getElementById('site-footer')) return;
 
   const filename = window.location.pathname.split('/').pop().replace(/\.html$/, '') || '';
   const config = FOOTER_CONFIG[filename] ?? DEFAULT;
+  const accent = footerAccent(filename);
   const footer = document.createElement('footer');
   footer.id = 'site-footer';
   footer.className = 'site-footer bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800/80 selection:bg-purple-200 dark:selection:bg-purple-500/30 selection:text-slate-900 dark:selection:text-white font-sans';
@@ -25,9 +60,9 @@ export function mountFooter() {
     <div class="max-w-6xl mx-auto px-6 py-16">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-slate-200 dark:border-slate-800/80">
         <div class="md:col-span-5 space-y-4">
-          <a href="/" class="inline-block text-slate-900 dark:text-white font-semibold text-lg tracking-tight">Ian R. McKenzie<span class="text-emerald-600 dark:text-emerald-400">.</span></a>
+          ${footerLogo(accent.logo)}
           <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">Building fast web applications, scalable architecture, and search-driven growth strategies by day. Exploring game design, illustration, and live comedy after hours.</p>
-          <div class="pt-2"><a href="https://calendar.app.google/a5fbXY4mx42AB6uT6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition-colors"><span class="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse"></span>Available for builds &amp; audits</a></div>
+          <div class="pt-2"><a href="https://calendar.app.google/a5fbXY4mx42AB6uT6" target="_blank" rel="noopener noreferrer" class="inline-flex hover:underline items-center gap-2 text-xs font-medium ${accent.text} transition-colors"><span class="h-1.5 w-1.5 rounded-full ${accent.dot} animate-pulse"></span>Available for builds &amp; audits</a></div>
         </div>
         <div class="md:col-span-2 space-y-3">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>My Services</h3>
