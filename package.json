@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "sh scripts/optimize-media.sh && vite build",
+    "build": "sh scripts/optimize-media.sh && vite build && node scripts/build-markdown.js && node scripts/build-labs-feed.js",
+    "build:markdown": "node scripts/build-markdown.js",
+    "build:labs-feed": "node scripts/build-labs-feed.js",
     "preview": "vite preview",
     "preview:production": "npm run build && vite preview",
     "tauri": "tauri",
@@ -49,7 +51,5 @@
     "tailwindcss": "^4.1.10",
     "vite": "^6.3.5"
   },
-  "dependencies": {
-    "@tauri-apps/plugin-os": "^2.3.0"
-  }
+  "dependencies": {}
 }

@@ -74,6 +74,8 @@ export function mountFooter() {
         <p>${config.byline}</p>
         <div class="flex items-center gap-6">
           <a href="https://github.com/ianrandmckenzie" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">GitHub</a>
+          <a href="/privacy-policy" class="hover:text-slate-300 transition-colors">Privacy</a>
+          <a href="/security-policy" class="hover:text-slate-300 transition-colors">Security</a>
           <a href="/resume" class="hover:text-slate-300 transition-colors">Resume</a>
           <a href="mailto:admin@ianrandmckenzie.com" class="hover:text-slate-300 transition-colors">Contact</a>
         </div>
