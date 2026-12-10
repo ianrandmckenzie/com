@@ -43,7 +43,7 @@ Status Indicators: Use font-mono and small "pulsing" green indicators to signify
 **Top-level pages:**
 
 - `index.html` (The Executive Brief): Hero + dual-citizen status, four profile cards, Core_Approach pillars, primary CTAs.
-- `case-studies.html` (The Proof): Formal index of case studies with impact metrics.
+- `case-studies.html`: Formal index of case studies with impact metrics.
 - `consulting.html` (Industrial Advisory): Single-track landing page for the Industrial Equipment Rental sector.
 - `labs.html` (Technical Research): Index of systems-level research projects.
 - `articles.html` (Whitepapers): Content rotation index — Blue/Green/Purple track posts following the 4-post cycle defined in content_strategy.md.

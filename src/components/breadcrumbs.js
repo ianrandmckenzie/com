@@ -2,7 +2,7 @@
 // This is the ONLY place to maintain section labels; individual page labels
 // come from <meta name="bc-label" content="…"> in each HTML file.
 const SECTION_LABELS = {
-  'case-studies': 'The_Proof',
+  'case-studies': 'Case_Studies',
   'consulting':   'Advisory',
   'labs':         'Labs',
   'game-labs':    'Game_Labs',
