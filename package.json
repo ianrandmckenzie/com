@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "sh scripts/optimize-media.sh && vite build && node scripts/build-markdown.js && node scripts/build-labs-feed.js",
+    "build": "sh scripts/optimize-media.sh && node scripts/build-favicons.js && vite build && node scripts/build-markdown.js && node scripts/build-labs-feed.js",
+    "build:favicons": "node scripts/build-favicons.js",
     "build:markdown": "node scripts/build-markdown.js",
     "build:labs-feed": "node scripts/build-labs-feed.js",
     "preview": "vite preview",
