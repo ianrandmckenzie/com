@@ -1,14 +1,12 @@
 const FOOTER_CONFIG = {
-  'index':        { tagline: 'Integrity • Stability • Performance', byline: '© 2026 Ian R. McKenzie | All Rights Reserved' },
-  '':             { tagline: 'Integrity • Stability • Performance', byline: '© 2026 Ian R. McKenzie | All Rights Reserved' },
-  'case-studies': { tagline: 'Integrity • Stability • Performance', byline: '© 2026 Ian R. McKenzie | Specialized Solutions Architecture' },
-  'case-study':   { tagline: 'End_of_Document', byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
-  'jane-sites':   { tagline: 'End_of_Document', byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
-  'failureunit':  { tagline: 'End_of_Document', byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
-  'consulting':   { tagline: 'Stability • Performance • Revenue', byline: '© 2026 Ian R. McKenzie | Specialized Technical Solutions Architecture' },
-  'labs':         { tagline: 'Rigor • Research • Precision', byline: '© 2026 Ian R. McKenzie | Systems Research &amp; Development' },
-  'spiral':       { tagline: 'End_of_Lab_Write-Up', byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
-  'voxel':        { tagline: 'End_of_Lab_Write-Up', byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
+  'index':        { byline: '© 2026 Ian R. McKenzie | All Rights Reserved' },
+  '':             { byline: '© 2026 Ian R. McKenzie | All Rights Reserved' },
+  'case-studies': { byline: '© 2026 Ian R. McKenzie | Specialized Solutions Architecture' },
+  'case-study':   { byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
+  'jane-sites':   { byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
+  'failureunit':  { byline: 'Ian R. McKenzie | Senior Solutions Architect | Canada &amp; USA Operations' },
+  'consulting':   { byline: '© 2026 Ian R. McKenzie | Specialized Technical Solutions Architecture' },
+  'labs':         { byline: '© 2026 Ian R. McKenzie | Systems Research &amp; Development' },
 };
 
 const DEFAULT = FOOTER_CONFIG[''];
@@ -95,9 +93,6 @@ export function mountFooter() {
             <li><a href="/labs" class="hover:text-purple-700 dark:hover:text-purple-400 transition-colors inline-flex items-center gap-1.5">Project Dev Logs <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-500/10 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-500/20">Active</span></a></li>
             <li><a href="/labs/tools" class="hover:text-purple-700 dark:hover:text-purple-400 transition-colors">Technical Prototypes</a></li>
           </ul>
-        </div>
-        <div class="col-span-1 md:col-span-12">
-          <p class="mt-4 text-center text-[10px] font-mono tracking-[0.3em] uppercase text-slate-700 dark:text-slate-400">${config.tagline}</p>
         </div>
       </div>
       <div class="pt-10 pb-8">
