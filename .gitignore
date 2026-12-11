@@ -44,6 +44,7 @@ pnpm-debug.log*
 # Misc
 .cache/
 .temp/
+test-results/
 *.local
 tmp/
 img_preserve/

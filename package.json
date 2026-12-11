@@ -12,6 +12,8 @@
     "build:labs-feed": "node scripts/build-labs-feed.js",
     "preview": "vite preview",
     "preview:production": "npm run build && vite preview",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "playwright test",
     "lint": "eslint src/**/*.js",
     "lint:security": "eslint --ext .js src/ --config .eslintrc.json",
     "audit": "npm audit",
@@ -32,6 +34,7 @@
   },
   "homepage": "https://www.ianrandmckenzie.com",
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
     "@tailwindcss/vite": "^4.1.10",
     "autoprefixer": "^10.4.21",
     "eslint": "^10.16.0",
