@@ -48,26 +48,23 @@ export function mountNav() {
     const isOffClockActive = section === 'off-the-clock';
     const isHomePage       = filename === 'index' || window.location.pathname === '/';
 
+    const isSectionAccent = isProofActive || isAdvisoryActive || isLabsActive;
     const accentClass = isOffClockActive
       ? 'bg-gradient-to-r from-blue-500 via-green-500 to-purple-500 bg-clip-text text-transparent'
-      : isHomePage
-      ? 'bg-gradient-to-r from-blue-500 to-green-500 bg-clip-text text-transparent'
       : isProofActive
         ? 'text-blue-800 dark:text-blue-200'
         : isAdvisoryActive
           ? 'text-green-800 dark:text-green-300'
           : isLabsActive
             ? 'text-purple-700 dark:text-purple-200'
-            : isArticlesActive
-              ? 'text-slate-600 dark:text-slate-300'
-              : 'text-blue-500';
+            : 'bg-gradient-to-r from-blue-500 to-green-500 bg-clip-text text-transparent';
     const logoClass = isHomePage ? 'text-slate-900 dark:text-white' : accentClass;
     const logoPrefixClass = isHomePage ? '' : 'text-slate-900 dark:text-white';
     const logoNameClass = isOffClockActive
       ? 'bg-gradient-to-r from-blue-500 via-green-500 to-purple-500 bg-clip-text text-transparent'
-      : isHomePage
+      : isHomePage || !isSectionAccent
         ? 'site-logo-gradient'
-        : '';
+        : accentClass;
 
     const proofDesktop    = isProofActive
       ? 'text-blue-600 dark:text-blue-200 border-b border-blue-600 dark:border-blue-400 pb-0.5 uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2'
@@ -91,7 +88,7 @@ export function mountNav() {
     <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
       <a href="/"
          class="font-sans font-black text-lg tracking-tighter uppercase ${logoClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2">
-        <span class="${logoPrefixClass}">Ian R.</span> <span class="${logoNameClass}">McKenzie</span>
+        <span class="${logoPrefixClass}">Ian R.</span> <span data-nav-name class="${logoNameClass}">McKenzie</span>
       </a>
 
       <div class="flex items-center gap-3">

@@ -119,7 +119,7 @@ export function renderLlmsTxt(pages) {
     '',
     '## Feeds',
     '',
-    `- [Technical Labs RSS](${SITE_URL}/labs.xml)`,
+    `- [Technical Labs RSS](${SITE_URL}/labs.rss)`,
     '',
   ].join('\n');
 }

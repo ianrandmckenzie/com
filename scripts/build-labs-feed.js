@@ -61,7 +61,7 @@ export function buildLabsFeed({ root = process.cwd(), srcDir = join(root, 'src')
     `    <description>${escapeXml(channelDescription)}</description>`,
     '    <language>en</language>',
     `    <lastBuildDate>${buildDate.toUTCString()}</lastBuildDate>`,
-    `    <atom:link href="${SITE_URL}/labs.xml" rel="self" type="application/rss+xml" />`,
+    `    <atom:link href="${SITE_URL}/labs.rss" rel="self" type="application/rss+xml" />`,
     ...items.flatMap(({ href, title, description, date }) => [
       '    <item>',
       `      <title>${escapeXml(title)}</title>`,
@@ -81,6 +81,7 @@ export function buildLabsFeed({ root = process.cwd(), srcDir = join(root, 'src')
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
   const { xml, count } = buildLabsFeed();
+  writeFileSync(join(process.cwd(), 'docs', 'labs.rss'), xml);
   writeFileSync(join(process.cwd(), 'docs', 'labs.xml'), xml);
-  console.log(`Generated docs/labs.xml with ${count} items`);
+  console.log(`Generated docs/labs.rss and docs/labs.xml with ${count} items`);
 }

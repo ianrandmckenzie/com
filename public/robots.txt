@@ -4,7 +4,7 @@ Allow: /
 # AI crawlers: prefer the machine-readable Markdown index and page representations.
 # Index: https://www.ianrandmckenzie.com/llms.txt
 # Example: https://www.ianrandmckenzie.com/comedy.md
-# Labs RSS feed: https://www.ianrandmckenzie.com/labs.xml
+# Labs RSS feed: https://www.ianrandmckenzie.com/labs.rss
 Sitemap: https://www.ianrandmckenzie.com/sitemap.xml
 
 User-agent: GPTBot

@@ -125,6 +125,7 @@ function markdownRoutesPlugin() {
   const serveMarkdown = (req, res, next) => {
     const requestUrl = new URL(req.url ?? '/', 'http://localhost')
     const generated = {
+      '/labs.rss': ['application/rss+xml', () => buildLabsFeed().xml],
       '/labs.xml': ['application/rss+xml', () => buildLabsFeed().xml],
       '/llms.txt': ['text/plain', () => renderLlmsTxt(collectSitePages('src'))],
       '/sitemap.xml': ['application/xml', () => renderSitemap(collectSitePages('src'))],
