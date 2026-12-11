@@ -104,6 +104,7 @@ process_category 3d 307200
 ROOT_DIR="$ROOT_DIR" node --input-type=module <<'NODE'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { imageSize } from 'image-size';
 
 const root = join(process.env.ROOT_DIR, 'public');
 for (const category of ['illustrations', '2d', '3d']) {
@@ -139,6 +140,14 @@ for (const category of ['illustrations', '2d', '3d']) {
       delete asset.webm;
       const previousItem = previous.get(asset.path);
       if (previousItem?.alt) asset.alt = previousItem.alt;
+      if (asset.type === 'image') {
+        const dimensions = imageSize(readFileSync(join(root, asset.path)));
+        if (!dimensions.width || !dimensions.height) {
+          throw new Error(`Could not determine image dimensions: ${asset.path}`);
+        }
+        asset.width = dimensions.width;
+        asset.height = dimensions.height;
+      }
       items.push(asset);
     }
   }

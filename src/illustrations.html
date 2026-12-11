@@ -48,6 +48,8 @@
     </div>
     <script type="module" src="/main.js"></script>
     <script type="module">
+      import { loadGalleryImages } from './gallery-priority.js';
+
       const gallery = document.querySelector('#illustration-gallery');
       const empty = document.querySelector('#illustration-empty');
       const lightbox = document.querySelector('#illustration-lightbox');
@@ -107,14 +109,18 @@
           if (galleryItems.length === 0) {
             empty.classList.remove('hidden');
           } else {
+            const invalid = galleryItems.find(item => !Number.isInteger(item.width) || item.width <= 0 || !Number.isInteger(item.height) || item.height <= 0);
+            if (invalid) throw new Error(`Missing image dimensions in gallery manifest: ${invalid.path}`);
+            const images = [];
+            const sources = new Map();
             galleryItems.forEach((item, index) => {
               const frame = document.createElement('figure');
               frame.className = 'mb-4 break-inside-avoid overflow-hidden rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800';
               const image = document.createElement('img');
               image.className = 'block w-full h-auto cursor-zoom-in';
-              image.src = item.path;
               image.alt = item.alt;
-              image.loading = 'lazy';
+              image.width = item.width;
+              image.height = item.height;
               image.decoding = 'async';
               image.tabIndex = 0;
               image.addEventListener('click', () => openLightbox(index));
@@ -126,7 +132,10 @@
               });
               frame.append(image);
               gallery.append(frame);
+              images.push(image);
+              sources.set(image, item.path);
             });
+            loadGalleryImages(images, sources);
           }
         } catch (error) {
           console.error(error);

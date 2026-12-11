@@ -1,3 +1,5 @@
+import { loadGalleryImages } from './gallery-priority.js';
+
 const category = new URLSearchParams(window.location.search).get('category') || (window.location.pathname.split('/').pop() || '2d').replace(/\.html$/, '');
 const gallery = document.querySelector('#asset-gallery');
 const empty = document.querySelector('#asset-empty');
@@ -54,6 +56,10 @@ const restoreWebp = image => {
     if (!response.ok) throw new Error(`Asset manifest request failed: ${response.status}`);
     items = (await response.json()).filter(item => item.type === 'image');
     if (!items.length) { empty.classList.remove('hidden'); return; }
+    const invalid = items.find(item => !Number.isInteger(item.width) || item.width <= 0 || !Number.isInteger(item.height) || item.height <= 0);
+    if (invalid) throw new Error(`Missing image dimensions in gallery manifest: ${invalid.path}`);
+    const images = [];
+    const sources = new Map();
     items.forEach((item, index) => {
       const frame = document.createElement('figure');
       frame.className = category === '3d'
@@ -65,10 +71,10 @@ const restoreWebp = image => {
         : 'block w-full h-auto cursor-zoom-in';
       image.alt = item.alt;
       image.dataset.webp = item.path;
-      image.loading = 'lazy';
+      image.width = item.width;
+      image.height = item.height;
       image.decoding = 'async';
       image.tabIndex = 0;
-      image.src = item.path;
       if (item.gif) image.dataset.gif = item.gif;
       image.addEventListener('mouseenter', () => loadGif(image));
       image.addEventListener('mouseleave', () => restoreWebp(image));
@@ -78,7 +84,10 @@ const restoreWebp = image => {
       image.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); loadGif(image); open(index); } });
       frame.append(image);
       gallery.append(frame);
+      images.push(image);
+      sources.set(image, item.path);
     });
+    loadGalleryImages(images, sources);
   } catch (error) {
     console.error(error);
     empty.textContent = 'This gallery could not be loaded.';

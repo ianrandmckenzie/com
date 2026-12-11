@@ -65,7 +65,7 @@ export function mountFooter() {
           <div class="pt-2"><a href="https://calendar.app.google/a5fbXY4mx42AB6uT6" target="_blank" rel="noopener noreferrer" class="inline-flex hover:underline items-center gap-2 text-xs font-medium ${accent.text} transition-colors"><span class="h-1.5 w-1.5 rounded-full ${accent.dot} animate-pulse"></span>Available for builds &amp; audits</a></div>
         </div>
         <div class="md:col-span-2 space-y-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>My Services</h3>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>My Services</h2>
           <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
             <li><a href="/consulting" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">Web &amp; App Dev</a></li>
             <li><a href="/consulting" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">SEO &amp; GEO</a></li>
@@ -73,18 +73,21 @@ export function mountFooter() {
           </ul>
         </div>
         <div class="md:col-span-2 space-y-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-sky-600 dark:bg-sky-400"></span>My Work</h3>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-sky-600 dark:bg-sky-400"></span>My Work</h2>
           <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
             <li><a href="/case-studies" class="hover:text-sky-700 dark:hover:text-sky-400 transition-colors">Case Studies</a></li>
             <li><a href="https://github.com/ianrandmckenzie" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-sky-700 dark:hover:text-sky-400 transition-colors" aria-label="Open Source (opens in a new tab)">Open Source <span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
         <div class="md:col-span-3 space-y-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-purple-600 dark:bg-purple-400"></span>My Experiments</h3>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-purple-600 dark:bg-purple-400"></span>My Experiments</h2>
           <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
             <li><a href="/labs" class="hover:text-purple-700 dark:hover:text-purple-400 transition-colors inline-flex items-center gap-1.5">Project Dev Logs <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-500/10 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-500/20">Active</span></a></li>
             <li><a href="/labs/tools" class="hover:text-purple-700 dark:hover:text-purple-400 transition-colors">Technical Prototypes</a></li>
           </ul>
+        </div>
+        <div class="col-span-1 md:col-span-12">
+          <p class="mt-4 text-center text-[10px] font-mono tracking-[0.3em] uppercase text-slate-700 dark:text-slate-400">${config.tagline}</p>
         </div>
       </div>
       <div class="pt-10 pb-8">
@@ -93,9 +96,9 @@ export function mountFooter() {
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="space-y-1"><div class="flex items-center gap-2.5">
               <a href="/off-the-clock" class="text-xs font-semibold uppercase tracking-widest bg-gradient-to-r from-emerald-600 via-sky-600 to-purple-600 dark:from-emerald-300 dark:via-sky-300 dark:to-purple-300 bg-clip-text text-transparent">Off the Clock</a>
-              <span class="text-slate-400 dark:text-slate-700">•</span><span class="text-xs text-slate-600 dark:text-slate-500">Casual commercial works &amp; side quests</span>
+              <span class="text-slate-400 dark:text-slate-700">•</span><span class="text-xs text-slate-800 dark:text-slate-300">Casual commercial works &amp; side quests</span>
             </div>
-            <p class="text-xs text-slate-600 dark:text-slate-400 max-w-xl">Outside of client builds and game systems, I illustrate in ink, sculpt 3D voxel assets, and stand-up comedy.</p>
+            <p class="text-xs text-slate-800 dark:text-slate-200 max-w-xl">Outside of client builds and game systems, I illustrate in ink, sculpt 3D voxel assets, and stand-up comedy.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 text-xs">
             <a href="/illustrations" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-700 transition-all">Ink Illustrations</a>
@@ -105,17 +108,16 @@ export function mountFooter() {
           </div>
         </div>
       </div>
-      <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-500">
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-700 dark:text-slate-300">
         <p>${config.byline}</p>
         <div class="flex items-center gap-6">
-          <a href="https://github.com/ianrandmckenzie" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">GitHub</a>
-          <a href="/privacy-policy" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">Privacy</a>
-          <a href="/security-policy" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">Security</a>
-          <a href="/resume" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">Resume</a>
-          <a href="mailto:admin@ianrandmckenzie.com" class="hover:text-slate-900 dark:hover:text-slate-300 transition-colors">Contact</a>
+          <a href="https://github.com/ianrandmckenzie" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">GitHub</a>
+          <a href="/privacy-policy" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Privacy</a>
+          <a href="/security-policy" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Security</a>
+          <a href="/resume" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Resume</a>
+          <a href="mailto:admin@ianrandmckenzie.com" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Contact</a>
         </div>
       </div>
-      <p class="mt-4 text-center text-[10px] font-mono tracking-[0.3em] uppercase text-slate-500 dark:text-slate-600">${config.tagline}</p>
     </div>
   `;
 

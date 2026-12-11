@@ -8,6 +8,18 @@ import { htmlToMarkdown, collectSitePages, renderLlmsTxt, renderSitemap } from '
 import { buildLabsFeed } from './scripts/build-labs-feed.js'
 import { faviconTags } from './scripts/build-favicons.js'
 
+function headingFontPreloadPlugin() {
+  return {
+    name: 'heading-font-preload',
+    transformIndexHtml(html) {
+      return html.replace(
+        /(<meta charset="[^"]*"[^>]*>)/i,
+        '$1\n    <link rel="preload" href="/fonts/CormorantInfant-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>'
+      )
+    },
+  }
+}
+
 // Adds favicon, manifest, and theme-color metadata to every page's <head>.
 function faviconMetaPlugin() {
   return {
@@ -202,7 +214,7 @@ const input = Object.fromEntries(
 
 export default defineConfig({
   root: 'src',
-  plugins: [publicIndexRoutesPlugin(), markdownRoutesPlugin(), faviconMetaPlugin(), tailwindcss(), cssBeforeJsPlugin(), directoryIndexOutputPlugin()],
+  plugins: [publicIndexRoutesPlugin(), markdownRoutesPlugin(), faviconMetaPlugin(), headingFontPreloadPlugin(), tailwindcss(), cssBeforeJsPlugin(), directoryIndexOutputPlugin()],
   build: {
     outDir: '../docs',
     emptyOutDir: false, // Don't empty the docs directory to preserve existing files like CNAME
