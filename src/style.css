@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Infant", serif;
+  --font-serif: "Cormorant Infant", "Cormorant Infant Fallback", serif;
 }
 
 @font-face {
   font-family: "Cormorant Infant";
-  src: url("/fonts/CormorantInfant-VariableFont_wght.ttf") format("truetype");
+  src: url("/fonts/CormorantInfant-VariableFont_wght.woff2") format("woff2");
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
@@ -14,10 +14,19 @@
 
 @font-face {
   font-family: "Cormorant Infant";
-  src: url("/fonts/CormorantInfant-Italic-VariableFont_wght.ttf") format("truetype");
+  src: url("/fonts/CormorantInfant-Italic-VariableFont_wght.woff2") format("woff2");
   font-style: italic;
   font-weight: 300 700;
   font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Infant Fallback";
+  src: local("Times New Roman");
+  size-adjust: 98%;
+  ascent-override: 94.29%;
+  descent-override: 29.29%;
+  line-gap-override: 0%;
 }
 
 /* Tell TailwindCSS v4 to use the .dark class on <html> for dark: variants */
@@ -36,6 +45,27 @@ html, body {
 /* Reserve the runtime-mounted fixed navigation before JavaScript runs. */
 body {
   padding-top: 69px;
+}
+
+/* Match the space occupied by runtime breadcrumbs before they are mounted. */
+html:has(head meta[name="bc-label"]) body:not(:has(> #site-breadcrumbs))::before {
+  content: "";
+  display: block;
+  height: 47px;
+}
+
+#site-breadcrumbs {
+  min-height: 47px;
+}
+
+@media (max-width: 359px) {
+  html:has(head meta[name="bc-label"]) body:not(:has(> #site-breadcrumbs))::before {
+    height: 81px;
+  }
+
+  #site-breadcrumbs {
+    min-height: 81px;
+  }
 }
 
 .site-logo-gradient {
