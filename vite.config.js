@@ -94,16 +94,43 @@ function cssBeforeJsPlugin() {
 // Resolve extensionless routes to their real source or public HTML entrypoint
 // instead of allowing Vite's app-root fallback to render src/index.html.
 function publicIndexRoutesPlugin() {
-  const rewriteExtensionlessRoute = (req, _res, next) => {
+  const rewriteExtensionlessRoute = (req, res, next, production = false) => {
     const requestUrl = new URL(req.url ?? '/', 'http://localhost')
-    const pathname = requestUrl.pathname.replace(/^\/+/, '')
-    const publicCandidate = resolve('public', pathname, 'index.html')
-    const sourceCandidate = resolve('src', `${pathname}.html`)
+    const pathname = requestUrl.pathname.replace(/^\/+/, '').replace(/\/+$/, '')
+    const publicCandidate = pathname ? resolve('public', pathname, 'index.html') : null
+    const sourceCandidate = pathname ? resolve('src', `${pathname}.html`) : null
+    const publicFileCandidate = pathname ? resolve('public', pathname) : null
+    const sourceFileCandidate = pathname ? resolve('src', pathname) : null
+    const docsFileCandidate = pathname ? resolve('docs', pathname) : null
+    const viteInternalPath = pathname.startsWith('@') || pathname.startsWith('src/') || pathname.startsWith('node_modules/') || pathname.startsWith('.vite/')
+    const serveNotFound = () => {
+      res.statusCode = 404
+      const output = resolve('docs', '404.html')
+      const source = production && existsSync(output)
+        ? output
+        : resolve('src', '404.html')
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
+      res.end(readFileSync(source, 'utf8'))
+      return true
+    }
 
-    if (pathname && !pathname.includes('.') && existsSync(publicCandidate)) {
+    if (req.method === 'GET' && pathname && !pathname.includes('.') && publicCandidate && existsSync(publicCandidate)) {
       req.url = `/${pathname}/index.html${requestUrl.search}`
-    } else if (pathname && !pathname.includes('.') && existsSync(sourceCandidate)) {
+    } else if (req.method === 'GET' && pathname && !pathname.includes('.') && sourceCandidate && existsSync(sourceCandidate)) {
       req.url = `/${pathname}.html${requestUrl.search}`
+    } else if (req.method === 'GET' && pathname && !pathname.includes('.') && pathname !== '404') {
+      if (serveNotFound()) return
+    } else if (
+      req.method === 'GET'
+      && pathname
+      && !pathname.endsWith('.md')
+      && !viteInternalPath
+      && !(publicFileCandidate && existsSync(publicFileCandidate))
+      && !(sourceFileCandidate && existsSync(sourceFileCandidate))
+      && !(docsFileCandidate && existsSync(docsFileCandidate))
+      && (pathname.endsWith('.html') || pathname.includes('.'))
+    ) {
+      if (serveNotFound()) return
     }
     next()
   }
@@ -111,10 +138,10 @@ function publicIndexRoutesPlugin() {
   return {
     name: 'public-index-routes',
     configureServer(server) {
-      server.middlewares.use(rewriteExtensionlessRoute)
+      server.middlewares.use((req, res, next) => rewriteExtensionlessRoute(req, res, next, false))
     },
     configurePreviewServer(server) {
-      server.middlewares.use(rewriteExtensionlessRoute)
+      server.middlewares.use((req, res, next) => rewriteExtensionlessRoute(req, res, next, true))
     },
   }
 }
@@ -122,7 +149,7 @@ function publicIndexRoutesPlugin() {
 // Serve Markdown representations, llms.txt, sitemap.xml, and the labs RSS feed
 // during local development and preview.
 function markdownRoutesPlugin() {
-  const serveMarkdown = (req, res, next) => {
+  const serveMarkdown = (req, res, next, production = false) => {
     const requestUrl = new URL(req.url ?? '/', 'http://localhost')
     const generated = {
       '/labs.rss': ['application/rss+xml', () => buildLabsFeed().xml],
@@ -150,7 +177,13 @@ function markdownRoutesPlugin() {
     const source = sourceCandidates.find(candidate => existsSync(candidate))
 
     if (!source) {
-      next()
+      res.statusCode = 404
+      const output = resolve('docs', '404.html')
+      const fallback = production && existsSync(output)
+        ? output
+        : resolve('src', '404.html')
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
+      res.end(readFileSync(fallback, 'utf8'))
       return
     }
 
@@ -165,10 +198,10 @@ function markdownRoutesPlugin() {
   return {
     name: 'markdown-routes',
     configureServer(server) {
-      server.middlewares.use(serveMarkdown)
+      server.middlewares.use((req, res, next) => serveMarkdown(req, res, next, false))
     },
     configurePreviewServer(server) {
-      server.middlewares.use(serveMarkdown)
+      server.middlewares.use((req, res, next) => serveMarkdown(req, res, next, true))
     },
   }
 }

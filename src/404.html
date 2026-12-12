@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Page not found on ianrandmckenzie.com.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>404 | Page Not Found | Ian R. McKenzie</title>
+    <style>
+        @keyframes route-drift {
+            0%, 100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        .not-found-number { animation: route-drift 4s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+            .not-found-number { animation: none; }
+        }
+    </style>
+    <script>
+      (function(){var p=localStorage.getItem('theme-preference');var d=document.documentElement;if(p==='light'){d.classList.remove('dark');}else if(p==='dark'){d.classList.add('dark');}else{if(!window.matchMedia('(prefers-color-scheme: light)').matches){d.classList.add('dark');}}})();
+    </script>
+    <link href="/style.css" rel="stylesheet" />
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 font-sans leading-relaxed">
+    <main id="main-content" class="mx-auto flex w-full max-w-5xl flex-1 items-center px-6 py-16 md:py-24">
+        <section class="grid w-full items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(15rem,22rem)]" aria-labelledby="not-found-heading">
+            <div>
+                <p class="mb-5 font-mono text-xs font-bold uppercase tracking-[0.3em] text-slate-500 dark:text-slate-400">HTTP 404 / Lost in the grid</p>
+                <h1 id="not-found-heading" class="mb-6 max-w-3xl font-serif text-5xl md:text-7xl">This page went off-script.</h1>
+                <p class="mb-8 max-w-xl text-lg text-slate-600 dark:text-slate-300 md:text-xl">
+                    The address may be out of date, or this route may have wandered somewhere it does not belong.
+                </p>
+                <div class="flex flex-col gap-3 sm:flex-row">
+                    <a href="/" class="inline-flex items-center justify-center rounded-md bg-slate-900 px-6 py-3 text-sm font-bold uppercase tracking-widest text-white transition-all hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">
+                        Return home
+                    </a>
+                    <a href="mailto:admin@ianrandmckenzie.com" class="inline-flex items-center justify-center rounded-md border border-slate-300 px-6 py-3 text-sm font-bold uppercase tracking-widest text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-100 dark:hover:text-white">
+                        Ask a question
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl border border-slate-300 bg-slate-50 px-6 py-10 text-center dark:border-slate-700 dark:bg-slate-950" aria-hidden="true">
+                <div class="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,var(--color-slate-300)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-slate-300)_1px,transparent_1px)] [background-size:24px_24px] dark:[background-image:linear-gradient(to_right,var(--color-slate-700)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-slate-700)_1px,transparent_1px)]"></div>
+                <div class="relative">
+                    <span class="not-found-number block font-mono text-[8rem] font-bold leading-none tracking-tighter text-slate-900 dark:text-slate-50">404</span>
+                    <span class="mt-5 inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+                        <span class="h-1.5 w-1.5 rounded-full bg-slate-500 dark:bg-slate-300"></span>
+                        route unresolved
+                    </span>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
