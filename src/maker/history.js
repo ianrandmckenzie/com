@@ -20,9 +20,11 @@ let pendingRecord = null;
 let hooks = { render: () => {}, togglePreview: () => {} };
 
 function persistHistory() {
-  const isBlank = history.entries.length === 1 && !history.entries[0].sections.length;
+  const { sections, meta } = history.entries[history.index];
+  const isBlank = history.entries.length === 1 && !sections.length
+    && !(meta && (meta.title || meta.summary || meta.category));
   if (isBlank) return;
-  savePage(pageId, history);
+  savePage(pageId, { ...history, feed: state.feed });
   const url = new URL(window.location.href);
   if (url.searchParams.get('id') !== pageId) {
     url.searchParams.set('id', pageId);
@@ -38,11 +40,11 @@ export function syncHistoryButtons() {
 export function recordChange() {
   window.clearTimeout(pendingRecord);
   pendingRecord = null;
-  const snapshot = JSON.stringify(state.sections);
+  const snapshot = JSON.stringify({ sections: state.sections, meta: state.meta });
   const head = history.entries[history.index];
-  if (head && JSON.stringify(head.sections) === snapshot) return;
+  if (head && JSON.stringify({ sections: head.sections, meta: head.meta ?? null }) === snapshot) return;
   history.entries = history.entries.slice(0, history.index + 1);
-  history.entries.push({ savedAt: new Date().toISOString(), sections: JSON.parse(snapshot) });
+  history.entries.push({ savedAt: new Date().toISOString(), ...JSON.parse(snapshot) });
   if (history.entries.length > MAX_REVISIONS) history.entries.shift();
   history.index = history.entries.length - 1;
   persistHistory();
@@ -60,6 +62,7 @@ function stepHistory(direction) {
   if (target < 0 || target >= history.entries.length) return;
   history.index = target;
   state.sections = JSON.parse(JSON.stringify(history.entries[target].sections));
+  state.meta = structuredClone(history.entries[target].meta ?? null);
   if (!findElement()) state.selectedElementId = null;
   if (!findBox() && !findElement()) state.selectedBoxId = null;
   state.textRange = null;
@@ -72,6 +75,8 @@ export function restoreHistory(saved) {
   history.entries = saved.entries;
   history.index = saved.index;
   state.sections = JSON.parse(JSON.stringify(saved.entries[saved.index].sections));
+  state.feed = saved.feed ?? null;
+  state.meta = structuredClone(saved.entries[saved.index].meta ?? null);
 }
 
 function shortcutLabel(keys) {

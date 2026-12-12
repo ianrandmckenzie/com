@@ -1,10 +1,12 @@
 import styleGuide from './style-guide.json';
+import { findFeed } from './model.js';
 
 export function plainText(runs) {
   return runs.map(run => run.text).join('');
 }
 
-export function pageTitle(sections) {
+export function pageTitle(sections, meta = null) {
+  if (meta?.title?.trim()) return meta.title.trim();
   const heading = sections
     .flatMap(section => section.boxes.flatMap(box => box.elements))
     .find(element => element.type === 'h1');
@@ -21,8 +23,9 @@ function normalizeSlug(value) {
     .slice(0, 80) || 'new-page';
 }
 
-export function downloadPageJson(sections) {
-  const title = pageTitle(sections);
+export function downloadPageJson(sections, { feed = null, meta = null } = {}) {
+  const feedConfig = findFeed(feed);
+  const title = pageTitle(sections, meta);
   const slug = normalizeSlug(title === 'Untitled page' ? 'New page' : title);
   const output = {
     schemaVersion: 1,
@@ -30,7 +33,10 @@ export function downloadPageJson(sections) {
     page: {
       title: title === 'Untitled page' ? 'New page' : title,
       slug,
-      target: 'site-root',
+      target: feedConfig ? 'feed' : 'site-root',
+      path: `${feedConfig?.path ?? ''}/${slug}`,
+      ...(feedConfig ? { feed: { id: feedConfig.id, label: feedConfig.label, path: feedConfig.path } } : {}),
+      ...(feedConfig && meta ? { post: { ...meta, title } } : {}),
       sections: sections.map(section => ({
         type: section.type,
         background: section.background,

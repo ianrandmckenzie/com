@@ -1,4 +1,5 @@
 import { downloadPageJson } from './export.js';
+import { findFeed } from './model.js';
 import { deletePage, listPages } from './store.js';
 
 const body = document.querySelector('#pages-body');
@@ -23,6 +24,13 @@ function makeRow(page) {
   const titleCell = document.createElement('td');
   titleCell.className = 'py-3 pr-4 font-serif text-xl';
   titleCell.textContent = page.title;
+  const feed = findFeed(page.feed);
+  if (feed) {
+    const badge = document.createElement('span');
+    badge.className = 'ml-3 align-middle rounded border border-slate-300 dark:border-slate-700 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400';
+    badge.textContent = feed.label;
+    titleCell.append(badge);
+  }
 
   const actionsCell = document.createElement('td');
   actionsCell.className = 'py-3 text-right';
@@ -63,7 +71,7 @@ body.addEventListener('click', event => {
   const page = pages.find(item => item.id === button?.dataset.pageId);
   if (!page) return;
   if (button.dataset.action === 'export') {
-    downloadPageJson(page.sections);
+    downloadPageJson(page.sections, { feed: page.feed, meta: page.meta });
   } else {
     pendingDeleteId = page.id;
     dialog.showModal();

@@ -2,12 +2,12 @@ import styleGuide from './style-guide.json';
 import { downloadPageJson } from './export.js';
 import { loadPage } from './store.js';
 import {
-  ELEMENT_TYPES, MEDIA_TYPES, LIST_TYPES, TEXT_DEFAULTS, state,
+  ELEMENT_TYPES, MEDIA_TYPES, LIST_TYPES, TEXT_DEFAULTS, state, findFeed, createPostMeta,
   createBox, createSection, createElement, findBox, findElement, selectedSection,
 } from './model.js';
 import { TEXT_TYPES, mergeRuns, elementPlainText } from './rich-text.js';
 import { pageId, recordChange, syncHistoryButtons, bindHistoryUi, restoreHistory } from './history.js';
-import { makeSection, makeSectionPlaceholder } from './render.js';
+import { makePostHeader, makeSection, makeSectionPlaceholder } from './render.js';
 import { bindDragAndDrop } from './dnd.js';
 import { bindTextControls, syncTextControls } from './text-controls.js';
 
@@ -30,7 +30,10 @@ function setPreviewMode(enabled) {
 }
 
 function renderCanvas() {
-  canvas.replaceChildren(...state.sections.map(section => makeSection(section, renderCanvas)), makeSectionPlaceholder());
+  const feed = findFeed(state.feed);
+  const header = state.meta && feed ? [makePostHeader(state.meta, feed)] : [];
+  canvas.className = feed ? styleGuide.postPage.body : 'py-0';
+  canvas.replaceChildren(...header, ...state.sections.map(section => makeSection(section, renderCanvas)), makeSectionPlaceholder());
   syncSelection();
   recordChange();
 }
@@ -110,6 +113,7 @@ function syncSelection() {
 }
 
 function hasH1(exceptId = null) {
+  if (state.meta) return true;
   return state.sections.some(section => section.boxes.some(box => (
     box.elements.some(element => element.type === 'h1' && element.id !== exceptId)
   )));
@@ -229,7 +233,7 @@ function bindEditorBar() {
 
   previewButton.addEventListener('click', () => setPreviewMode(!state.previewMode));
   document.querySelector('#export-json').addEventListener('click', () => {
-    exportStatus.textContent = `Exported ${downloadPageJson(state.sections)}.json`;
+    exportStatus.textContent = `Exported ${downloadPageJson(state.sections, { feed: state.feed, meta: state.meta })}.json`;
   });
 }
 
@@ -261,7 +265,15 @@ async function init() {
   bindTextControls({ render: renderCanvas });
   bindHistoryUi({ render: renderCanvas, togglePreview: () => setPreviewMode(!state.previewMode) });
   const saved = await loadPage(pageId);
-  if (saved) restoreHistory(saved);
+  if (saved) {
+    restoreHistory(saved);
+  } else {
+    const feed = findFeed(new URLSearchParams(window.location.search).get('feed'));
+    if (feed) {
+      state.feed = feed.id;
+      state.meta = createPostMeta();
+    }
+  }
   renderCanvas();
   syncHistoryButtons();
 }

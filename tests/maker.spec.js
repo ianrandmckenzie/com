@@ -349,3 +349,44 @@ test('the maker entry point lists saved pages with export, edit, and delete', as
   await page.locator('#confirm-delete-page').click();
   await expect(page.locator('#pages-empty')).toBeVisible();
 });
+
+test('feeds on the entry point start post pages with a header, one h1, and tagged exports', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/maker');
+  await expect(page.locator('#feeds-list li')).toHaveText([/Articles/, /Case studies/, /Labs/]);
+
+  await page.getByRole('link', { name: 'New post in Articles' }).click();
+  const header = page.locator('#page-canvas [data-post-header="articles"]');
+  await expect(header).toBeVisible();
+  await expect(page.locator('[data-add-type="h1"]')).toBeDisabled();
+
+  await header.locator('[data-meta-field="title"]').fill('A feed post');
+  await header.locator('[data-meta-field="summary"]').fill('Short summary');
+  await header.locator('[data-meta-field="category"]').fill('Notes');
+  await page.waitForURL(/[?&]id=/);
+  await expect.poll(async () => (await readStoredHistory(page)).entries.at(-1).meta?.category).toBe('Notes');
+  expect((await readStoredHistory(page)).feed).toBe('articles');
+  await addSection(page, 'grid');
+
+  await page.locator('#page-canvas [data-box-id]').first().click();
+  await expect(page.locator('#page-canvas h1')).toHaveCount(1);
+
+  await page.keyboard.press('ControlOrMeta+z');
+  await expect(page.locator('#page-canvas [data-section-id]')).toHaveCount(0);
+  await expect(header.locator('[data-meta-field="title"]')).toHaveText('A feed post');
+
+  await page.goto('/maker');
+  const row = page.locator('#pages-body tr');
+  await expect(row.locator('td').first()).toContainText('A feed post');
+  await expect(row.locator('td').first()).toContainText('Articles');
+
+  const downloadPromise = page.waitForEvent('download');
+  await row.getByRole('button', { name: /Export/ }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe('a-feed-post.json');
+  const exported = JSON.parse(await readFile(await download.path(), 'utf8'));
+  expect(exported.page).toMatchObject({ target: 'feed', path: '/articles/a-feed-post', feed: { id: 'articles' }, post: { title: 'A feed post', summary: 'Short summary', category: 'Notes' } });
+
+  await row.getByRole('link', { name: /Edit/ }).click();
+  await expect(page.locator('[data-post-header] [data-meta-field="summary"]')).toHaveText('Short summary');
+});
