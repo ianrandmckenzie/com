@@ -1,0 +1,7 @@
+{
+  "feeds": [
+    { "id": "articles", "label": "Articles", "path": "/articles", "description": "Technical whitepapers and advisory notes." },
+    { "id": "case-studies", "label": "Case studies", "path": "/case-studies", "description": "Project write-ups and outcomes." },
+    { "id": "labs", "label": "Labs", "path": "/labs", "description": "Experiments, tools and prototypes." }
+  ]
+}

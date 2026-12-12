@@ -166,6 +166,56 @@ function makeGridItemButton(section, onBoxAdded) {
   return controls;
 }
 
+function makeMetaField(tag, field, meta, classes) {
+  const config = styleGuide.postPage.fields[field];
+  const node = document.createElement(tag);
+  node.className = classes;
+  node.contentEditable = state.previewMode ? 'false' : 'plaintext-only';
+  node.dataset.metaField = field;
+  node.dataset.placeholder = config.placeholder;
+  node.setAttribute('aria-label', `Edit ${config.label.toLowerCase()}`);
+  node.textContent = meta[field];
+  node.addEventListener('input', () => {
+    meta[field] = node.textContent.replace(/\s+/g, ' ').trim();
+  });
+  node.addEventListener('keydown', event => {
+    if (event.key === 'Enter') event.preventDefault();
+  });
+  return node;
+}
+
+// The title is the page's single h1, so post pages never add another heading 1.
+export function makePostHeader(meta, feed) {
+  const guide = styleGuide.postPage;
+  const header = document.createElement('header');
+  header.className = guide.header;
+  header.dataset.postHeader = feed.id;
+
+  const badge = document.createElement('div');
+  badge.className = guide.badge;
+  badge.textContent = feed.label;
+
+  const details = document.createElement('div');
+  details.className = guide.meta;
+  ['date', 'category'].forEach(field => {
+    const item = document.createElement('div');
+    item.className = guide.metaItem;
+    const label = document.createElement('span');
+    label.className = guide.metaLabel;
+    label.textContent = guide.fields[field].label;
+    item.append(label, makeMetaField('span', field, meta, 'inline-block min-w-16'));
+    details.append(item);
+  });
+
+  header.append(
+    badge,
+    makeMetaField('h1', 'title', meta, guide.title),
+    makeMetaField('p', 'summary', meta, guide.summary),
+    details,
+  );
+  return header;
+}
+
 // `onBoxAdded` runs after "Add grid item" mutates the section, so the caller can re-render.
 export function makeSection(section, onBoxAdded) {
   const layout = styleGuide.layouts[section.type];

@@ -1,6 +1,23 @@
 {
   "version": 1,
   "description": "Portable layout and element styles based on commonly used site styles.",
+  "postPage": {
+    "description": "Header and body styles for a post that lives inside a feed. The title is the page's single h1.",
+    "fields": {
+      "title": { "label": "Title", "placeholder": "Post title" },
+      "summary": { "label": "Summary", "placeholder": "A one or two sentence summary" },
+      "date": { "label": "Published", "placeholder": "YYYY-MM-DD" },
+      "category": { "label": "Category", "placeholder": "Category" }
+    },
+    "header": "max-w-5xl mx-auto px-6 pt-4 md:pt-10 pb-10 mb-6 border-b border-slate-200 dark:border-slate-800",
+    "badge": "inline-flex items-center gap-2 mb-6 px-3 py-1 text-[10px] font-mono font-bold tracking-[0.3em] uppercase text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded",
+    "title": "block w-full mb-6 text-4xl md:text-5xl font-black font-serif text-slate-900 dark:text-slate-50",
+    "summary": "mb-8 max-w-2xl text-xl leading-relaxed text-slate-600 dark:text-slate-300 border-l-2 border-slate-300 dark:border-slate-700 pl-6",
+    "meta": "flex flex-wrap gap-6 text-[11px] font-mono uppercase tracking-widest text-slate-600 dark:text-slate-50",
+    "metaItem": "border-l border-slate-300 dark:border-slate-700 pl-4",
+    "metaLabel": "block font-semibold text-slate-500 dark:text-slate-300",
+    "body": "pb-16"
+  },
   "backgrounds": {
     "none": { "label": "No background", "classes": "" },
     "subtle": { "label": "Subtle background", "classes": "bg-slate-50 dark:bg-slate-950" },

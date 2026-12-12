@@ -38,8 +38,8 @@ export async function loadPage(id) {
 }
 
 export async function savePage(id, history) {
-  const sections = history.entries[history.index].sections;
-  const record = structuredClone({ ...history, id, title: pageTitle(sections), updatedAt: new Date().toISOString() });
+  const { sections, meta } = history.entries[history.index];
+  const record = structuredClone({ ...history, id, title: pageTitle(sections, meta), updatedAt: new Date().toISOString() });
   try {
     await request('readwrite', store => store.put(record, id));
   } catch {
@@ -61,8 +61,15 @@ export async function listPages() {
       .map((record, index) => ({ record, id: keys[index] }))
       .filter(({ record }) => isValidRecord(record))
       .map(({ record, id }) => {
-        const sections = record.entries[record.index].sections;
-        return { id, title: pageTitle(sections), updatedAt: record.updatedAt ?? record.entries[record.index].savedAt, sections };
+        const { sections, meta = null } = record.entries[record.index];
+        return {
+          id,
+          title: pageTitle(sections, meta),
+          feed: record.feed ?? null,
+          meta,
+          updatedAt: record.updatedAt ?? record.entries[record.index].savedAt,
+          sections,
+        };
       })
       .sort((left, right) => String(right.updatedAt).localeCompare(String(left.updatedAt)));
   } catch {

@@ -12,7 +12,6 @@
 </head>
 <body class="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 font-sans leading-relaxed">
   <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-16">
-    <p class="mb-3 text-xs font-mono uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">Maker / 01</p>
     <h1 class="mb-8 text-4xl md:text-6xl font-serif">What are we making?</h1>
     <div class="grid gap-4 sm:grid-cols-2">
       <a href="/maker/page.html" class="group rounded-xl border border-slate-300 dark:border-slate-700 p-6 transition-colors hover:border-slate-900 dark:hover:border-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500">
@@ -20,12 +19,17 @@
         <span class="block text-2xl font-serif group-hover:underline">Build a page</span>
         <span class="mt-2 block text-sm text-slate-600 dark:text-slate-300">Arrange content on a visual canvas.</span>
       </a>
-      <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-6">
+      <a href="#feeds-heading" class="group rounded-xl border border-slate-300 dark:border-slate-700 p-6 transition-colors hover:border-slate-900 dark:hover:border-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500">
         <span class="mb-5 block text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">02 / Feed</span>
-        <span class="block text-2xl font-serif">Build a feed</span>
-        <span class="mt-2 block text-sm text-slate-600 dark:text-slate-300">Coming soon.</span>
-      </div>
+        <span class="block text-2xl font-serif group-hover:underline">Add to a feed</span>
+        <span class="mt-2 block text-sm text-slate-600 dark:text-slate-300">Write a new post for an existing feed.</span>
+      </a>
     </div>
+
+    <section class="mt-12" aria-labelledby="feeds-heading">
+      <h2 id="feeds-heading" class="mb-4 scroll-mt-24 text-2xl font-serif">Feeds</h2>
+      <ul id="feeds-list" class="divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800"></ul>
+    </section>
 
     <section class="mt-12" aria-labelledby="pages-heading">
       <h2 id="pages-heading" class="mb-4 text-2xl font-serif">Your pages</h2>
@@ -45,6 +49,7 @@
     </div>
   </dialog>
   <script type="module" src="/main.js"></script>
+  <script type="module" src="./maker/feeds-list.js"></script>
   <script type="module" src="./maker/pages-list.js"></script>
 </body>
 </html>

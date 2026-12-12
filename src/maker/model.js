@@ -1,4 +1,13 @@
 import styleGuide from './style-guide.json';
+import feedConfig from './feeds.json';
+
+export const FEEDS = feedConfig.feeds;
+export const findFeed = id => FEEDS.find(feed => feed.id === id) ?? null;
+export const POST_FIELDS = Object.keys(styleGuide.postPage.fields);
+
+export function createPostMeta() {
+  return { title: '', summary: '', date: new Date().toISOString().slice(0, 10), category: '' };
+}
 
 export const ELEMENT_TYPES = Object.entries(styleGuide.elements);
 export const MEDIA_TYPES = new Set(['image', 'video', 'audio']);
@@ -18,6 +27,8 @@ export const TEXT_DEFAULTS = {
 
 export const state = {
   sections: [],
+  feed: null,
+  meta: null,
   selectedBoxId: null,
   selectedElementId: null,
   previewMode: false,
