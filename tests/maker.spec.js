@@ -390,3 +390,85 @@ test('feeds on the entry point start post pages with a header, one h1, and tagge
   await row.getByRole('link', { name: /Edit/ }).click();
   await expect(page.locator('[data-post-header] [data-meta-field="summary"]')).toHaveText('Short summary');
 });
+
+test('imports ask before replacing a matching draft and keep its history', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/maker/page.html');
+  await addSection(page, 'grid');
+  await page.locator('#page-canvas [data-box-id]').first().click();
+  await page.locator('[data-add-type="h1"]').click();
+  await page.locator('h1[data-rich]').fill('Round trip');
+  await page.waitForURL(/[?&]id=/);
+  await expect.poll(async () => (await readStoredHistory(page))?.title).toBe('Round trip');
+
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('#export-json').click();
+  const exported = await readFile(await (await downloadPromise).path());
+
+  await page.goto('/maker');
+  await page.locator('#import-input').setInputFiles({ name: 'round-trip.json', mimeType: 'application/json', buffer: exported });
+  const replaceDialog = page.locator('#import-replace-dialog');
+  await expect(replaceDialog).toBeVisible();
+  await replaceDialog.getByRole('button', { name: 'Import as copy' }).click();
+  await expect(page.locator('h1[data-rich]')).toHaveText('Round trip');
+
+  await page.goto('/maker');
+  await expect(page.locator('#pages-body tr')).toHaveCount(2);
+
+  await page.locator('#import-input').setInputFiles({ name: 'round-trip.json', mimeType: 'application/json', buffer: exported });
+  await expect(replaceDialog).toBeVisible();
+  await replaceDialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.locator('#pages-body tr')).toHaveCount(2);
+
+  await page.locator('#import-input').setInputFiles({ name: 'round-trip.json', mimeType: 'application/json', buffer: exported });
+  await replaceDialog.getByRole('button', { name: 'Replace draft' }).click();
+  await expect(page.locator('h1[data-rich]')).toHaveText('Round trip');
+  await expect.poll(async () => (await readStoredHistory(page)).entries.length).toBeGreaterThan(1);
+});
+
+test('imports repair unsafe or invalid content and report what changed', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/maker');
+
+  await page.locator('#import-input').setInputFiles({ name: 'bad.txt', mimeType: 'text/plain', buffer: Buffer.from('nope') });
+  await expect(page.locator('#import-notice-dialog')).toContainText('not valid JSON');
+  await page.locator('#import-notice-close').click();
+
+  const unsafe = {
+    schemaVersion: 1,
+    page: {
+      title: 'Unsafe',
+      feed: { id: 'does-not-exist' },
+      sections: [
+        { type: 'nope', boxes: [] },
+        {
+          type: 'grid',
+          columns: 99,
+          background: 'neon',
+          boxes: [{
+            elements: [
+              { type: 'h1', text: 'First' },
+              { type: 'h1', text: 'Second' },
+              { type: 'script', text: 'x' },
+              { type: 'p', runs: [{ text: 'Link', href: 'javascript:alert(1)' }] },
+              { type: 'image', src: 'javascript:alert(1)', alt: 'a', caption: 'c' },
+            ],
+          }],
+        },
+      ],
+    },
+  };
+  await page.locator('#import-input').setInputFiles({ name: 'unsafe.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(unsafe)) });
+  const notice = page.locator('#import-notice-dialog');
+  await expect(notice).toContainText('Imported with changes');
+  await expect(notice).toContainText('Unknown feed');
+  await expect(notice).toContainText('extra h1');
+  await expect(notice).toContainText('unsafe');
+  await notice.getByRole('button', { name: 'Open draft' }).click();
+
+  await expect(page.locator('#page-canvas h1')).toHaveCount(1);
+  await expect(page.locator('#page-canvas h2[data-rich]')).toHaveText('Second');
+  await expect(page.locator('#page-canvas a[href^="javascript"]')).toHaveCount(0);
+  await expect(page.locator('#page-canvas img')).toHaveCount(0);
+  await expect(page.locator('#page-canvas [data-section-id]')).toHaveCount(1);
+});

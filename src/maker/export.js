@@ -13,7 +13,7 @@ export function pageTitle(sections, meta = null) {
   return (heading?.runs && plainText(heading.runs).trim()) || 'Untitled page';
 }
 
-function normalizeSlug(value) {
+export function normalizeSlug(value) {
   return value
     .normalize('NFKD')
     .toLowerCase()
@@ -23,7 +23,7 @@ function normalizeSlug(value) {
     .slice(0, 80) || 'new-page';
 }
 
-export function downloadPageJson(sections, { feed = null, meta = null } = {}) {
+export function downloadPageJson(sections, { feed = null, meta = null, id = null } = {}) {
   const feedConfig = findFeed(feed);
   const title = pageTitle(sections, meta);
   const slug = normalizeSlug(title === 'Untitled page' ? 'New page' : title);
@@ -31,6 +31,7 @@ export function downloadPageJson(sections, { feed = null, meta = null } = {}) {
     schemaVersion: 1,
     exportedAt: new Date().toISOString(),
     page: {
+      ...(id ? { draftId: id } : {}),
       title: title === 'Untitled page' ? 'New page' : title,
       slug,
       target: feedConfig ? 'feed' : 'site-root',

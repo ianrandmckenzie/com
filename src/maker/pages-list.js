@@ -71,7 +71,7 @@ body.addEventListener('click', event => {
   const page = pages.find(item => item.id === button?.dataset.pageId);
   if (!page) return;
   if (button.dataset.action === 'export') {
-    downloadPageJson(page.sections, { feed: page.feed, meta: page.meta });
+    downloadPageJson(page.sections, { feed: page.feed, meta: page.meta, id: page.id });
   } else {
     pendingDeleteId = page.id;
     dialog.showModal();
@@ -86,4 +86,5 @@ document.querySelector('#confirm-delete-page').addEventListener('click', async (
   await renderPages();
 });
 
+document.addEventListener('maker:pages-changed', renderPages);
 renderPages();

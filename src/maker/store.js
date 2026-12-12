@@ -1,5 +1,7 @@
 import { pageTitle } from './export.js';
 
+const MAX_REVISIONS = 50;
+
 let databasePromise = null;
 
 function openDatabase() {
@@ -49,6 +51,14 @@ export async function savePage(id, history) {
 
 export async function deletePage(id) {
   await request('readwrite', store => store.delete(id));
+}
+
+// Saves imported content as a new draft, or as the next revision of an existing one so it can be undone.
+export async function saveImportedPage(id, { sections, meta, feed }, { append = false } = {}) {
+  const entry = { savedAt: new Date().toISOString(), sections, meta: meta ?? null };
+  const existing = append ? await loadPage(id) : null;
+  const entries = [...(existing ? existing.entries.slice(0, existing.index + 1) : []), entry].slice(-MAX_REVISIONS);
+  await savePage(id, { entries, index: entries.length - 1, feed });
 }
 
 export async function listPages() {

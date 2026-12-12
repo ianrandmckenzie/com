@@ -1,6 +1,7 @@
 import styleGuide from './style-guide.json';
 import { LIST_TYPES, MEDIA_TYPES, createBox, state } from './model.js';
 import { elementClasses, readRuns, renderRuns } from './rich-text.js';
+import { safeMediaSource } from './safety.js';
 
 function makeEditableText(element, tagName) {
   const node = document.createElement(tagName);
@@ -32,16 +33,6 @@ function makeList(element) {
     list.append(item);
   });
   return list;
-}
-
-function safeMediaSource(source) {
-  if (!source.trim()) return '';
-  try {
-    const parsed = new URL(source, window.location.origin);
-    return ['http:', 'https:'].includes(parsed.protocol) ? source : '';
-  } catch {
-    return '';
-  }
 }
 
 function makeMediaNode(element) {

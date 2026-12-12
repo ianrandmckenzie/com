@@ -233,7 +233,7 @@ function bindEditorBar() {
 
   previewButton.addEventListener('click', () => setPreviewMode(!state.previewMode));
   document.querySelector('#export-json').addEventListener('click', () => {
-    exportStatus.textContent = `Exported ${downloadPageJson(state.sections, { feed: state.feed, meta: state.meta })}.json`;
+    exportStatus.textContent = `Exported ${downloadPageJson(state.sections, { feed: state.feed, meta: state.meta, id: pageId })}.json`;
   });
 }
 

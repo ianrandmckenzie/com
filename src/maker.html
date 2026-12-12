@@ -31,8 +31,15 @@
       <ul id="feeds-list" class="divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800"></ul>
     </section>
 
-    <section class="mt-12" aria-labelledby="pages-heading">
-      <h2 id="pages-heading" class="mb-4 text-2xl font-serif">Your pages</h2>
+    <section id="pages-section" class="mt-12 rounded-xl transition-shadow" aria-labelledby="pages-heading">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="pages-heading" class="text-2xl font-serif">Your pages</h2>
+        <div class="flex items-center gap-3">
+          <span class="hidden text-xs font-mono text-slate-500 dark:text-slate-400 md:inline">or drop a JSON file here</span>
+          <button id="import-button" type="button" class="rounded-md border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-semibold transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500">Import JSON</button>
+          <input id="import-input" type="file" accept="application/json,.json" class="sr-only" tabindex="-1" aria-label="Choose a JSON export to import">
+        </div>
+      </div>
       <p id="pages-empty" class="hidden rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-6 text-sm text-slate-600 dark:text-slate-300">No saved pages yet. Build one and it will show up here.</p>
       <table id="pages-table" class="hidden w-full border-collapse text-left">
         <thead class="sr-only"><tr><th scope="col">Title</th><th scope="col">Actions</th></tr></thead>
@@ -48,8 +55,27 @@
       <button id="confirm-delete-page" type="button" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">Delete page</button>
     </div>
   </dialog>
+  <dialog id="import-replace-dialog" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 text-slate-900 dark:text-slate-100 backdrop:bg-black/50" aria-labelledby="import-replace-heading" aria-describedby="import-replace-description">
+    <p id="import-replace-heading" role="heading" aria-level="2" class="mb-2 text-2xl font-serif">Replace the existing draft?</p>
+    <p id="import-replace-description" class="mb-6 text-sm text-slate-600 dark:text-slate-300"></p>
+    <div class="flex flex-wrap justify-end gap-3">
+      <button id="import-cancel" type="button" class="rounded-md border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-semibold transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+      <button id="import-copy" type="button" class="rounded-md border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-semibold transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">Import as copy</button>
+      <button id="import-replace" type="button" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">Replace draft</button>
+    </div>
+  </dialog>
+  <dialog id="import-notice-dialog" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 text-slate-900 dark:text-slate-100 backdrop:bg-black/50" aria-labelledby="import-notice-heading">
+    <p id="import-notice-heading" role="heading" aria-level="2" class="mb-2 text-2xl font-serif"></p>
+    <p id="import-notice-intro" class="mb-3 text-sm text-slate-600 dark:text-slate-300"></p>
+    <ul id="import-notice-list" class="mb-6 max-h-60 list-disc space-y-1 overflow-y-auto pl-5 text-sm text-slate-600 dark:text-slate-300"></ul>
+    <div class="flex justify-end gap-3">
+      <button id="import-notice-close" type="button" class="rounded-md border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-semibold transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">Close</button>
+      <button id="import-notice-open" type="button" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">Open draft</button>
+    </div>
+  </dialog>
   <script type="module" src="/main.js"></script>
   <script type="module" src="./maker/feeds-list.js"></script>
   <script type="module" src="./maker/pages-list.js"></script>
+  <script type="module" src="./maker/import-ui.js"></script>
 </body>
 </html>
