@@ -1,4 +1,121 @@
 @import "tailwindcss";
+@source "./maker/*.js";
+@source "./maker/style-guide.json";
+
+.element-button {
+  border: 1px solid var(--color-slate-200);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.625rem;
+  color: var(--color-slate-600);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1rem;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.maker-element-tools {
+  scrollbar-width: none;
+}
+
+.maker-element-tools::-webkit-scrollbar {
+  display: none;
+}
+
+.element-button:not(:disabled):hover {
+  background-color: var(--color-slate-100);
+}
+
+.maker-tip {
+  position: relative;
+}
+
+.maker-tip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 60;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  background-color: var(--color-slate-900);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.maker-tip:hover::after {
+  opacity: 1;
+  transition-delay: 1.5s;
+}
+
+.dark .maker-tip::after {
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-900);
+}
+
+.element-button[aria-pressed="true"] {
+  background-color: var(--color-slate-900);
+  color: var(--color-white);
+}
+
+.dark .element-button[aria-pressed="true"] {
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-900);
+}
+
+.element-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.dark .element-button {
+  border-color: var(--color-slate-700);
+  color: var(--color-slate-300);
+}
+
+.dark .element-button:not(:disabled):hover {
+  background-color: var(--color-slate-800);
+}
+
+.maker-selected-box[data-selected="true"],
+.maker-selected-element[data-selected="true"] {
+  outline: 2px solid var(--color-slate-500);
+  outline-offset: 2px;
+}
+
+.maker-dragging {
+  opacity: 0.5;
+  outline: 2px dashed var(--color-slate-500);
+  outline-offset: 3px;
+}
+
+.maker-drag-handle {
+  cursor: grab;
+}
+
+.maker-drag-handle:active {
+  cursor: grabbing;
+}
+
+.dark .maker-selected-box[data-selected="true"],
+.dark .maker-selected-element[data-selected="true"] {
+  outline-color: var(--color-slate-400);
+}
+
+.dark .maker-dragging {
+  outline-color: var(--color-slate-300);
+}
+
+figcaption:empty::before {
+  content: attr(data-placeholder);
+}
 
 @theme {
   --font-serif: "Cormorant Infant", "Cormorant Infant Fallback", serif;
