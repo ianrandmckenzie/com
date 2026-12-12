@@ -381,11 +381,22 @@ test('feeds on the entry point start post pages with a header, one h1, and tagge
   await expect(row.locator('td').first()).toContainText('Articles');
 
   const downloadPromise = page.waitForEvent('download');
-  await row.getByRole('button', { name: /Export/ }).click();
+  await row.locator('[data-action="export"]').click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe('a-feed-post.json');
   const exported = JSON.parse(await readFile(await download.path(), 'utf8'));
   expect(exported.page).toMatchObject({ target: 'feed', path: '/articles/a-feed-post', feed: { id: 'articles' }, post: { title: 'A feed post', summary: 'Short summary', category: 'Notes' } });
+
+  // The static HTML export only exists in dev mode, which is what Playwright serves.
+  const htmlDownload = page.waitForEvent('download');
+  await row.locator('[data-action="export-html"]').click();
+  const htmlFile = await htmlDownload;
+  expect(htmlFile.suggestedFilename()).toBe('a-feed-post.html');
+  const html = await readFile(await htmlFile.path(), 'utf8');
+  expect(html).toContain('<h1 class=');
+  expect(html).toContain('A feed post');
+  expect(html).not.toContain('contenteditable');
+  expect(html).toContain('<script type="module" src="/main.js"></script>');
 
   await row.getByRole('link', { name: /Edit/ }).click();
   await expect(page.locator('[data-post-header] [data-meta-field="summary"]')).toHaveText('Short summary');

@@ -44,7 +44,16 @@ function makeRow(page) {
   const deleteButton = makeAction('button', 'Delete', page.title);
   deleteButton.dataset.action = 'delete';
 
-  [exportButton, editLink, deleteButton].forEach((control, index) => {
+  const controls = [exportButton, editLink, deleteButton];
+  if (import.meta.env.DEV) {
+    const htmlButton = makeAction('button', 'Export HTML', page.title);
+    htmlButton.dataset.action = 'export-html';
+    const destination = findFeed(page.feed)?.path ?? '';
+    htmlButton.title = `Download a static page to save in src${destination}/`;
+    controls.unshift(htmlButton);
+  }
+
+  controls.forEach((control, index) => {
     if (index) {
       const divider = document.createElement('span');
       divider.setAttribute('aria-hidden', 'true');
@@ -70,7 +79,9 @@ body.addEventListener('click', event => {
   const button = event.target.closest('button[data-action]');
   const page = pages.find(item => item.id === button?.dataset.pageId);
   if (!page) return;
-  if (button.dataset.action === 'export') {
+  if (button.dataset.action === 'export-html') {
+    import('./html-export.js').then(({ downloadPageHtml }) => downloadPageHtml(page.sections, { feed: page.feed, meta: page.meta }));
+  } else if (button.dataset.action === 'export') {
     downloadPageJson(page.sections, { feed: page.feed, meta: page.meta, id: page.id });
   } else {
     pendingDeleteId = page.id;
