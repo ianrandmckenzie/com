@@ -60,7 +60,7 @@ export function mergeRuns(runs) {
   return merged;
 }
 
-function makeRun(text, fmt, href) {
+export function makeRun(text, fmt, href) {
   const run = { text };
   const cleanFmt = normalizeFmt(fmt);
   if (cleanFmt) run.fmt = cleanFmt;
