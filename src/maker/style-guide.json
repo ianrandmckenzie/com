@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "description": "Portable layout and element styles based on commonly used site styles.",
+  "backgrounds": {
+    "none": { "label": "No background", "classes": "" },
+    "subtle": { "label": "Subtle background", "classes": "bg-slate-50 dark:bg-slate-950" },
+    "soft": { "label": "Soft background", "classes": "bg-slate-100 dark:bg-slate-800" },
+    "strong": { "label": "Strong background", "classes": "bg-slate-200 dark:bg-slate-700" }
+  },
+  "textStyles": {
+    "appliesTo": ["h1", "h2", "h3", "h4", "h5", "h6", "p", "blockquote", "ul", "ol"],
+    "colors": {
+      "black": { "label": "Black", "classes": "text-black" },
+      "white": { "label": "White", "classes": "text-white" },
+      "primary": { "label": "Primary (blue + green)", "classes": "bg-gradient-to-r from-blue-600 to-green-600 dark:from-blue-400 dark:to-green-400 bg-clip-text text-transparent" },
+      "accent": { "label": "Accent (blue + green + purple)", "classes": "bg-gradient-to-r from-blue-600 via-green-600 to-purple-600 dark:from-blue-400 dark:via-green-400 dark:to-purple-400 bg-clip-text text-transparent" },
+      "secondary": { "label": "Secondary (default)", "classes": "" },
+      "blue": { "label": "Blue", "classes": "text-blue-600 dark:text-blue-400" },
+      "green": { "label": "Green", "classes": "text-green-600 dark:text-green-400" },
+      "purple": { "label": "Purple", "classes": "text-purple-600 dark:text-purple-400" }
+    },
+    "weights": {
+      "light": { "label": "Light", "classes": "font-light" },
+      "regular": { "label": "Regular", "classes": "font-normal" },
+      "bold": { "label": "Bold", "classes": "font-bold" }
+    },
+    "toggles": {
+      "italic": { "label": "Italic", "short": "I", "classes": "italic" },
+      "underline": { "label": "Underline", "short": "U", "classes": "underline underline-offset-4" },
+      "strikethrough": { "label": "Strikethrough", "short": "S", "classes": "line-through" },
+      "uppercase": { "label": "Uppercase", "short": "AA", "classes": "uppercase tracking-wide" }
+    },
+    "link": { "classes": "underline underline-offset-4 decoration-slate-400 hover:decoration-current" }
+  },
+  "layouts": {
+    "grid": {
+      "label": "Grid",
+      "wrapper": "max-w-7xl mx-auto px-4 sm:px-6",
+      "gridByColumns": {
+        "1": "grid grid-cols-1 gap-4",
+        "2": "grid grid-cols-1 gap-4 sm:grid-cols-2",
+        "3": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
+        "4": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4",
+        "5": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5",
+        "6": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(10rem,auto)]",
+        "7": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-7",
+        "8": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-8",
+        "9": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-9",
+        "10": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-10",
+        "11": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-11",
+        "12": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12"
+      },
+      "box": "min-h-32 p-3"
+    },
+    "full-width-grid": {
+      "label": "Full-width grid",
+      "wrapper": "w-full px-4 sm:px-6",
+      "gridByColumns": {
+        "1": "grid grid-cols-1 gap-4",
+        "2": "grid grid-cols-1 gap-4 sm:grid-cols-2",
+        "3": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
+        "4": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4",
+        "5": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5",
+        "6": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(10rem,auto)]",
+        "7": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-7",
+        "8": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-8",
+        "9": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-9",
+        "10": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-10",
+        "11": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-11",
+        "12": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12"
+      },
+      "box": "min-h-32 p-3"
+    },
+    "bento": {
+      "label": "Bento box",
+      "wrapper": "w-full px-4 sm:px-6",
+      "gridByCount": {
+        "3": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(10rem,auto)]",
+        "4": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(10rem,auto)]",
+        "5": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(10rem,auto)]",
+        "6": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(10rem,auto)]",
+        "7": "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(10rem,auto)]"
+      },
+      "box": "min-h-40 p-3 sm:p-4",
+      "spans": {
+        "3": ["lg:col-span-3", "lg:col-span-3", "lg:col-span-6"],
+        "4": ["lg:col-span-2 lg:row-span-2", "lg:col-span-4", "lg:col-span-2", "lg:col-span-2"],
+        "5": ["lg:col-span-4", "lg:col-span-2 lg:row-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-6"],
+        "6": ["lg:col-span-3 lg:row-span-2", "lg:col-span-3", "lg:col-span-3", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"],
+        "7": ["lg:col-span-2 lg:row-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"]
+      }
+    }
+  },
+  "elements": {
+    "h1": { "tag": "h1", "label": "Heading 1", "classes": "mb-5 text-4xl font-black font-serif md:text-6xl" },
+    "h2": { "tag": "h2", "label": "Heading 2", "classes": "mb-4 text-3xl font-black font-serif md:text-5xl" },
+    "h3": { "tag": "h3", "label": "Heading 3", "classes": "mb-3 text-2xl font-bold font-serif" },
+    "h4": { "tag": "h4", "label": "Heading 4", "classes": "mb-3 text-xl font-bold font-serif" },
+    "h5": { "tag": "h5", "label": "Heading 5", "classes": "mb-2 text-lg font-semibold font-serif" },
+    "h6": { "tag": "h6", "label": "Heading 6", "classes": "mb-2 text-base font-semibold font-serif" },
+    "p": { "tag": "p", "label": "Paragraph", "classes": "mb-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 md:text-lg" },
+    "blockquote": { "tag": "blockquote", "label": "Blockquote", "classes": "mb-4 max-w-2xl border-l-2 border-slate-400 dark:border-slate-600 pl-6 text-sm italic leading-relaxed text-slate-600 dark:text-slate-300 md:text-base" },
+    "ul": { "tag": "ul", "label": "Unordered list", "classes": "mb-4 list-disc space-y-3 pl-6 text-slate-700 marker:text-slate-400 dark:text-slate-300 dark:marker:text-slate-600" },
+    "ol": { "tag": "ol", "label": "Ordered list", "classes": "mb-4 list-decimal space-y-3 pl-6 text-slate-700 marker:text-slate-400 dark:text-slate-300 dark:marker:text-slate-600" },
+    "image": {
+      "tag": "figure",
+      "label": "Image",
+      "mediaTag": "img",
+      "figureClasses": "mb-6 max-w-3xl",
+      "mediaClasses": "block h-auto max-w-full rounded-lg border border-slate-200 dark:border-slate-800",
+      "captionClasses": "mt-3 text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400"
+    },
+    "video": {
+      "tag": "figure",
+      "label": "Video",
+      "mediaTag": "video",
+      "figureClasses": "mb-6 max-w-3xl",
+      "mediaClasses": "block h-auto max-w-full rounded-lg border border-slate-200 dark:border-slate-800",
+      "captionClasses": "mt-3 text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400"
+    },
+    "audio": {
+      "tag": "figure",
+      "label": "Audio",
+      "mediaTag": "audio",
+      "figureClasses": "mb-6 max-w-3xl",
+      "mediaClasses": "block w-full max-w-xl",
+      "captionClasses": "mt-3 text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400"
+    }
+  }
+}
