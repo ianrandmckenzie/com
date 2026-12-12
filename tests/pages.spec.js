@@ -47,4 +47,14 @@ test.describe('site pages', () => {
       expect(failedResources, `Broken local resources on ${route}`).toEqual([]);
     });
   }
+
+  test('unknown routes render the 404 page instead of the home page', async ({ page }) => {
+    const response = await page.goto('/page-that-does-not-exist', { waitUntil: 'networkidle' });
+
+    expect(response, 'No response received for unknown route').not.toBeNull();
+    expect(response.status()).toBe(404);
+    await expect(page).toHaveTitle(/404.*Page Not Found/);
+    await expect(page.locator('#not-found-heading')).toHaveText('This page went off-script.');
+    await expect(page.locator('body')).not.toContainText('Practical help for the work');
+  });
 });
