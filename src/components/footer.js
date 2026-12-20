@@ -119,7 +119,6 @@ export function mountFooter() {
           <a href="https://github.com/ianrandmckenzie" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">GitHub</a>
           <a href="/privacy-policy" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Privacy</a>
           <a href="/security-policy" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Security</a>
-          <a href="/resume" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Resume</a>
           <a href="mailto:admin@ianrandmckenzie.com" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Contact</a>
         </div>
       </div>
